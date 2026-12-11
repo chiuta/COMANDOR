@@ -30,7 +30,10 @@ header p{margin:0;color:var(--ink);font-size:.9rem}
 nav{display:flex;flex-wrap:wrap;gap:.3rem;padding:.5rem;background:var(--pan);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
 button,select,input{font:inherit;color:var(--ink);background:var(--pan2);border:1px solid var(--line);border-radius:6px;padding:.4rem .7rem}
 button{cursor:pointer}select,input{max-width:100%}
-button:hover,button:focus-visible{border-color:var(--acc);outline:none}
+button:hover,button:focus-visible{border-color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(forced-colors:active){:focus-visible{outline:3px solid Highlight}button,select,input{border:1px solid ButtonText}.bar i{background:Highlight}}
 nav button.on{background:var(--acc);color:#1a1408;font-weight:bold}
 button.pri{background:var(--acc);color:#1a1408;font-weight:bold}
 button.sm{padding:.15rem .45rem;font-size:.85rem}
