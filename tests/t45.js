@@ -1,0 +1,13 @@
+const {chromium}=require("playwright");const fs=require("fs");
+(async()=>{const b=await chromium.launch({args:["--use-fake-ui-for-media-stream","--use-fake-device-for-media-stream"]});const c=await b.newContext({acceptDownloads:true,permissions:["microphone","camera"]});const p=await c.newPage();const errs=[];p.on("pageerror",e=>errs.push(String(e).slice(0,200)));
+await p.goto("file://"+process.cwd().replace(/\/tests$/,"")+"/COMANDOR.html");await p.evaluate(()=>{try{prSkip();}catch(e){}S.alert=2;save();go("ab");});
+await p.waitForSelector("#vf-b");await p.click("#vf-b");await p.waitForTimeout(1200);
+console.log("verif",await p.evaluate(()=>["mic","cam","vib","voc","snd","wl","ls"].map(k=>k+document.getElementById("vf-"+k).textContent).join(" ")));
+await p.fill("#te-x","test");await p.click("#te-b");console.log("teren",await p.textContent("#te-c"));
+const [d]=await Promise.all([p.waitForEvent("download"),p.click("#te-e")]);await d.saveAs("/tmp/teren.json");console.log(fs.readFileSync("/tmp/teren.json","utf8").replace(/\s+/g," ").slice(0,200));
+console.log("snaps",await p.evaluate(()=>JSON.parse(localStorage.getItem("comandor-snap")||"[]").length));
+console.log("corecturi in ro:",await p.evaluate(()=>!!document.getElementById("co-s")));
+await p.evaluate(()=>setLang("uk"));await p.waitForTimeout(800);await p.evaluate(()=>go("ab"));await p.waitForSelector("#co-s");
+await p.fill("#co-a","x");await p.fill("#co-b","y");await p.click("#co-s");const [d2]=await Promise.all([p.waitForEvent("download"),p.click("#co-e")]);await d2.saveAs("/tmp/cor.json");console.log(fs.readFileSync("/tmp/cor.json","utf8").replace(/\s+/g," "));
+await p.evaluate(()=>{const a=JSON.parse(localStorage.getItem("comandor-snap"));console.log;});
+console.log("errors:",JSON.stringify(errs));await b.close();})();

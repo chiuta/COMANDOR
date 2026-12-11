@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.36 — 2026-12-11
+On the About tab: an evening check of the phone (microphone, camera, vibration, voice, sound, screen, saving), a field log (table, rating, note, saved as a file), the last five saved states with a way back, and, for machine-translated languages, a place to note corrections and save them as a file.
+
 ## 0.35 — 2026-12-11
 Night summary on the About tab: players, tables, camp alert, the Commander's guard and hits, as a short text to share from the phone or copy.
 
