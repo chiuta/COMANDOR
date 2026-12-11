@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+Keyboard focus is always visible (a 3 px ring on every control), animations and transitions stop when the system asks for reduced motion, and high-contrast (forced colors) mode keeps borders and the health bars readable.
+
 ## 0.37 — 2026-12-11
 On the About tab: a printable night sheet, an evening plan (acts, breaks, end time), a pace hint for tables that fall behind, a witness log that joins the night summary, and continuous sync (a refreshing QR code to broadcast, a scanning loop to receive; receiving needs a browser with QR detection and was not tested with two real phones).
 

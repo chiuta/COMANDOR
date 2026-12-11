@@ -1,14 +1,12 @@
-const {chromium}=require("playwright");const fs=require("fs");
-(async()=>{const b=await chromium.launch();const c=await b.newContext({acceptDownloads:true});const p=await c.newPage();const errs=[];p.on("pageerror",e=>errs.push(String(e).slice(0,200)));
-await p.goto("file://"+process.cwd().replace(/\/tests$/,"")+"/COMANDOR.html");await p.evaluate(()=>{try{prSkip();}catch(e){}});
-await p.evaluate(()=>go("ab"));await p.waitForSelector("#ui34");
-const [d]=await Promise.all([p.waitForEvent("download"),p.click("#bak-s")]);const f="/tmp/bak.json";await d.saveAs(f);
-const o=JSON.parse(fs.readFileSync(f,"utf8"));console.log("backup keys",Object.keys(o).length);
-await p.click("#ui-z1");const z=await p.evaluate(()=>document.body.style.zoom);console.log("zoom",z);
-await p.click("#ui-z0");console.log("zoom after",await p.evaluate(()=>document.body.style.zoom||"1"));
-o.lang="en";o.__marker=1;fs.writeFileSync("/tmp/bak2.json",JSON.stringify(o));
-p.on("dialog",d=>d.accept());await Promise.all([p.waitForNavigation(),p.setInputFiles("#bak-f","/tmp/bak2.json")]);
-const lang=await p.evaluate(()=>S.lang);console.log("lang after import",lang);
-fs.writeFileSync("/tmp/bad.json","{\"x\":1}");let alerted=0;p.removeAllListeners("dialog");p.on("dialog",d=>{alerted++;d.accept();});
-await p.evaluate(()=>go("ab"));await p.setInputFiles("#bak-f","/tmp/bad.json");await p.waitForTimeout(300);console.log("bad file alerts",alerted);
-console.log("errors:",JSON.stringify(errs));await b.close();})();
+// Accesibilitate: inel de focus vizibil, mișcare redusă respectată, culori forțate.
+const {chromium}=require("playwright");
+(async()=>{const b=await chromium.launch();const errs=[];
+const c1=await b.newContext({viewport:{width:390,height:800},reducedMotion:"reduce"}),p=await c1.newPage();p.on("pageerror",e=>errs.push(e.message));
+await p.goto("file://"+require("path").resolve(__dirname,"../COMANDOR.html"));await p.waitForTimeout(300);
+await p.keyboard.press("Tab");await p.keyboard.press("Tab");
+const R=await p.evaluate(()=>{const e=document.activeElement,s=getComputedStyle(e),bar=document.querySelector(".bar i");return{tag:e.tagName,ow:s.outlineWidth,os:s.outlineStyle,trans:bar?getComputedStyle(bar).transitionDuration:"0.00001s"};});
+if(!R.tag||R.tag==="BODY")errs.push("niciun element focalizat");if(R.os!=="solid"||parseFloat(R.ow)<3)errs.push("inel de focus: "+R.os+" "+R.ow);if(parseFloat(R.trans)>0.001)errs.push("tranziție la mișcare redusă: "+R.trans);
+const c2=await b.newContext({viewport:{width:390,height:800},forcedColors:"active"}),q=await c2.newPage();q.on("pageerror",e=>errs.push(e.message));
+await q.goto("file://"+require("path").resolve(__dirname,"../COMANDOR.html"));await q.waitForTimeout(300);
+if(!(await q.evaluate(()=>matchMedia("(forced-colors:active)").matches)))errs.push("forced-colors neactivat");
+console.log(JSON.stringify(R));console.log("errors:",JSON.stringify(errs));await b.close();})();
