@@ -4,7 +4,7 @@
 
 Ngjitja e Komandantit — një aplikacion clean-room, me një skedar të vetëm, offline, për një ngjarje tavoline me shumë tavolina, me turne letrash, miniatura, labirint në vetën e parë dhe beteja taktike. Të gjitha imazhet gjenerohen fraktalisht në shfletues.
 
-Versioni: 0.38 · Përditësuar së fundi: 2026-12-11
+Versioni: 0.39 · Përditësuar së fundi: 2026-12-11
 
 [Faqja e prezantimit](index.html) · [Udhëzuesi](docs/GUIDE.sq.md) · [Ndryshimet](CHANGELOG.md)
 

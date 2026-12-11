@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.39 — 2026-12-11
+Second campaign "The Stolen Hours" (another Commander, same rules) as a preset in the campaign editor, with a way back to the first. Adversarial audit and repairs: a saved state or backup with wrong field types no longer stops the game from starting (the damaged copy is kept under `comandor-stricat`), damaged side records (witness, field log, states, UI) are ignored, a sync code with no valid shape is refused with a message, and a state carrying a `__proto__` key can no longer swap the state object's prototype. Names containing markup, a full or corrupt local storage and hostile sync codes were tried without script execution.
+
 ## 0.38 — 2026-12-11
 The game opens in the phone's language on first launch (any of the 27), a round timer with sound and vibration, a screen-hiding button (double-tap to show), the night chronicle saved as a text file, and an install button where the browser offers it.
 

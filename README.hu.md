@@ -4,7 +4,7 @@
 
 A Parancsnok felemelkedése — clean-room, egyetlen fájlból álló, offline alkalmazás többasztalos asztali szerepjátékos eseményhez, kártyabajnoksággal, figurákkal, belső nézetű labirintussal és taktikai csatákkal. Minden kép fraktálokból készül a böngészőben.
 
-Verzió: 0.38 · Utolsó frissítés: 2026-12-11
+Verzió: 0.39 · Utolsó frissítés: 2026-12-11
 
 [Bemutatóoldal](index.html) · [Útmutató](docs/GUIDE.hu.md) · [Verziótörténet](CHANGELOG.md)
 

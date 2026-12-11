@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>COMANDOR — Ascensiunea Comandantului</title>
 <meta name="description" content="Joc de rol cu mai multe mese, într-un singur fișier HTML, offline: prolog 3D, labirint, bătălii, turneu de cărți, 1001 specii, opt limbi.">
-<meta name="application-version" content="0.38.0">
+<meta name="application-version" content="0.39.0">
 <meta name="last-updated" content="2026-12-11">
 <meta name="theme-color" content="#14110f">
 <link rel="manifest" href="manifest.webmanifest">
@@ -97,7 +97,7 @@ footer{text-align:center;padding:1.2rem 1rem 3.5rem;color:var(--mut);font-size:.
 </div>
 <button id="up" class="sm" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="sus">▲</button>
 <a id="bmc" href="https://buymeacoffee.com/echo.of.the.strings" target="_blank" rel="noopener">☕ Buy Me a Coffee</a>
-<footer>COMANDOR v0.38 · © 2026 Alexandru-Ionuț Chiuță (Alexio) · Apache-2.0 · <span data-t="disc"></span></footer>
+<footer>COMANDOR v0.39 · © 2026 Alexandru-Ionuț Chiuță (Alexio) · Apache-2.0 · <span data-t="disc"></span></footer>
 <script>
 "use strict";
 /* ---------- i18n ---------- */
@@ -2292,7 +2292,7 @@ rAb=function(){rAb35();const c=$("ui34")||$("s-ab");
 <p><button id="sum-b">${L(["Trimite sau copiază","Share or copy"])}</button> <span id="sum-m" class="mut" role="status"></span></p>`);
   $("sum-b").onclick=sumShare;};
 /* ---------- v0.36: jurnal de teren, verificare de seară, instantanee rotative, corecturi de limbă ---------- */
-function lsJ(k,d){try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}}
+function lsJ(k,d){try{const v=JSON.parse(localStorage.getItem(k));if(!v||typeof v!=="object"||Array.isArray(v)!==Array.isArray(d))return d;return Array.isArray(v)?v.filter(x=>x&&typeof x==="object"):v;}catch(e){return d;}}
 function lsW(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
 function dlJson(name,o){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:"application/json"}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);}
 const esc36=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
@@ -2408,6 +2408,24 @@ rAb=function(){rAb38();const c=$("ui34")||$("s-ab");
 <h3>${L(["La masă","At the table"])}</h3><p><button id="dc-b">${L(["Ascunde ecranul","Hide the screen"])}</button> <button id="cr-b">${L(["Salvează cronica serii","Save the night chronicle"])}</button> <button id="in-b" style="${instEv?"":"display:none"}">${L(["Instalează aplicația","Install the app"])}</button></p>`);
   $("tm-s").onclick=tmStart;$("tm-x").onclick=tmStop;tmShow();$("dc-b").onclick=discret;$("cr-b").onclick=cronica;
   $("in-b").onclick=()=>{if(instEv){instEv.prompt();instEv=null;$("in-b").style.display="none";}};};
+/* ---------- v0.39: a doua campanie (preset în editorul de campanie), text original ---------- */
+const C2={
+ro:{a:[["Orele furate","În orașul liber Merrow, ceasurile s-au oprit pe rând. Comandanta Ilvera Ceas-de-Os ține în turnul ei un mecanism care strânge orele oamenilor, ca să urce la post-X într-o singură noapte lungă. Celulele de aventurieri intră în oraș înainte ca ultimul clopot să tacă.",45],["Mecanismul","Sub turn, rotițele sunt făcute din ore adormite. Cine le oprește fără grijă îi trezește pe cei din ele; cine le lasă să meargă îi hrănește Comandantei.",45],["Ultima oră","Ilvera urcă. Ceasul din vârf are o singură pârghie, iar fiecare celulă ține câte o parte din ea.",45]],
+m:[["Piața cu ceasuri oprite","Aflați ce oră arată fiecare ceas și de ce","Mutați mulțimea fără a o speria","Scoateți un ceas din piață pentru cercetare"],["Atelierul rotițelor","Găsiți planurile mecanismului","Furați cele trei rotițe de sus","Lăsați atelierul în funcțiune ca să nu fiți descoperiți"],["Gara de noapte","Opriți trenul care duce orele spre turn","Eliberați conducătorul păcălit","Schimbați tabela cu ore"],["Biblioteca timpului","Găsiți jurnalul Comandantei","Descifrați formula ultimei ore","Ascundeți jurnalul de gărzi"],["Pivnița orelor","Treziți orele adormite fără să le pierdeți","Scoateți martorii","Închideți robinetul principal"],["Turnul","Urcați fără a fi văzuți de ceasul mare","Opriți pârghia din vârf","Duceți Comandanta jos fără ca ea să urce"]]},
+en:{a:[["The Stolen Hours","In the free city of Merrow, the clocks stopped one after another. Commander Ilvera Bone-Clock keeps a mechanism in her tower that gathers people's hours, so she can ascend to post-X in a single long night. The adventuring cells enter the city before the last bell falls silent.",45],["The Mechanism","Beneath the tower the gears are made of sleeping hours. Whoever stops them carelessly wakes those inside; whoever lets them run feeds the Commander.",45],["The Last Hour","Ilvera is climbing. The clock at the top has a single lever, and each cell holds one part of it.",45]],
+m:[["The Square of Stopped Clocks","Learn what time each clock shows and why","Move the crowd without frightening it","Take one clock out of the square for study"],["The Gear Workshop","Find the mechanism's plans","Steal the three upper gears","Leave the workshop running so you are not discovered"],["The Night Station","Stop the train carrying hours to the tower","Free the tricked driver","Swap the timetable board"],["The Library of Time","Find the Commander's journal","Decipher the formula of the last hour","Hide the journal from the guards"],["The Cellar of Hours","Wake the sleeping hours without losing them","Get the witnesses out","Shut the main valve"],["The Tower","Climb without the great clock seeing you","Stop the lever at the top","Bring the Commander down before she ascends"]]}};
+function camp2(on){const p=C2[S.lang==="ro"?"ro":"en"];S.cust=on?{a:p.a.map(x=>x.slice()),m:p.m.map(x=>x.slice())}:{a:[],m:[]};clean();custApply();left=0;save();rCa();}
+const custHtml39=custHtml;custHtml=function(){return custHtml39()+`<div class="card noprint"><b>${L(["Campania a doua: Orele furate","Second campaign: The Stolen Hours"])}</b> <span class="mut">${L(["— altă Comandantă, aceleași reguli; poți reveni oricând la prima","— another Commander, same rules; you can go back to the first at any time"])}</span><p><button id="c2-on">${L(["Încarcă campania a doua","Load the second campaign"])}</button> <button id="c2-off">${L(["Revino la prima campanie","Back to the first campaign"])}</button></p></div>`;};
+const rCa39=rCa;rCa=function(){rCa39();const a=$("c2-on"),b=$("c2-off");if(a)a.onclick=()=>{if(confirm(L(["Înlocuiești textele campaniei curente?","Replace the current campaign texts?"])))camp2(true);};if(b)b.onclick=()=>camp2(false);};
+/* ---------- v0.39: o stare salvată coruptă nu mai oprește pornirea; copia stricată se păstrează ---------- */
+const clean39=clean;
+clean=function(){if(S&&Object.getPrototypeOf(S)!==Object.prototype)Object.setPrototypeOf(S,Object.prototype);try{clean39();}catch(e){
+  try{localStorage.setItem("comandor-stricat",JSON.stringify(S).slice(0,900000));}catch(x){}
+  const lang=typeof S.lang==="string"&&LANGS[S.lang]?S.lang:"ro";
+  S={lang:lang,tier:1,players:[],dms:[],tables:[],alert:0,dmg:0,act:0,tour:{p:[],rounds:[]},tokens:[],mapSeed:7,tab:"ev",fs:16,hc:false};
+  try{clean39();}catch(y){}}};
+/* un cod de sincronizare valid ca JSON, dar fără formă (null, număr), nu mai oprește aplicația */
+const syncIn39=syncIn;syncIn=function(){try{return syncIn39();}catch(e){smsg=L(["Cod invalid.","Invalid code."]);try{return rMe();}catch(x){}}};
 /* ---------- boot ---------- */
 clean();custApply();acc();julia($("hero"),hash("Varkas"),20);render();
 addEventListener("scroll",()=>{$("up").style.display=scrollY>300?"block":"none";});

@@ -4,7 +4,7 @@
 
 Ascensiunea Comandantului — aplicație clean-room, într-un singur fișier, offline, pentru un eveniment de joc de masă cu mai multe mese, cu turneu de cărți, figurine, labirint la persoana întâi și bătălii tactice. Toate imaginile sunt generate fractal în browser.
 
-Versiune: 0.38 · Ultima actualizare: 2026-12-11
+Versiune: 0.39 · Ultima actualizare: 2026-12-11
 
 [Pagina de prezentare](index.html) · [Ghid](docs/GUIDE.ro.md) · [Istoricul versiunilor](CHANGELOG.md)
 

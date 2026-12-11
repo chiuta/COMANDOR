@@ -1,5 +1,5 @@
 /* ---------- v0.36: jurnal de teren, verificare de seară, instantanee rotative, corecturi de limbă ---------- */
-function lsJ(k,d){try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}}
+function lsJ(k,d){try{const v=JSON.parse(localStorage.getItem(k));if(!v||typeof v!=="object"||Array.isArray(v)!==Array.isArray(d))return d;return Array.isArray(v)?v.filter(x=>x&&typeof x==="object"):v;}catch(e){return d;}}
 function lsW(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
 function dlJson(name,o){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:"application/json"}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);}
 const esc36=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
