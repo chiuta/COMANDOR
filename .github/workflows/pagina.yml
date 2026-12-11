@@ -1,0 +1,15 @@
+name: publică pagina
+# GitHub Pages servește ramura gh-pages; la fiecare schimbare pe main, ramura e adusă la zi.
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: git push origin HEAD:gh-pages --force
