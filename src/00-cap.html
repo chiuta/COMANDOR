@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!--
+  COMANDOR — Ascensiunea Comandantului · eveniment de joc de rol cu mai multe mese (nume de lucru)
+  Copyright 2026 Alexandru-Ionuț Chiuță (Alexio) · Licensed under the Apache License, Version 2.0
+  Clean-room: campanie, cărți, figurine și imagini originale, generate procedural (fractali).
+  Nu este afiliat cu / aprobat de Wizards of the Coast. Compatibil cu regulile ediției a 5-a.
+-->
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COMANDOR — Ascensiunea Comandantului</title>
+<meta name="description" content="Joc de rol cu mai multe mese, într-un singur fișier HTML, offline: prolog 3D, labirint, bătălii, turneu de cărți, 1001 specii, opt limbi.">
+<meta name="theme-color" content="#14110f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#14110f;--pan:#211c18;--pan2:#2b2520;--ink:#f1e7d3;--mut:#b9ab92;--acc:#d9a441;--red:#c8503c;--grn:#6fae5c;--line:#4a4036;--fs:16px}
+body.hc{--bg:#000;--pan:#000;--pan2:#111;--ink:#fff;--mut:#eee;--acc:#ffd84a;--line:#fff}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+header{position:relative;overflow:hidden;border-bottom:2px solid var(--acc)}
+header canvas{display:block;width:100%;height:150px}
+header .ttl{position:absolute;left:0;right:0;bottom:0;padding:.6rem 1rem;background:rgba(10,8,6,.82)}
+h1{margin:0;font-size:1.5rem;letter-spacing:.12em;color:var(--acc)}
+header p{margin:0;color:var(--ink);font-size:.9rem}
+nav{display:flex;flex-wrap:wrap;gap:.3rem;padding:.5rem;background:var(--pan);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+button,select,input{font:inherit;color:var(--ink);background:var(--pan2);border:1px solid var(--line);border-radius:6px;padding:.4rem .7rem}
+button{cursor:pointer}select,input{max-width:100%}
+button:hover,button:focus-visible{border-color:var(--acc);outline:none}
+nav button.on{background:var(--acc);color:#1a1408;font-weight:bold}
+button.pri{background:var(--acc);color:#1a1408;font-weight:bold}
+button.sm{padding:.15rem .45rem;font-size:.85rem}
+main{max-width:1100px;margin:0 auto;padding:1rem}
+section{display:none}section.on{display:block}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:1rem;margin-bottom:1rem}
+h2{color:var(--acc);margin:.2rem 0 .6rem;font-size:1.25rem}
+h3{margin:.8rem 0 .3rem;font-size:1.05rem;color:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.4rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.8rem}
+.mut{color:var(--mut);font-size:.9rem}
+.tag{display:inline-block;background:var(--pan2);border:1px solid var(--line);border-radius:99px;padding:.05rem .6rem;margin:.15rem;font-size:.88rem}
+.warn{color:#ffb38a}
+.bar{height:22px;background:var(--pan2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.bar.g i{background:var(--grn)}
+label.ck{display:block;padding:.25rem 0;cursor:pointer}
+label.ck input{margin-right:.5rem;transform:scale(1.3)}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:.35rem;text-align:left}
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.6rem}
+.pc{background:#0d0b09;border:2px solid var(--acc);border-radius:10px;overflow:hidden;text-align:center}
+.pc canvas{display:block;width:100%}
+.pc b{display:block;background:#0d0b09;color:#fff;padding:.25rem;font-size:.9rem}
+@keyframes foil{0%{background-position:120% 0}100%{background-position:-120% 0}}
+.dcard,.pc{position:relative}.dcard::after,.pc::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.3) 45%,rgba(120,220,255,.22) 50%,rgba(255,170,255,.2) 55%,transparent 68%);background-size:240% 100%;animation:foil 5.5s linear infinite}
+@media(prefers-reduced-motion:reduce){.dcard::after,.pc::after{animation:none;opacity:.5}}@media print{.dcard::after,.pc::after{display:none}}
+.dcard{width:72px;height:92px;border:2px solid var(--acc);border-radius:8px;background-size:cover;background-position:center;padding:0;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;color:#fff}.dcard b{background:rgba(0,0,0,.75);font-size:1.05rem;align-self:flex-start;padding:0 .3rem;border-radius:0 0 6px 0}.dcard span{background:rgba(0,0,0,.75);font-size:.72rem;width:100%}.dcard:disabled{opacity:1;cursor:default}
+.lab{display:flex;flex-wrap:wrap;gap:.8rem;align-items:flex-start}.lmain{flex:2 1 320px;max-width:640px}.lmain canvas{width:100%;border:2px solid var(--acc);border-radius:8px;cursor:pointer;touch-action:manipulation;display:block}
+.lctl{justify-content:center}.lctl button{font-size:1.4rem;min-width:3.2rem}.lside{flex:1 1 200px;display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;max-width:440px}.lside figure{margin:0}.lside canvas{width:100%;border:1px solid var(--line);border-radius:6px;display:block}.lside figcaption{font-size:.8rem;color:var(--mut);text-align:center}
+#map{width:100%;max-width:960px;border:2px solid var(--line);border-radius:8px;touch-action:manipulation;cursor:crosshair}
+.big{font-size:2rem;font-weight:bold;color:var(--acc);font-variant-numeric:tabular-nums}
+#aa{position:fixed;right:.5rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:.3rem;z-index:9}
+#up{position:fixed;right:.5rem;bottom:.6rem;z-index:9;display:none}
+#bmc{position:fixed;left:.6rem;bottom:.6rem;z-index:9;display:none;background:var(--acc);color:#1a1408;padding:.4rem .8rem;border-radius:99px;text-decoration:none;font-weight:bold}
+footer{text-align:center;padding:1.2rem 1rem 3.5rem;color:var(--mut);font-size:.85rem}
+@media(max-width:700px){main{padding-right:3.9rem}}
+@media print{main{padding-right:1rem}nav,header,#aa,#up,#bmc,footer,.noprint{display:none!important}body{background:#fff;color:#000}
+ section{display:none!important}section.printme{display:block!important}.card{border:none;background:#fff}.pc{break-inside:avoid;border-color:#000}h2,h3{color:#000}.sheet *,.sheet{color:#000!important;background:#fff!important}.sheet{break-inside:avoid;border-bottom:1px solid #000;padding:.4rem 0}}
+.sheet{border-bottom:1px solid var(--line);padding:.5rem 0}
+</style>
+</head>
+<body>
+<header><canvas id="hero" width="900" height="150"></canvas>
+<div class="ttl"><h1>COMANDOR</h1><p data-t="sub"></p></div></header>
+<nav id="nav"></nav>
+<main>
+<section id="s-ev"></section>
+<section id="s-ca"></section>
+<section id="s-nh"></section>
+<section id="s-me"></section>
+<section id="s-lb"></section>
+<section id="s-tu"></section>
+<section id="s-fi"></section>
+<section id="s-ab"></section>
+</main>
+<div id="aa" class="noprint">
+ <button class="sm" onclick="fs(1)" aria-label="A+">A+</button>
+ <button class="sm" onclick="fs(-1)" aria-label="A-">A−</button>
+ <button class="sm" onclick="hc()" aria-label="contrast">◐</button>
+ <button class="sm" id="sndb" onclick="sndToggle()" aria-label="sunet / sound">🔈</button>
+ <button class="sm" id="musb" onclick="musToggle()" aria-label="muzică / music">🎵</button>
+ <button class="sm" id="shb" onclick="shareApp()" aria-label="share">⤴</button>
+ <select id="lg" onchange="setLang(this.value)" aria-label="Limba / Language" style="padding:.15rem;font-size:.8rem;width:3.4rem"></select>
+</div>
+<button id="up" class="sm" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="sus">▲</button>
+<a id="bmc" href="https://buymeacoffee.com/echo.of.the.strings" target="_blank" rel="noopener">☕ Buy Me a Coffee</a>
+<footer>COMANDOR v0.32 · © 2026 Alexandru-Ionuț Chiuță (Alexio) · Apache-2.0 · <span data-t="disc"></span></footer>
+<script>

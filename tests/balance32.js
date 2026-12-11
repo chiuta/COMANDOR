@@ -1,0 +1,12 @@
+const {chromium}=require("playwright");
+(async()=>{const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on("pageerror",e=>errs.push(e.message));p.on("dialog",d=>d.accept());
+await p.goto("file://"+require("path").resolve(__dirname,"../COMANDOR.html"));await p.evaluate(()=>{if(typeof prSkip==="function")prSkip();});
+await p.evaluate(()=>{for(let i=1;i<=10;i++)S.players.push({n:"J"+i,c:"",nh:"",path:"t"});S.dms=[{n:"A",y:5},{n:"B",y:1}];rEv();assign();rndAll();go("lb")});
+await p.selectOption("#xc","straj");await p.click("#s-lb >> text=Pornește >> nth=-1");
+const res=await p.evaluate(()=>{const E=S.ex[0];rLb=function(){};labDraw=function(){};batDraw=function(){};batSave=function(){};sfx=function(){};
+ const coinsAt=dep=>{let c=20;for(let d=2;d<=dep;d++)c+=3*20.5*d+(2+Math.ceil(d/2))*4.5*d+(d<dep?22.5*d:0);return c*.5;};
+ const army=(dep,ids)=>{let c=coinsAt(dep);const wk=Math.floor(dep/2)+1,a=[];ids.map(id=>[id,cStat(nhBy(id))]).sort((x,y)=>y[1].T-x[1].T).slice(0,5).forEach(([id,cs])=>{const n=Math.min(cs.grow*wk,Math.floor(c/cs.cost));if(n>0){a.push([id,n]);c-=n*cs.cost;}});return a;};
+ const rate=(K,N)=>{BK=K;let w=0,t=0;for(let rep=0;rep<N;rep++)for(let dep=2;dep<=LMAX;dep++){const ids=[];while(ids.length<5){const id=NH[Math.floor(Math.random()*NH.length)][0];if(!ids.includes(id))ids.push(id);}const a=army(dep,ids);if(!a.length)continue;E.army=a;E.lvl=1+Math.floor(dep*.8);E.w=Math.min(5,Math.floor(dep/2));E.ar=Math.min(5,Math.floor(dep/2));E.hp=E.mhp;
+    S.lab["0-0"]={v:rep%50,dep};delete S.lab["0-0-"+dep];const st=labSt(0),jb=st.s.m.length-1;st.s.m[jb][0]=st.s.x+DX[st.s.d];st.s.m[jb][1]=st.s.y+DY[st.s.d];batStart();if(!labB)continue;labB.auto=true;batNext();t++;if(labSt(0).dep===dep)w++;labB=null;S.tables[0].chf=0;}return w/t;};
+ const out={};for(const bt of ["hex","sq","oct","pen","tet","cube","tess","pent5","hex6"]){S.board=bt;out[bt]=Math.round(rate(6.5,10)*100);}return JSON.stringify(out)});
+console.log(res,"errors:",JSON.stringify(errs.slice(0,3)));await b.close();})();

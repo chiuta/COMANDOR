@@ -1,0 +1,13 @@
+name: teste
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: latest
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - run: npm test

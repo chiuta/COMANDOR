@@ -1,0 +1,44 @@
+# COMANDOR — útmutató
+
+[English](GUIDE.md) · [Română](GUIDE.ro.md) · [Français](GUIDE.fr.md) · [Italiano](GUIDE.it.md) · [Español](GUIDE.es.md) · [Português](GUIDE.pt.md) · [Deutsch](GUIDE.de.md) · [Magyar](GUIDE.hu.md)
+
+Verzió: 0.32 · Utolsó frissítés: 2026.12.11.
+
+## Indítás
+
+Nyisd meg a `COMANDOR.html` fájlt egy friss böngészőben, telefonon vagy számítógépen. Semmit sem kell telepíteni, és semmi sem megy ki sehová; minden abban a böngészőben marad. A tárolt oldalról telepítheted is, hogy hálózat nélkül használd.
+
+## A Kezdet
+
+A játék öt szakaszból álló előjátékkal nyit: a cella, a néma tárna, az ösvény, a Harang és a felemelkedés. A többi lap a haladással nyílik meg. Amit itt teszel (kit kötsz meg, kit fogadsz be, kit utasítasz el), az adja Varkas parancsnok természetét az estére. Ha már asztalnál ülsz, nyomd meg az „Egyenesen a játékhoz” gombot.
+
+## Egy este vezetése (parancsnoki asztal)
+
+1. Esemény: add hozzá a játékosokat és a mesélőket; a 4–5 fős asztalok maguktól alakulnak ki.
+2. Kampány: indítsd el az 1. felvonás óráját. Az őrség, a riadó és a póráz minden asztalnál közös.
+3. Asztalok & DM: gyűjtsd be minden asztal jelentését szövegkóddal, QR-kóddal vagy hanggal.
+4. A 3. felvonásban az asztalok együtt sújtanak le a horgonyra; utána a kiszabadítottak szavaznak a sorsáról.
+
+## Az asztalnál (játékosok)
+
+Nyisd meg a Labirintus lapot, és válaszd ki az asztalod. A nyilakkal vagy a nézet szélének megérintésével mozogsz. A lényekkel harcolni vagy beszélni lehet; egy katona csak három „igen” után szabadul. A cellából hozott emlékkód (`CEL1-…`) estenként egyszer visszaadja a hősöd életét.
+
+## A teremnek
+
+Közönségképernyő: minden néző kap egy fajt, és a parancsnoki asztal telefonjának énekli el a szavazatát. A terem tisztasága: a felemelt telefonok megvilágítják a cellát. A felemelkedés repülhető ketten, egy második telefonnal mint karral, vagy a terem leheletével.
+
+## Képernyők nélkül
+
+A Figurák & térkép lap papírfigurákat, minden asztal labirintusát, egy kockát, hőslapokat és egyoldalas szabályokat nyomtat.
+
+## Akadálymentesség
+
+A szövegméret, a nagy kontraszt és a csökkentett mozgás a jobb oldali gombokon érhető el. Az előjátéknak van csukott szemű módja, beszélő mesélővel és sztereó jelzésekkel.
+
+## Az adataid
+
+Csak a böngésző helyi tárolójában vannak. A webhely adatainak törlése ezeket is törli. A megosztott kódok csak a játék állását tartalmazzák.
+
+## Korlátok, amelyekről tudnod kell
+
+Az egyensúly számai gépi játékból származnak, nem valódi asztaloktól. A mikrofont, kamerát, beszédet és rezgést használó funkciók a telefontól függenek, és valódi teremben nem próbáltuk ki őket. A fordításokat nem nézte át anyanyelvi beszélő.

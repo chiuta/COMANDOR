@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<!-- COMANDOR — pagină de prezentare · © 2026 Alexandru-Ionuț Chiuță (Alexio) · Apache-2.0 · fără cereri către alte servere, fără telemetrie -->
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COMANDOR — Ascensiunea Comandantului</title>
+<meta name="description" content="Un joc de rol pentru o sală întreagă, într-un singur fișier HTML care merge fără rețea. Începe într-o celulă întunecată și se deschide pas cu pas.">
+<meta property="og:title" content="COMANDOR — Ascensiunea Comandantului">
+<meta property="og:description" content="Un joc de rol pentru o sală întreagă, într-un singur fișier HTML care merge fără rețea.">
+<meta property="og:image" content="docs/img/2-galeria.jpg">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#14110f;--pan:#1d1915;--ink:#f1e7d3;--mut:#b5a78e;--gold:#d9a441;--lichen:#7f9c68;--iron:#3b3f4a;--ember:#c8503c;--line:#3d352c;--lum:1;--thread:3.2rem}
+:root[data-theme=light]{--bg:#efe6d2;--pan:#e5dac2;--ink:#1d1813;--mut:#5d5242;--gold:#8f6410;--lichen:#4d6a3a;--iron:#c9c4b8;--line:#cbbd9f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.06rem/1.62 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+a{color:var(--gold)}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.skip{position:absolute;left:-99rem}.skip:focus{left:1rem;top:1rem;background:var(--pan);padding:.5rem 1rem;z-index:9}
+.bar{position:absolute;top:0;right:0;display:flex;gap:.5rem;padding:1rem;z-index:5}
+.bar select,.bar button{font:inherit;font-size:.9rem;color:var(--ink);background:var(--pan);border:1px solid var(--line);border-radius:4px;padding:.3rem .6rem;cursor:pointer}
+/* firul: o singură linie aurie pe toată pagina; fiecare secțiune e un nod pe ea */
+main,.hero-in,footer{position:relative;max-width:68rem;margin:0 auto;padding:0 1.25rem 0 calc(var(--thread) + 1.25rem)}
+.fir{position:absolute;left:var(--thread);top:0;bottom:0;width:2px;background:var(--gold);opacity:calc(.25 + .75*var(--lum))}
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#060504}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-in{width:100%;padding-bottom:4.5rem;z-index:2}
+.hero h1{margin:0;font-weight:400;font-size:clamp(2.6rem,10vw,7.2rem);line-height:.95;letter-spacing:.16em;color:#f1e7d3;opacity:calc(.08 + .92*var(--lum));transition:opacity .6s}
+.hero .sub{max-width:34rem;margin:1.1rem 0 1.6rem;font-size:1.25rem;line-height:1.45;color:#f1e7d3;opacity:var(--lum);transition:opacity .6s}
+.gand{font:inherit;font-size:1.1rem;color:#14110f;background:#d9a441;border:0;border-radius:3px;padding:.75rem 1.3rem;cursor:pointer}
+.hero .cta{opacity:var(--lum);transition:opacity .6s}
+.hint{color:#b5a78e;font-size:.95rem;margin:.8rem 0 0;min-height:1.6em}
+.btn{display:inline-block;font:inherit;text-decoration:none;border-radius:3px;padding:.75rem 1.3rem;margin:0 .6rem .6rem 0}
+.btn.one{background:var(--gold);color:var(--bg)}
+.btn.two{border:1px solid var(--gold);color:var(--gold)}
+.hero .btn.one{background:#d9a441;color:#14110f}.hero .btn.two{border-color:#d9a441;color:#d9a441}
+section{position:relative;padding:5.5rem 0 1rem}
+section>h2{position:relative;margin:0 0 1.4rem;font-weight:400;font-size:clamp(1.7rem,4.4vw,2.7rem);line-height:1.12;max-width:22ch}
+section>h2::before{content:"";position:absolute;left:calc(-1.25rem - 7px);top:.45em;width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px var(--bg)}
+p{max-width:36rem;margin:0 0 1rem}
+.lead{font-size:1.2rem;max-width:38rem}
+ol.etape{list-style:none;margin:2.4rem 0 0;padding:0;counter-reset:e}
+ol.etape li{counter-increment:e;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1.6rem;align-items:center;margin:0 0 3rem}
+ol.etape li:nth-child(even) figure{order:-1}
+ol.etape h3{margin:0 0 .4rem;font-weight:400;font-size:1.55rem}
+ol.etape h3::before{content:counter(e,upper-roman) ". ";color:var(--gold)}
+figure{margin:0}
+figure img,video{display:block;width:100%;height:auto;border-radius:4px;background:#060504}
+figcaption{color:var(--mut);font-size:.92rem;margin-top:.45rem}
+.seara{display:grid;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));gap:2rem 2.4rem;margin-top:2rem}
+.seara h3{margin:.8rem 0 .2rem;font-weight:400;font-size:1.3rem;color:var(--gold)}
+.seara p{margin:0;font-size:1rem}
+dl.fapte{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1.4rem 2rem;margin:2rem 0 0}
+dl.fapte dt{font-size:2.3rem;line-height:1;color:var(--gold)}
+dl.fapte dd{margin:.3rem 0 0;color:var(--mut)}
+ol.pasi{max-width:38rem;padding-left:1.3rem}ol.pasi li{margin:0 0 .6rem}
+.docs a{display:inline-block;margin:0 1.4rem .6rem 0}
+footer{padding-top:4rem;padding-bottom:3rem;color:var(--mut);font-size:.95rem}
+footer p{max-width:44rem}
+@media (max-width:46rem){:root{--thread:1rem}ol.etape li{grid-template-columns:1fr;gap:.8rem}ol.etape li:nth-child(even) figure{order:0}.hero-in{padding-bottom:3rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero h1,.hero .sub,.hero .cta{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#ce" data-t="skip">Sari la conținut</a>
+<div class="bar">
+ <select id="lang" aria-label="Limba / Language"><option value="ro">Română</option><option value="en">English</option><option value="fr">Français</option><option value="it">Italiano</option><option value="es">Español</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="hu">Magyar</option></select>
+ <button id="tema" type="button" data-t="tema">Temă</button>
+</div>
+<header class="hero" id="sus">
+ <canvas id="cel" aria-hidden="true"></canvas>
+ <div class="fir"></div>
+ <div class="hero-in">
+  <h1>COMANDOR</h1>
+  <p class="sub" data-t="sub">Un joc de rol pentru o sală întreagă, într-un singur fișier care merge fără rețea. Începe într-o celulă întunecată.</p>
+  <p><button class="gand" id="gand" type="button" data-t="gand">Adună-ți gândul</button></p>
+  <p class="cta"><a class="btn one" href="COMANDOR.html" data-t="open">Deschide jocul</a><a class="btn two" href="#ce" data-t="more">Vezi ce e înăuntru</a></p>
+  <p class="hint" id="hint" aria-live="polite"></p>
+ </div>
+</header>
+<main>
+<div class="fir"></div>
+<section id="ce">
+ <h2 data-t="h_ce">Aduni oameni la mese. Restul e în fișier.</h2>
+ <p class="lead" data-t="p_ce1">COMANDOR conduce o seară de joc de rol cu mai multe mese care urmăresc același scop: să oprească urcarea Comandantului Varkas înainte ca el să ardă, drept combustibil, mințile celor pe care îi ține în lesă.</p>
+ <p data-t="p_ce2">Împarte jucătorii la mese, ține garda și alerta la zi, generează labirinturi, bătălii, cărți și figurine de hârtie, iar la final numără voturile celor eliberați. Tot ce vezi e desenat pe loc, din fractali; nu există nicio imagine descărcată.</p>
+ <dl class="fapte">
+  <div><dt>1</dt><dd data-t="f1">fișier HTML, fără instalare</dd></div>
+  <div><dt>0</dt><dd data-t="f2">octeți trimiși în rețea</dd></div>
+  <div><dt>1001</dt><dd data-t="f3">specii non-umane, fiecare cu portret și voce</dd></div>
+  <div><dt>8</dt><dd data-t="f4">limbi de interfață</dd></div>
+ </dl>
+</section>
+<section id="inceput">
+ <h2 data-t="h_in">Jocul începe cu un singur buton.</h2>
+ <p class="lead" data-t="p_in">Prologul are cinci etape, iar filele aplicației se deschid pe măsură ce le treci. Ce hotărăști aici îi dă Comandantului firea cu care îl vor întâlni mesele.</p>
+ <ol class="etape">
+  <li><div><h3 data-t="e1">Celula</h3><p data-t="e1p">Întuneric și un gând. Cu fiecare apăsare, încăperea se luminează, iar în colț se ridică Țesătoarea.</p></div><figure><img src="docs/img/1-celula.jpg" width="960" height="542" alt="" data-a="e1" loading="lazy"></figure></li>
+  <li><div><h3 data-t="e2">Galeria tăcută</h3><p data-t="e2p">Culegi licheni, ridici cuiburi, primești ființe urcate și le dai de lucru. Într-o zi, Țesătoarea le leagă câte un fir de încheietură.</p></div><figure><img src="docs/img/2-galeria.jpg" width="960" height="542" alt="" data-a="e2" loading="lazy"></figure></li>
+  <li><div><h3 data-t="e3">Poteca</h3><p data-t="e3p">Pleci cu merinde numărate printr-un ținut în relief: avanposturi, grote, filoane și un fir care te aduce acasă.</p></div><figure><img src="docs/img/3-poteca.jpg" width="960" height="542" alt="" data-a="e3" loading="lazy"></figure></li>
+  <li><div><h3 data-t="e4">Clopotul</h3><p data-t="e4p">Sub stâncă stă un clopot de metal cât o casă, cu gura în sus. Îi întărești carcasa și suflul cu fier negru.</p></div><figure><img src="docs/img/4-clopotul.jpg" width="960" height="542" alt="" data-a="e4" loading="lazy"></figure></li>
+  <li><div><h3 data-t="e5">Urcarea</h3><p data-t="e5p">Zbori printre sfărâmături: singur, în doi, cu un al doilea telefon ca manetă sau purtat de zumzetul sălii.</p></div><figure><img src="docs/img/5-urcarea.jpg" width="960" height="542" alt="" data-a="e5" loading="lazy"></figure></li>
+ </ol>
+</section>
+<section id="seara">
+ <h2 data-t="h_se">Apoi vine seara de joc.</h2>
+ <div class="seara">
+  <div><figure><img src="docs/img/6-labirint.jpg" width="782" height="588" alt="" data-a="s1" loading="lazy"></figure><h3 data-t="s1">Labirint la persoana întâi</h3><p data-t="s1p">Fiecare masă are labirintul ei, cu adâncuri, uși, capcane și ființe cu care poți vorbi sau lupta.</p></div>
+  <div><figure><img src="docs/img/8-campanie.jpg" width="1200" height="853" alt="" data-a="s2" loading="lazy"></figure><h3 data-t="s2">Trei acte, o singură gardă</h3><p data-t="s2p">Obiectivele meselor coboară garda Comandantului, alarmele o ridică. Când lesa se rupe, cei legați nu mai pot fi arși.</p></div>
+  <div><figure><img src="docs/img/7-specii.jpg" width="1200" height="853" alt="" data-a="s3" loading="lazy"></figure><h3 data-t="s3">O mie și una de specii</h3><p data-t="s3p">De la cimpanzei la ciuperci și ipoteze moderne: fiecare poate fi urcată, poate refuza și poate vota.</p></div>
+  <div><figure><img src="docs/img/9-figurine.jpg" width="1200" height="853" alt="" data-a="s4" loading="lazy"></figure><h3 data-t="s4">Cărți, figurine, hârtie</h3><p data-t="s4p">Turneu de cărți, hartă de luptă, figurine și o trusă de tipărit pentru o seară fără ecrane.</p></div>
+ </div>
+</section>
+<section id="sala">
+ <h2 data-t="h_sa">Sala întreagă joacă, nu doar mesele.</h2>
+ <p data-t="p_sa1">Spectatorii primesc o specie și un vot pe care îl cântă spre telefonul mesei de comandă. Telefoanele ridicate luminează celula de pe proiector. Mesele își trimit rapoartele prin coduri, coduri QR sau sunet.</p>
+ <p data-t="p_sa2">Nimic din toate acestea nu are nevoie de internet, de cont sau de un server.</p>
+ <figure style="max-width:44rem;margin-top:1.6rem"><video id="demo" controls preload="none" poster="docs/img/2-galeria.jpg" width="800" height="560"><source src="docs/demo.webm" type="video/webm"><track id="sub" kind="subtitles" srclang="ro" src="docs/demo.ro.vtt" default></video><figcaption data-t="vid">Treizeci de secunde, fără sunet, cu subtitrare în limba aleasă.</figcaption></figure>
+</section>
+<section id="cum">
+ <h2 data-t="h_cu">Cum pornești</h2>
+ <ol class="pasi"><li data-t="c1">Deschide jocul în browser. Îl poți salva pe telefon și merge fără rețea.</li><li data-t="c2">Joacă Începutul sau apasă „Sari direct la joc”.</li><li data-t="c3">În fila Eveniment adaugi jucătorii; mesele de câte 4–5 se formează singure.</li><li data-t="c4">Fiecare masă își deschide Labirintul; masa de comandă urmărește Campania.</li><li data-t="c5">La sfârșit, cei eliberați votează ce se întâmplă cu ancora.</li></ol>
+ <p><a class="btn one" href="COMANDOR.html" data-t="open">Deschide jocul</a><a class="btn two" href="COMANDOR.html" download data-t="save">Salvează fișierul</a></p>
+ <p class="docs"><a id="ghid" href="docs/GUIDE.ro.md" data-t="d1">Ghidul complet</a><a id="readme" href="README.ro.md" data-t="d2">README</a><a href="CHANGELOG.md" data-t="d3">Istoricul versiunilor</a><a href="https://github.com/chiuta/COMANDOR" data-t="d4">Codul sursă</a></p>
+</section>
+</main>
+<footer>
+ <p data-t="ft1">Făcut de Alexandru-Ionuț Chiuță (Alexio), inginer și autor de science-fiction. Proiect independent. Poveste, reguli, nume, cifre și imagini originale; nu este afiliat cu autorii vreunui joc care a inspirat o mecanică.</p>
+ <p data-t="ft2">COMANDOR este un nume de lucru. Versiunea 0.32 · 11 decembrie 2026.</p>
+ <p>© 2026 Alexandru-Ionuț Chiuță · <a href="LICENSE">Apache-2.0</a> · <a href="https://chiuta.ro">chiuta.ro</a> · <a href="https://github.com/chiuta/COMANDOR">GitHub</a> · <a href="https://buymeacoffee.com/echo.of.the.strings" rel="noopener">Buy Me a Coffee</a></p>
+</footer>
+<script>
+"use strict";
+const T={
+ro:{},
+en:{skip:"Skip to content",tema:"Theme",sub:"A role-playing game for a whole hall, in a single file that runs without a network. It begins in a dark cell.",gand:"Gather your thought",open:"Open the game",more:"See what is inside",
+h_ce:"You bring people to the tables. The rest is in the file.",p_ce1:"COMANDOR runs a multi-table role-playing night in which every table pursues the same aim: to stop Commander Varkas from rising before he burns, as fuel, the minds of those he keeps on a leash.",p_ce2:"It seats the players, keeps the guard and the alert up to date, generates labyrinths, battles, cards and paper miniatures, and at the end counts the votes of the freed. Everything you see is drawn on the spot from fractals; no image is downloaded.",
+f1:"HTML file, nothing to install",f2:"bytes sent over the network",f3:"non-human species, each with a portrait and a voice",f4:"interface languages",
+h_in:"The game begins with a single button.",p_in:"The prologue has five stages, and the app's tabs open as you pass them. What you decide here gives the Commander the temper the tables will meet.",
+e1:"The cell",e1p:"Darkness and one thought. With each press the room brightens, and in the corner the Weaver rises.",e2:"The silent gallery",e2p:"You gather lichen, raise nests, take in uplifted beings and give them work. One day the Weaver ties a thread to each wrist.",e3:"The path",e3p:"You set out with counted provisions across a land in relief: outposts, grottoes, seams, and a thread that brings you home.",e4:"The Bell",e4p:"Under the rock sits a metal bell the size of a house, mouth upward. You thicken its shell and strengthen its breath with black iron.",e5:"The rising",e5p:"You fly through debris: alone, as two, with a second phone as a lever, or carried by the hum of the hall.",
+h_se:"Then comes the night of the game.",s1:"A first-person labyrinth",s1p:"Each table has its own labyrinth, with depths, doors, traps and beings you can talk to or fight.",s2:"Three acts, a single guard",s2p:"The tables' objectives lower the Commander's guard; alarms raise it. When the leash breaks, the bound can no longer be burnt.",s3:"A thousand and one species",s3p:"From chimpanzees to fungi and modern hypotheses: each can be uplifted, can refuse, and can vote.",s4:"Cards, miniatures, paper",s4p:"A card tournament, a battle map, miniatures and a printable kit for a night without screens.",
+h_sa:"The whole hall plays, not only the tables.",p_sa1:"Spectators receive a species and a vote which they sing to the command table's phone. Raised phones light the cell on the projector. Tables send their reports by codes, QR codes or sound.",p_sa2:"None of this needs the internet, an account or a server.",vid:"Thirty seconds, silent, with subtitles in the chosen language.",
+h_cu:"How to start",c1:"Open the game in a browser. You can save it to your phone and it runs without a network.",c2:"Play the Beginning or press “Go straight to the game”.",c3:"Add the players in the Event tab; tables of 4–5 form by themselves.",c4:"Each table opens its Labyrinth; the command table follows the Campaign.",c5:"At the end, the freed vote on what becomes of the anchor.",save:"Save the file",d1:"The full guide",d2:"README",d3:"Version history",d4:"Source code",
+ft1:"Made by Alexandru-Ionuț Chiuță (Alexio), engineer and science-fiction author. An independent project. Story, rules, names, numbers and images are original; not affiliated with the makers of any game that inspired a mechanic.",ft2:"COMANDOR is a working name. Version 0.32 · 11 December 2026.",
+hint:["It is dark. Press again.","Stone walls. Press again.","Someone is breathing in the corner.","The door was never locked."]},
+fr:{skip:"Aller au contenu",tema:"Thème",sub:"Un jeu de rôle pour toute une salle, dans un seul fichier qui fonctionne sans réseau. Il commence dans une cellule obscure.",gand:"Rassemble ta pensée",open:"Ouvrir le jeu",more:"Voir ce qu'il contient",
+h_ce:"Vous réunissez les gens autour des tables. Le reste est dans le fichier.",p_ce1:"COMANDOR mène une soirée de jeu de rôle à plusieurs tables qui poursuivent le même but : empêcher l'ascension du Commandant Varkas avant qu'il ne brûle, comme combustible, les esprits de ceux qu'il tient en laisse.",p_ce2:"Il répartit les joueurs, tient à jour la garde et l'alerte, génère labyrinthes, batailles, cartes et figurines de papier, puis compte à la fin les voix des libérés. Tout ce que vous voyez est dessiné sur place à partir de fractales ; aucune image n'est téléchargée.",
+f1:"fichier HTML, sans installation",f2:"octet envoyé sur le réseau",f3:"espèces non humaines, chacune avec portrait et voix",f4:"langues d'interface",
+h_in:"Le jeu commence par un seul bouton.",p_in:"Le prologue compte cinq étapes, et les onglets de l'application s'ouvrent à mesure que vous les franchissez. Ce que vous décidez ici donne au Commandant le tempérament que rencontreront les tables.",
+e1:"La cellule",e1p:"L'obscurité et une pensée. À chaque pression la pièce s'éclaire, et dans le coin la Tisseuse se lève.",e2:"La galerie silencieuse",e2p:"Vous cueillez des lichens, dressez des nids, accueillez des êtres élevés et leur donnez du travail. Un jour, la Tisseuse leur noue un fil au poignet.",e3:"Le sentier",e3p:"Vous partez avec des provisions comptées à travers un pays en relief : avant-postes, grottes, filons, et un fil qui vous ramène.",e4:"La Cloche",e4p:"Sous le rocher repose une cloche de métal grande comme une maison, l'ouverture vers le haut. Vous épaississez sa coque et renforcez son souffle avec du fer noir.",e5:"L'ascension",e5p:"Vous volez parmi les débris : seul, à deux, avec un second téléphone pour levier, ou porté par la rumeur de la salle.",
+h_se:"Vient ensuite la soirée de jeu.",s1:"Un labyrinthe à la première personne",s1p:"Chaque table a son labyrinthe, avec des profondeurs, des portes, des pièges et des êtres à qui parler ou à combattre.",s2:"Trois actes, une seule garde",s2p:"Les objectifs des tables font baisser la garde du Commandant ; les alarmes la relèvent. Quand la laisse se rompt, ceux qui sont liés ne peuvent plus être brûlés.",s3:"Mille et une espèces",s3p:"Des chimpanzés aux champignons et aux hypothèses modernes : chacune peut être élevée, peut refuser et peut voter.",s4:"Cartes, figurines, papier",s4p:"Un tournoi de cartes, une carte de bataille, des figurines et un kit à imprimer pour une soirée sans écrans.",
+h_sa:"Toute la salle joue, pas seulement les tables.",p_sa1:"Les spectateurs reçoivent une espèce et une voix qu'ils chantent vers le téléphone de la table de commandement. Les téléphones levés éclairent la cellule sur le projecteur. Les tables envoient leurs rapports par codes, codes QR ou par le son.",p_sa2:"Rien de tout cela ne demande Internet, un compte ou un serveur.",vid:"Trente secondes, sans son, sous-titrées dans la langue choisie.",
+h_cu:"Pour commencer",c1:"Ouvrez le jeu dans un navigateur. Vous pouvez l'enregistrer sur le téléphone ; il fonctionne sans réseau.",c2:"Jouez le Début ou appuyez sur « Aller directement au jeu ».",c3:"Ajoutez les joueurs dans l'onglet Événement ; les tables de 4–5 se forment toutes seules.",c4:"Chaque table ouvre son Labyrinthe ; la table de commandement suit la Campagne.",c5:"À la fin, les libérés votent sur le sort de l'ancre.",save:"Enregistrer le fichier",d1:"Le guide complet",d2:"README",d3:"Historique des versions",d4:"Code source",
+ft1:"Réalisé par Alexandru-Ionuț Chiuță (Alexio), ingénieur et auteur de science-fiction. Projet indépendant. Histoire, règles, noms, chiffres et images sont originaux ; sans lien avec les auteurs des jeux qui ont inspiré une mécanique.",ft2:"COMANDOR est un nom de travail. Version 0.32 · 11 décembre 2026.",
+hint:["Il fait noir. Appuyez encore.","Des murs de pierre. Appuyez encore.","Quelqu'un respire dans le coin.","La porte n'a jamais été verrouillée."]},
+it:{skip:"Vai al contenuto",tema:"Tema",sub:"Un gioco di ruolo per un'intera sala, in un solo file che funziona senza rete. Comincia in una cella buia.",gand:"Raccogli il pensiero",open:"Apri il gioco",more:"Guarda cosa c'è dentro",
+h_ce:"Tu porti le persone ai tavoli. Il resto è nel file.",p_ce1:"COMANDOR conduce una serata di gioco di ruolo a più tavoli che inseguono lo stesso scopo: fermare l'ascesa del Comandante Varkas prima che bruci, come combustibile, le menti di chi tiene al guinzaglio.",p_ce2:"Distribuisce i giocatori, tiene aggiornate guardia e allerta, genera labirinti, battaglie, carte e miniature di carta, e alla fine conta i voti dei liberati. Tutto ciò che vedi è disegnato sul momento a partire da frattali; nessuna immagine viene scaricata.",
+f1:"file HTML, senza installazione",f2:"byte inviati in rete",f3:"specie non umane, ognuna con ritratto e voce",f4:"lingue dell'interfaccia",
+h_in:"Il gioco comincia con un solo pulsante.",p_in:"Il prologo ha cinque tappe, e le schede dell'app si aprono man mano che le superi. Ciò che decidi qui dà al Comandante l'indole che i tavoli incontreranno.",
+e1:"La cella",e1p:"Buio e un pensiero. A ogni pressione la stanza si rischiara, e nell'angolo si alza la Tessitrice.",e2:"La galleria silenziosa",e2p:"Raccogli licheni, alzi nidi, accogli esseri elevati e dai loro lavoro. Un giorno la Tessitrice lega un filo a ogni polso.",e3:"Il sentiero",e3p:"Parti con provviste contate attraverso una terra in rilievo: avamposti, grotte, filoni e un filo che ti riporta a casa.",e4:"La Campana",e4p:"Sotto la roccia c'è una campana di metallo grande come una casa, con la bocca in su. Ne ispessisci il guscio e ne rafforzi il soffio con ferro nero.",e5:"L'ascesa",e5p:"Voli tra i detriti: da solo, in due, con un secondo telefono come leva, o portato dal brusio della sala.",
+h_se:"Poi viene la serata di gioco.",s1:"Un labirinto in prima persona",s1p:"Ogni tavolo ha il suo labirinto, con profondità, porte, trappole ed esseri con cui parlare o combattere.",s2:"Tre atti, una sola guardia",s2p:"Gli obiettivi dei tavoli abbassano la guardia del Comandante; gli allarmi la alzano. Quando il guinzaglio si spezza, i legati non possono più essere bruciati.",s3:"Mille e una specie",s3p:"Dagli scimpanzé ai funghi e alle ipotesi moderne: ognuna può essere elevata, può rifiutare e può votare.",s4:"Carte, miniature, carta",s4p:"Un torneo di carte, una mappa di battaglia, miniature e un kit da stampare per una serata senza schermi.",
+h_sa:"Gioca tutta la sala, non solo i tavoli.",p_sa1:"Gli spettatori ricevono una specie e un voto che cantano verso il telefono del tavolo di comando. I telefoni alzati illuminano la cella sul proiettore. I tavoli inviano i rapporti con codici, codici QR o con il suono.",p_sa2:"Niente di tutto questo richiede Internet, un account o un server.",vid:"Trenta secondi, senza audio, con sottotitoli nella lingua scelta.",
+h_cu:"Come cominciare",c1:"Apri il gioco nel browser. Puoi salvarlo sul telefono e funziona senza rete.",c2:"Gioca l'Inizio o premi «Vai direttamente al gioco».",c3:"Aggiungi i giocatori nella scheda Evento; i tavoli da 4–5 si formano da soli.",c4:"Ogni tavolo apre il suo Labirinto; il tavolo di comando segue la Campagna.",c5:"Alla fine i liberati votano sulla sorte dell'ancora.",save:"Salva il file",d1:"La guida completa",d2:"README",d3:"Cronologia delle versioni",d4:"Codice sorgente",
+ft1:"Creato da Alexandru-Ionuț Chiuță (Alexio), ingegnere e autore di fantascienza. Progetto indipendente. Storia, regole, nomi, numeri e immagini sono originali; non è affiliato agli autori di alcun gioco che abbia ispirato una meccanica.",ft2:"COMANDOR è un nome di lavoro. Versione 0.32 · 11 dicembre 2026.",
+hint:["È buio. Premi ancora.","Muri di pietra. Premi ancora.","Qualcuno respira nell'angolo.","La porta non è mai stata chiusa a chiave."]},
+es:{skip:"Ir al contenido",tema:"Tema",sub:"Un juego de rol para toda una sala, en un solo archivo que funciona sin red. Empieza en una celda oscura.",gand:"Reúne tu pensamiento",open:"Abrir el juego",more:"Ver qué hay dentro",
+h_ce:"Tú reúnes a la gente en las mesas. Lo demás está en el archivo.",p_ce1:"COMANDOR dirige una velada de rol con varias mesas que persiguen el mismo fin: detener el ascenso del Comandante Varkas antes de que queme, como combustible, las mentes de quienes mantiene con correa.",p_ce2:"Reparte a los jugadores, mantiene al día la guardia y la alerta, genera laberintos, batallas, cartas y miniaturas de papel, y al final cuenta los votos de los liberados. Todo lo que ves se dibuja al momento a partir de fractales; no se descarga ninguna imagen.",
+f1:"archivo HTML, sin instalación",f2:"bytes enviados por la red",f3:"especies no humanas, cada una con retrato y voz",f4:"idiomas de interfaz",
+h_in:"El juego empieza con un solo botón.",p_in:"El prólogo tiene cinco etapas, y las pestañas de la aplicación se abren a medida que las superas. Lo que decidas aquí le da al Comandante el temple con el que lo encontrarán las mesas.",
+e1:"La celda",e1p:"Oscuridad y un pensamiento. Con cada pulsación la estancia se ilumina, y en el rincón se levanta la Tejedora.",e2:"La galería silenciosa",e2p:"Recoges líquenes, levantas nidos, acoges a seres elevados y les das trabajo. Un día la Tejedora les ata un hilo a la muñeca.",e3:"El sendero",e3p:"Partes con provisiones contadas por una tierra en relieve: puestos, grutas, filones y un hilo que te lleva a casa.",e4:"La Campana",e4p:"Bajo la roca hay una campana de metal grande como una casa, con la boca hacia arriba. Engrosas su casco y refuerzas su aliento con hierro negro.",e5:"El ascenso",e5p:"Vuelas entre escombros: solo, entre dos, con un segundo teléfono como palanca, o llevado por el rumor de la sala.",
+h_se:"Después llega la velada de juego.",s1:"Un laberinto en primera persona",s1p:"Cada mesa tiene su laberinto, con profundidades, puertas, trampas y seres con los que hablar o luchar.",s2:"Tres actos, una sola guardia",s2p:"Los objetivos de las mesas bajan la guardia del Comandante; las alarmas la suben. Cuando la correa se rompe, los atados ya no pueden ser quemados.",s3:"Mil y una especies",s3p:"De los chimpancés a los hongos y las hipótesis modernas: cada una puede ser elevada, puede negarse y puede votar.",s4:"Cartas, miniaturas, papel",s4p:"Un torneo de cartas, un mapa de batalla, miniaturas y un kit imprimible para una velada sin pantallas.",
+h_sa:"Juega toda la sala, no solo las mesas.",p_sa1:"Los espectadores reciben una especie y un voto que cantan hacia el teléfono de la mesa de mando. Los teléfonos levantados iluminan la celda en el proyector. Las mesas envían sus informes con códigos, códigos QR o sonido.",p_sa2:"Nada de esto necesita Internet, una cuenta ni un servidor.",vid:"Treinta segundos, sin sonido, con subtítulos en el idioma elegido.",
+h_cu:"Cómo empezar",c1:"Abre el juego en el navegador. Puedes guardarlo en el teléfono y funciona sin red.",c2:"Juega el Comienzo o pulsa «Ir directamente al juego».",c3:"Añade a los jugadores en la pestaña Evento; las mesas de 4–5 se forman solas.",c4:"Cada mesa abre su Laberinto; la mesa de mando sigue la Campaña.",c5:"Al final, los liberados votan qué será del ancla.",save:"Guardar el archivo",d1:"La guía completa",d2:"README",d3:"Historial de versiones",d4:"Código fuente",
+ft1:"Hecho por Alexandru-Ionuț Chiuță (Alexio), ingeniero y autor de ciencia ficción. Proyecto independiente. Historia, reglas, nombres, cifras e imágenes son originales; no está afiliado a los autores de ningún juego que haya inspirado una mecánica.",ft2:"COMANDOR es un nombre de trabajo. Versión 0.32 · 11 de diciembre de 2026.",
+hint:["Está oscuro. Pulsa otra vez.","Muros de piedra. Pulsa otra vez.","Alguien respira en el rincón.","La puerta nunca estuvo cerrada con llave."]},
+pt:{skip:"Ir para o conteúdo",tema:"Tema",sub:"Um jogo de interpretação para uma sala inteira, num único ficheiro que funciona sem rede. Começa numa cela escura.",gand:"Reúne o teu pensamento",open:"Abrir o jogo",more:"Ver o que tem dentro",
+h_ce:"Tu juntas as pessoas às mesas. O resto está no ficheiro.",p_ce1:"COMANDOR conduz uma noite de jogo com várias mesas que perseguem o mesmo fim: travar a subida do Comandante Varkas antes que ele queime, como combustível, as mentes de quem mantém pela trela.",p_ce2:"Distribui os jogadores, mantém a guarda e o alerta em dia, gera labirintos, batalhas, cartas e miniaturas de papel, e no fim conta os votos dos libertados. Tudo o que vês é desenhado na hora a partir de fractais; nenhuma imagem é descarregada.",
+f1:"ficheiro HTML, sem instalação",f2:"bytes enviados pela rede",f3:"espécies não humanas, cada uma com retrato e voz",f4:"línguas de interface",
+h_in:"O jogo começa com um único botão.",p_in:"O prólogo tem cinco etapas, e os separadores da aplicação abrem-se à medida que as passas. O que decides aqui dá ao Comandante o feitio que as mesas vão encontrar.",
+e1:"A cela",e1p:"Escuridão e um pensamento. A cada toque a sala ilumina-se, e no canto levanta-se a Tecelã.",e2:"A galeria silenciosa",e2p:"Apanhas líquenes, ergues ninhos, acolhes seres elevados e dás-lhes trabalho. Um dia a Tecelã ata um fio a cada pulso.",e3:"O trilho",e3p:"Partes com provisões contadas por uma terra em relevo: postos, grutas, filões e um fio que te leva a casa.",e4:"O Sino",e4p:"Debaixo da rocha está um sino de metal do tamanho de uma casa, de boca para cima. Engrossas-lhe o casco e reforças-lhe o sopro com ferro negro.",e5:"A subida",e5p:"Voas entre destroços: sozinho, a dois, com um segundo telemóvel como alavanca, ou levado pelo zumbido da sala.",
+h_se:"Depois vem a noite de jogo.",s1:"Um labirinto na primeira pessoa",s1p:"Cada mesa tem o seu labirinto, com profundezas, portas, armadilhas e seres com quem falar ou lutar.",s2:"Três atos, uma só guarda",s2p:"Os objetivos das mesas baixam a guarda do Comandante; os alarmes sobem-na. Quando a trela se quebra, os atados já não podem ser queimados.",s3:"Mil e uma espécies",s3p:"Dos chimpanzés aos fungos e às hipóteses modernas: cada uma pode ser elevada, pode recusar e pode votar.",s4:"Cartas, miniaturas, papel",s4p:"Um torneio de cartas, um mapa de batalha, miniaturas e um kit para imprimir, para uma noite sem ecrãs.",
+h_sa:"A sala inteira joga, não só as mesas.",p_sa1:"Os espectadores recebem uma espécie e um voto que cantam para o telemóvel da mesa de comando. Os telemóveis erguidos iluminam a cela no projetor. As mesas enviam os relatórios por códigos, códigos QR ou som.",p_sa2:"Nada disto precisa de Internet, de uma conta ou de um servidor.",vid:"Trinta segundos, sem som, com legendas na língua escolhida.",
+h_cu:"Como começar",c1:"Abre o jogo no navegador. Podes guardá-lo no telemóvel e funciona sem rede.",c2:"Joga o Início ou carrega em «Ir diretamente para o jogo».",c3:"Acrescenta os jogadores no separador Evento; as mesas de 4–5 formam-se sozinhas.",c4:"Cada mesa abre o seu Labirinto; a mesa de comando segue a Campanha.",c5:"No fim, os libertados votam o destino da âncora.",save:"Guardar o ficheiro",d1:"O guia completo",d2:"README",d3:"Histórico de versões",d4:"Código-fonte",
+ft1:"Feito por Alexandru-Ionuț Chiuță (Alexio), engenheiro e autor de ficção científica. Projeto independente. História, regras, nomes, números e imagens são originais; não é afiliado aos autores de nenhum jogo que tenha inspirado uma mecânica.",ft2:"COMANDOR é um nome de trabalho. Versão 0.32 · 11 de dezembro de 2026.",
+hint:["Está escuro. Carrega outra vez.","Paredes de pedra. Carrega outra vez.","Alguém respira no canto.","A porta nunca esteve trancada."]},
+de:{skip:"Zum Inhalt springen",tema:"Design",sub:"Ein Rollenspiel für einen ganzen Saal, in einer einzigen Datei, die ohne Netz läuft. Es beginnt in einer dunklen Zelle.",gand:"Sammle deinen Gedanken",open:"Spiel öffnen",more:"Sehen, was drin ist",
+h_ce:"Du bringst die Leute an die Tische. Der Rest steckt in der Datei.",p_ce1:"COMANDOR leitet einen Rollenspielabend mit mehreren Tischen, die dasselbe Ziel verfolgen: den Aufstieg von Kommandant Varkas aufzuhalten, bevor er die Geister derer, die er an der Leine hält, als Brennstoff verbrennt.",p_ce2:"Es verteilt die Spieler, hält Wache und Alarm aktuell, erzeugt Labyrinthe, Schlachten, Karten und Papierfiguren und zählt am Ende die Stimmen der Befreiten. Alles, was du siehst, wird an Ort und Stelle aus Fraktalen gezeichnet; kein Bild wird heruntergeladen.",
+f1:"HTML-Datei, keine Installation",f2:"Bytes ins Netz gesendet",f3:"nichtmenschliche Arten, jede mit Porträt und Stimme",f4:"Oberflächensprachen",
+h_in:"Das Spiel beginnt mit einer einzigen Schaltfläche.",p_in:"Der Prolog hat fünf Etappen, und die Reiter der App öffnen sich, während du sie durchläufst. Was du hier entscheidest, gibt dem Kommandanten die Wesensart, der die Tische begegnen.",
+e1:"Die Zelle",e1p:"Dunkelheit und ein Gedanke. Mit jedem Druck wird der Raum heller, und in der Ecke erhebt sich die Weberin.",e2:"Der stille Stollen",e2p:"Du sammelst Flechten, baust Nester, nimmst erhobene Wesen auf und gibst ihnen Arbeit. Eines Tages bindet die Weberin jedem einen Faden ums Handgelenk.",e3:"Der Pfad",e3p:"Du brichst mit abgezählten Vorräten durch ein Land im Relief auf: Vorposten, Grotten, Adern und ein Faden, der dich heimbringt.",e4:"Die Glocke",e4p:"Unter dem Fels ruht eine haushohe Metallglocke, die Öffnung nach oben. Du verstärkst ihre Hülle und ihren Atem mit Schwarzeisen.",e5:"Der Aufstieg",e5p:"Du fliegst durch Trümmer: allein, zu zweit, mit einem zweiten Telefon als Hebel oder getragen vom Summen des Saals.",
+h_se:"Dann kommt der Spielabend.",s1:"Ein Labyrinth aus der Ich-Sicht",s1p:"Jeder Tisch hat sein eigenes Labyrinth mit Tiefen, Türen, Fallen und Wesen, mit denen man reden oder kämpfen kann.",s2:"Drei Akte, eine einzige Wache",s2p:"Die Ziele der Tische senken die Wache des Kommandanten; Alarme heben sie. Reißt die Leine, können die Gebundenen nicht mehr verbrannt werden.",s3:"Tausendundeine Art",s3p:"Von Schimpansen bis zu Pilzen und modernen Hypothesen: Jede kann erhoben werden, kann sich weigern und kann abstimmen.",s4:"Karten, Figuren, Papier",s4p:"Ein Kartenturnier, eine Schlachtkarte, Figuren und ein druckbares Set für einen Abend ohne Bildschirme.",
+h_sa:"Der ganze Saal spielt, nicht nur die Tische.",p_sa1:"Zuschauer erhalten eine Art und eine Stimme, die sie dem Telefon des Kommandotisches vorsingen. Erhobene Telefone erhellen die Zelle auf dem Projektor. Die Tische senden ihre Berichte per Code, QR-Code oder Ton.",p_sa2:"Nichts davon braucht Internet, ein Konto oder einen Server.",vid:"Dreißig Sekunden, ohne Ton, mit Untertiteln in der gewählten Sprache.",
+h_cu:"So fängst du an",c1:"Öffne das Spiel im Browser. Du kannst es auf dem Telefon speichern, und es läuft ohne Netz.",c2:"Spiele den Anfang oder drücke „Direkt zum Spiel“.",c3:"Füge die Spieler im Reiter Ereignis hinzu; Tische zu 4–5 bilden sich von selbst.",c4:"Jeder Tisch öffnet sein Labyrinth; der Kommandotisch verfolgt die Kampagne.",c5:"Am Ende stimmen die Befreiten ab, was aus dem Anker wird.",save:"Datei speichern",d1:"Die vollständige Anleitung",d2:"README",d3:"Versionsgeschichte",d4:"Quellcode",
+ft1:"Gemacht von Alexandru-Ionuț Chiuță (Alexio), Ingenieur und Science-Fiction-Autor. Ein unabhängiges Projekt. Geschichte, Regeln, Namen, Zahlen und Bilder sind eigenständig; keine Verbindung zu den Machern eines Spiels, das eine Mechanik angeregt hat.",ft2:"COMANDOR ist ein Arbeitstitel. Version 0.32 · 11. Dezember 2026.",
+hint:["Es ist dunkel. Drück noch einmal.","Steinwände. Drück noch einmal.","In der Ecke atmet jemand.","Die Tür war nie verschlossen."]},
+hu:{skip:"Ugrás a tartalomhoz",tema:"Téma",sub:"Szerepjáték egy egész teremnek, egyetlen fájlban, amely hálózat nélkül is működik. Egy sötét cellában kezdődik.",gand:"Szedd össze a gondolatod",open:"A játék megnyitása",more:"Nézd meg, mi van benne",
+h_ce:"Te az asztalokhoz ülteted az embereket. A többi a fájlban van.",p_ce1:"A COMANDOR egy többasztalos szerepjátékestet vezet, ahol minden asztal ugyanazt akarja: megállítani Varkas parancsnok felemelkedését, mielőtt tüzelőként elégetné azok elméjét, akiket pórázon tart.",p_ce2:"Asztalokhoz osztja a játékosokat, naprakészen tartja az őrséget és a riadót, labirintusokat, csatákat, kártyákat és papírfigurákat készít, a végén pedig megszámolja a kiszabadítottak szavazatait. Minden, amit látsz, helyben, fraktálokból rajzolódik; egyetlen kép sem töltődik le.",
+f1:"HTML-fájl, telepítés nélkül",f2:"bájt megy ki a hálózatra",f3:"nem emberi faj, mindegyik arcképpel és hanggal",f4:"felületi nyelv",
+h_in:"A játék egyetlen gombbal kezdődik.",p_in:"Az előjáték öt szakaszból áll, és az alkalmazás lapjai úgy nyílnak meg, ahogy haladsz. Amit itt eldöntesz, az adja a Parancsnok természetét, amellyel az asztalok találkoznak.",
+e1:"A cella",e1p:"Sötétség és egy gondolat. Minden nyomásra világosabb a helyiség, és a sarokban felemelkedik a Szövőnő.",e2:"A néma tárna",e2p:"Zuzmót gyűjtesz, fészkeket építesz, felemelt lényeket fogadsz be, és munkát adsz nekik. Egy nap a Szövőnő fonalat köt mindegyikük csuklójára.",e3:"Az ösvény",e3p:"Kimért útravalóval indulsz egy domborzatos vidéken át: őrhelyek, barlangok, telérek és egy fonal, amely hazavisz.",e4:"A Harang",e4p:"A szikla alatt ház nagyságú fémharang áll, szájával fölfelé. Feketevassal vastagítod a burkát és erősíted a leheletét.",e5:"A felemelkedés",e5p:"Törmelék között repülsz: egyedül, ketten, egy második telefonnal mint karral, vagy a terem zúgásától hajtva.",
+h_se:"Aztán jön a játék estéje.",s1:"Belső nézetű labirintus",s1p:"Minden asztalnak saját labirintusa van mélységekkel, ajtókkal, csapdákkal és lényekkel, akikkel beszélni vagy harcolni lehet.",s2:"Három felvonás, egyetlen őrség",s2p:"Az asztalok céljai csökkentik a Parancsnok őrségét; a riadók növelik. Ha a póráz elszakad, a megkötötteket többé nem lehet elégetni.",s3:"Ezeregy faj",s3p:"A csimpánzoktól a gombákig és a modern hipotézisekig: mindegyik felemelhető, nemet mondhat és szavazhat.",s4:"Kártyák, figurák, papír",s4p:"Kártyabajnokság, csatatérkép, figurák és nyomtatható készlet egy képernyő nélküli estéhez.",
+h_sa:"Az egész terem játszik, nem csak az asztalok.",p_sa1:"A nézők kapnak egy fajt és egy szavazatot, amelyet a parancsnoki asztal telefonjának énekelnek el. A felemelt telefonok megvilágítják a cellát a kivetítőn. Az asztalok kóddal, QR-kóddal vagy hanggal küldik a jelentéseiket.",p_sa2:"Mindehhez nem kell sem internet, sem fiók, sem szerver.",vid:"Harminc másodperc, hang nélkül, felirattal a választott nyelven.",
+h_cu:"Így kezdd el",c1:"Nyisd meg a játékot a böngészőben. Elmentheted a telefonodra, és hálózat nélkül is működik.",c2:"Játszd végig a Kezdetet, vagy nyomd meg az „Egyenesen a játékhoz” gombot.",c3:"Az Esemény lapon add hozzá a játékosokat; a 4–5 fős asztalok maguktól alakulnak ki.",c4:"Minden asztal megnyitja a Labirintusát; a parancsnoki asztal a Kampányt követi.",c5:"A végén a kiszabadítottak szavaznak a horgony sorsáról.",save:"A fájl mentése",d1:"A teljes útmutató",d2:"README",d3:"Verziótörténet",d4:"Forráskód",
+ft1:"Készítette Alexandru-Ionuț Chiuță (Alexio) mérnök és sci-fi-szerző. Független projekt. A történet, a szabályok, a nevek, a számok és a képek eredetiek; nem áll kapcsolatban egyetlen olyan játék készítőivel sem, amely egy mechanikát ihletett.",ft2:"A COMANDOR munkacím. 0.32-es verzió · 2026. december 11.",
+hint:["Sötét van. Nyomd meg újra.","Kőfalak. Nyomd meg újra.","Valaki lélegzik a sarokban.","Az ajtó sosem volt bezárva."]}};
+const RO_HINT=["E întuneric. Apasă din nou.","Pereți de piatră. Apasă din nou.","În colț respiră cineva.","Ușa nu a fost niciodată încuiată."];
+const $=s=>document.querySelector(s),root=document.documentElement;
+// româna este textul din pagină; îl păstrăm ca să ne putem întoarce la el
+document.querySelectorAll("[data-t]").forEach(e=>{T.ro[e.dataset.t]=e.textContent;});T.ro.hint=RO_HINT;
+let lang="ro",cl=0;
+function setLang(l){lang=T[l]?l:"ro";root.lang=lang;document.querySelectorAll("[data-t]").forEach(e=>{const v=T[lang][e.dataset.t];if(v)e.textContent=v;});document.querySelectorAll("[data-a]").forEach(e=>{e.alt=T[lang][e.dataset.a]||"";});
+  const md=lang==="en"?"":"."+lang;$("#ghid").href="https://github.com/chiuta/COMANDOR/blob/main/docs/GUIDE"+md+".md";$("#readme").href="https://github.com/chiuta/COMANDOR/blob/main/README"+md+".md";$("#sub").src="docs/demo."+lang+".vtt";$("#sub").srclang=lang;$("#lang").value=lang;hint();try{localStorage.setItem("comandor-site-lang",lang);}catch(e){}}
+function hint(){$("#hint").textContent=cl>0&&cl<5?T[lang].hint[Math.min(3,cl-1)]:"";}
+$("#lang").onchange=e=>setLang(e.target.value);
+$("#tema").onclick=()=>{const t=root.dataset.theme==="light"?"dark":"light";root.dataset.theme=t;try{localStorage.setItem("comandor-site-theme",t);}catch(e){}};
+try{const t=localStorage.getItem("comandor-site-theme");if(t)root.dataset.theme=t;}catch(e){}
+let saved=null;try{saved=localStorage.getItem("comandor-site-lang");}catch(e){}
+setLang(saved||(navigator.language||"ro").slice(0,2));
+// celula: pagina pornește în întuneric și se luminează la fiecare gând; derularea o luminează oricum
+const lum=v=>{root.style.setProperty("--lum",v);};
+function think(){cl=Math.min(5,cl+1);lum(Math.min(1,cl/4));hint();if(cl>=4)$("#gand").hidden=true;}
+$("#gand").onclick=think;lum(0);
+addEventListener("scroll",()=>{if(cl<4&&scrollY>80){cl=5;lum(1);hint();$("#gand").hidden=true;}},{passive:true});
+// scena din antet: încăpere în perspectivă, un fir care atârnă și un clopot la capătul lui
+const cv=$("#cel"),g=cv.getContext("2d"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function draw(ts){const W=cv.width=cv.clientWidth,H=cv.height=cv.clientHeight,t=still?0:ts/1000,L=Math.min(1,cl/4),cx=W*.68,cy=H*.46,d=Math.min(W,H)*.34;
+  g.fillStyle="#060504";g.fillRect(0,0,W,H);
+  const wall=(pts,b)=>{g.beginPath();pts.forEach((p,k)=>k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();const v=Math.round(b*L);g.fillStyle="rgb("+[v*1.05,v*.92,v*.78].map(Math.round).join(",")+")";g.fill();};
+  const a=[cx-d,cy-d*.62],b=[cx+d,cy-d*.62],c=[cx+d,cy+d*.62],e=[cx-d,cy+d*.62];
+  wall([[0,0],[W,0],b,a],34);wall([[0,0],a,e,[0,H]],52);wall([[W,0],b,c,[W,H]],52);wall([[0,H],e,c,[W,H]],70);wall([a,b,c,e],84);
+  wall([[cx-d*.16,cy+d*.62],[cx+d*.16,cy+d*.62],[cx+d*.16,cy+d*.05],[cx-d*.16,cy+d*.05]],cl>=4?190:24);
+  const hx=Math.min(W*.93,cx+d*1.3),sway=Math.sin(t*.9)*d*.05,bx=hx+sway,by=cy+d*.1;
+  g.strokeStyle="rgba(217,164,65,"+(.35+.65*L)+")";g.lineWidth=2;g.beginPath();g.moveTo(hx,0);g.quadraticCurveTo(hx,by*.6,bx,by);g.stroke();
+  g.beginPath();g.moveTo(bx-d*.05,by);g.lineTo(bx+d*.05,by);g.lineTo(bx+d*.11,by+d*.2);g.lineTo(bx-d*.11,by+d*.2);g.closePath();g.stroke();
+  const R=d*(.18+L*.9),gr=g.createRadialGradient(cx,cy-d*.1,0,cx,cy-d*.1,R);gr.addColorStop(0,"rgba(255,214,130,"+(.25+.5*L)+")");gr.addColorStop(1,"rgba(255,214,130,0)");g.fillStyle=gr;g.beginPath();g.arc(cx,cy-d*.1,R,0,7);g.fill();
+  if(cl>=3){g.fillStyle="rgba(150,118,84,"+L+")";g.beginPath();g.moveTo(cx+d*.62,cy+d*.62);g.lineTo(cx+d*.78,cy+d*.62);g.lineTo(cx+d*.7,cy+d*(cl>=4?.05:.3));g.closePath();g.fill();}
+  if(!still)requestAnimationFrame(draw);}
+requestAnimationFrame(draw);if(still){addEventListener("resize",()=>draw(0));$("#gand").addEventListener("click",()=>draw(0));addEventListener("scroll",()=>draw(0),{passive:true});}
+</script>
+<noscript><style>:root{--lum:1}#gand{display:none}</style></noscript>
+</body>
+</html>

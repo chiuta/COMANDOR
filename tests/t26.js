@@ -1,0 +1,11 @@
+const {chromium}=require("playwright");
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:800}});const errs=[];p.on("pageerror",e=>errs.push(e.message));p.on("dialog",d=>d.accept());
+await p.goto("file://"+require("path").resolve(__dirname,"../COMANDOR.html"));await p.evaluate(()=>{if(typeof prSkip==="function")prSkip();});console.log(await p.title());await p.fill("#spn","Alexio");await p.click("#s-ev >> text=Pornește >> nth=0");
+console.log(await p.evaluate(()=>{const R={};go("ca");R.start=endKey()+"|"+goals().map(q=>q[1]?1:0).join("");
+ const set=(epi,fr,kl)=>{S.tables.forEach((tb,i)=>{tb.epi=epi;tb.coh=tb.coh||{};});let f=fr,k=kl;S.tables.forEach((tb,i)=>{[0,1,2].forEach(a=>coh(i));(tb.coh[S.act]||coh(i)).forEach(c=>{c.st=f>0?(f--,"f"):k>0?(k--,"k"):"";});});};
+ S.alert=10;R.chains=endKey();S.alert=2;S.dmg=hpMax();R.novote=endKey();set("n",3,1);R.together=endKey()+" freed "+freed()+" k "+cohCount("k");set("n",1,3);R.mourning=endKey();set("d",0,0);R.broken=endKey();set("k",0,0);R.transferred=endKey();
+ set("n",3,1);S.tables.forEach(tb=>tb.obj=[true,true,true]);R.goals=goals().map(q=>q[1]?1:0).join("");
+ const o={};for(const l of Object.keys(LANGS)){S.lang=l;go("ca");const tx=document.getElementById("s-ca").innerText;o[l]=tx.length+":"+(document.querySelector("#s-ca h2").textContent)+" / "+[...document.querySelectorAll("#s-ca h3")].map(e=>e.textContent).filter(s=>/5|:/.test(s)).slice(-2).join(" / ")+((l!=="ro"&&l!=="en")?(" EN-leak:"+["The game's objectives","Outcome","Anchor bonds","The Ascension","Ascension together"].filter(s=>tx.includes(s)).length):"");}
+ S.lang="ro";go("me");R.me=/Legături rupte din ancoră/.test(document.getElementById("s-me").innerText);R.sub=document.querySelector("header").innerText.replace(/\n/g," ").slice(0,90);R.kill=/[Aa]sasin|Assassin/.test(document.documentElement.outerHTML.replace(/<script>[\s\S]*<\/script>/,""));return JSON.stringify(R,null,1)+"\n"+JSON.stringify(o,null,1);}));
+await p.evaluate(()=>{S.lang="ro";go("ca");document.querySelectorAll("#s-ca .card")[2].scrollIntoView();});await p.screenshot({path:"/tmp/goals.png"});
+console.log("errors:",JSON.stringify(errs.slice(0,4)));await b.close();})();

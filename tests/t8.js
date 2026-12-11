@@ -1,0 +1,21 @@
+const {chromium}=require("playwright");
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1100,height:900}});const errs=[];p.on("pageerror",e=>errs.push(e.message));
+await p.goto("file://"+require("path").resolve(__dirname,"../COMANDOR.html"));await p.evaluate(()=>{if(typeof prSkip==="function")prSkip();});
+console.log(await p.evaluate(()=>{const o={};let bad=0;const tr={};
+ for(const P of [10,20]){S.pts=P;for(const x of [OM].concat(NH))for(const path of ["t","u"]){const q=autoB(x,path);if(usedPts(q)>P||refund(q)>6||ethPts(q)!==3||q.tr.some(k=>q.tr.includes(OPP[k]))||!bFull(q))bad++;if(P===10&&path==="t")q.tr.forEach(k=>tr[k]=(tr[k]||0)+1);}}
+ S.pts=10;o.bad=bad;o.top=Object.entries(tr).sort((a,b)=>b[1]-a[1]).slice(0,5).map(e=>e.join(":")).join(" ");o.distinct=new Set(NH.map(x=>JSON.stringify(autoB(x,"t")))).size;
+ for(let i=1;i<=8;i++)S.players.push({n:"J"+i,c:"",nh:"",path:"t"});S.dms=[{n:"A",y:5},{n:"B",y:1}];rEv();assign();
+ let u=0;for(let k=0;k<40;k++){rndAll();u+=S.players.filter(q=>q.path==="u").length;}o.upliftShare=(u/320).toFixed(2);
+ S.players[0].path="u";S.players[0].nh="pisici";
+ o.hasCircle=hasCircle();o.leashBefore=leashCut();go("me");
+ const cb=[...document.querySelectorAll("#s-me label.ck")].filter(l=>/cristalul-ancoră/.test(l.textContent));o.sharedBoxes=cb.length;cb[0].querySelector("input").click();o.leashAfter=leashCut();
+ coh(0)[0].st="f";coh(0)[1].st="k";coh(1)[0].st="f";
+ o.maj0=epiMaj();S.tables[0].epi="k";S.tables[1].epi="d";o.tie=epiMaj();S.tables[1].epi="k";o.majK=epiMaj();o.rightsK=rights().rows.map(q=>q[2]).join("");
+ S.tables[0].epi="d";S.tables[1].epi="d";o.rightsD=rights().rows.map(q=>q[2]).join("");
+ go("ca");o.registerShown=/Registrul drepturilor/.test(document.getElementById("s-ca").innerHTML);
+ go("nh");o.sheets=document.querySelectorAll("#s-nh .sheet").length;return JSON.stringify(o,null,1)}));
+await p.evaluate(()=>go("ca"));await p.screenshot({path:"/tmp/ca5.png",fullPage:true});
+await p.evaluate(()=>{go("nh");document.querySelectorAll("section").forEach(s=>s.classList.remove("printme"));document.getElementById("s-nh").classList.add("printme")});
+await p.emulateMedia({media:"print"});await p.pdf({path:"/tmp/sheets.pdf",format:"A4"});
+await p.emulateMedia({media:"screen"});await p.reload();await p.evaluate(()=>{setLang();go("nh");go("ca");go("me")});
+console.log("errors:",JSON.stringify(errs));await b.close();})();

@@ -1,0 +1,11 @@
+/* ---------- ceață și întăriri în bătălie ---------- */
+function bVis(){const B=labB,s=new Set(),mine=bAlive(0);if(!B.fog)return null;const n=B.bd?B.bd.cells.length:BW*BH;for(let k=0;k<n;k++){const x=B.bd?k:k%BW,y=B.bd?0:Math.floor(k/BW);if(mine.some(u=>hdist(u.x,u.y,x,y)<=3))s.add(x+","+y);}return s;}
+const batDrawF=batDraw;batDraw=function(anim){if(labB)labB.vs=labB.fog?bVis():null;batDrawF(anim);const B=labB,cv=$("bcv");if(!B||!cv||!B.fog||(B.bd&&!B.bd.flat))return;const vis=B.vs,g=cv.getContext("2d");g.fillStyle="rgba(6,6,10,.9)";
+  if(!B.bd){for(let y=0;y<BH;y++)for(let x=0;x<BW;x++)if(!vis.has(x+","+y)){const[cx,cy]=hexC(x,y);g.beginPath();for(let k=0;k<6;k++)g.lineTo(cx+Math.cos(k*Math.PI/3)*(HR-1),cy+Math.sin(k*Math.PI/3)*(HR-1));g.closePath();g.fill();}}
+  else{const P=B.pj||bdProj(B);B.bd.cells.forEach((c,i)=>{if(vis.has(i+",0"))return;g.beginPath();if(B.bd.flat)c.poly.forEach(v=>g.lineTo(v[0],v[1]));else g.arc(P[i][0],P[i][1],22*P[i][3],0,7);g.closePath();g.fill();});}};
+function batRecruit(){const B=labB;if(!B)return;const E=S.ex[B.i];if(B.recR===B.round){bLog(["Întăririle vin o dată pe rundă.","Reinforcements come once per round."]);return batDraw();}if(E.bw!==exWeek(E)){E.bw=exWeek(E);E.buy={};}E.buy=E.buy||{};
+  const opt=recList(B.i,E).map(id=>({id,cs:cStat(nhBy(id))})).map(o=>Object.assign(o,{n:Math.min(o.cs.grow-(E.buy[o.id]||0),Math.floor(E.au/o.cs.cost))})).filter(o=>o.n>0).sort((a,b)=>b.cs.T-a.cs.T)[0];
+  if(!opt){bLog(["Nu ai bani sau recruți pentru întăriri.","No money or recruits for reinforcements."]);return batDraw();}const own=B.u.find(u=>u.side===0&&!u.ally&&u.n>0&&u.id===opt.id);
+  if(own){own.n+=opt.n;own.n0=(own.n0||0)+opt.n;}else{if(B.u.filter(u=>u.side===0&&!u.ally&&u.n>0).length>=ARMY){bLog(["Armata are deja "+ARMY+" cete.","The army already has "+ARMY+" bands."]);return batDraw();}
+    let pos=null;if(B.bd){for(const c of B.bd.ord)if(!bAt(c,0)&&B.tr[c]!==4){pos=[c,0];break;}}else for(let y=0;y<BH&&!pos;y++)for(const x of[0,1])if(!bAt(x,y)&&!pos)pos=[x,y];if(!pos)return;B.u.push(bU(opt.id,opt.n,0,pos[0],pos[1]));}
+  E.au-=opt.n*opt.cs.cost;E.buy[opt.id]=(E.buy[opt.id]||0)+opt.n;B.recR=B.round;sfx("coin");bLog(["Întăriri: "+opt.n+" × "+nm(nhBy(opt.id))+" (−"+opt.n*opt.cs.cost+" 🫘).","Reinforcements: "+opt.n+" × "+nm(nhBy(opt.id))+" (−"+opt.n*opt.cs.cost+" 🫘)."]);save();batDraw();}

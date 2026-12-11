@@ -1,0 +1,11 @@
+/* ---------- editor de campanie ---------- */
+let ACTS0=null,MIS0=null;
+function custApply(){if(!ACTS0){ACTS0=ACTS.map(a=>({n:a.n,d:a.d,m:a.m}));MIS0=MIS.map(m=>({n:m.n,o:m.o.slice()}));}const c=S.cust||{a:[],m:[]},two=s=>[esc(s),esc(s)];
+  ACTS.forEach((a,k)=>{const q=c.a[k]||[];a.n=q[0]?two(q[0]):ACTS0[k].n;a.d=q[1]?two(q[1]):ACTS0[k].d;a.m=+q[2]>=5?Math.min(240,Math.round(+q[2])):ACTS0[k].m;});
+  MIS.forEach((m,k)=>{const q=c.m[k]||[];m.n=q[0]?two(q[0]):MIS0[k].n;m.o=[0,1,2].map(j=>q[j+1]?two(q[j+1]):MIS0[k].o[j]);});}
+function custSave(reset){S.cust=reset?{a:[],m:[]}:{a:[0,1,2].map(k=>[$("ca"+k+"n").value,$("ca"+k+"d").value,$("ca"+k+"m").value]),m:MIS.map((m,k)=>[0,1,2,3].map(j=>$("cm"+k+"_"+j).value))};clean();custApply();left=0;save();rCa();}
+function custHtml(){const c=S.cust||{a:[],m:[]},v=(q,k)=>esc((q&&q[k])||""),un=s=>String(s).replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+  return`<details class="card noprint"><summary><b>✎ ${L(["Editor de campanie","Campaign editor"])}</b> <span class="mut">· ${L(["câmpurile goale păstrează textul original","empty fields keep the original text"])}</span></summary>
+  ${ACTS.map((a,k)=>`<div class="row"><b>${t("act")} ${k+1}</b><input id="ca${k}n" maxlength="60" placeholder="${esc(un(L(ACTS0[k].n)))}" value="${v(c.a[k],0)}"><input id="ca${k}m" type="number" min="5" max="240" style="width:5.5rem" placeholder="${ACTS0[k].m} min" value="${v(c.a[k],2)}"><input id="ca${k}d" maxlength="400" style="flex:1 1 260px" placeholder="${esc(un(L(ACTS0[k].d))).slice(0,90)}…" value="${v(c.a[k],1)}"></div>`).join("")}
+  ${MIS.map((m,k)=>`<div class="row"><b>${t("mission")} ${k+1}</b>${[0,1,2,3].map(j=>`<input id="cm${k}_${j}" maxlength="${j?160:60}" style="flex:1 1 ${j?200:140}px" placeholder="${esc(un(L(j?MIS0[k].o[j-1]:MIS0[k].n)))}" value="${v(c.m[k],j)}">`).join("")}</div>`).join("")}
+  <div class="row"><button class="pri" onclick="custSave()">${L(["Salvează campania","Save the campaign"])}</button><button onclick="custSave(1)">${L(["Revino la original","Back to the original"])}</button><button onclick="pr('ca')">🖨 ${L(["Tipărește ecranul DM-ului","Print the DM screen"])}</button></div></details>`;}
