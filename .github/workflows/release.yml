@@ -24,4 +24,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ inputs.version }}
-        run: gh release create "v$VERSION" COMANDOR.html --title "COMANDOR $VERSION" --notes-file CHANGELOG.md
+        run: zip -qr comandor-lang.zip lang && gh release create "v$VERSION" COMANDOR.html comandor-lang.zip --title "COMANDOR $VERSION" --notes-file CHANGELOG.md
