@@ -1,0 +1,14 @@
+const {chromium}=require("playwright");const fs=require("fs");
+(async()=>{const b=await chromium.launch();const c=await b.newContext({acceptDownloads:true});const p=await c.newPage();const errs=[];p.on("pageerror",e=>errs.push(String(e).slice(0,200)));
+await p.goto("file://"+process.cwd().replace(/\/tests$/,"")+"/COMANDOR.html");await p.evaluate(()=>{try{prSkip();}catch(e){}});
+await p.evaluate(()=>go("ab"));await p.waitForSelector("#ui34");
+const [d]=await Promise.all([p.waitForEvent("download"),p.click("#bak-s")]);const f="/tmp/bak.json";await d.saveAs(f);
+const o=JSON.parse(fs.readFileSync(f,"utf8"));console.log("backup keys",Object.keys(o).length);
+await p.click("#ui-z1");const z=await p.evaluate(()=>document.body.style.zoom);console.log("zoom",z);
+await p.click("#ui-z0");console.log("zoom after",await p.evaluate(()=>document.body.style.zoom||"1"));
+o.lang="en";o.__marker=1;fs.writeFileSync("/tmp/bak2.json",JSON.stringify(o));
+p.on("dialog",d=>d.accept());await Promise.all([p.waitForNavigation(),p.setInputFiles("#bak-f","/tmp/bak2.json")]);
+const lang=await p.evaluate(()=>S.lang);console.log("lang after import",lang);
+fs.writeFileSync("/tmp/bad.json","{\"x\":1}");let alerted=0;p.removeAllListeners("dialog");p.on("dialog",d=>{alerted++;d.accept();});
+await p.evaluate(()=>go("ab"));await p.setInputFiles("#bak-f","/tmp/bad.json");await p.waitForTimeout(300);console.log("bad file alerts",alerted);
+console.log("errors:",JSON.stringify(errs));await b.close();})();

@@ -4,7 +4,7 @@
 
 Komandirniñ Yükselüvi — çoq masalı masa üstü oyun içün clean-room, bir dosyalı, oflayn ilova: kart turniri, miniaturalar, birinci şaxıs labirint ve taktik cenkler bar. Bütün suretler brauzerde fraktal yaratıla.
 
-Versiya: 0.33 · Soñki yañılanuv: 2026-12-11
+Versiya: 0.34 · Soñki yañılanuv: 2026-12-11
 
 [Tanıtuv sayfası](index.html) · [Qılavuz](docs/GUIDE.crh.md) · [Deñişiklikler](CHANGELOG.md)
 

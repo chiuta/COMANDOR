@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.34 — 2026-12-11
+On the About tab: save the progress to a file and load it back (a backup that survives a cleared browser), keep the screen on during play (where the browser allows it), and a text size setting (100–150%).
+
 ## 0.33 — 2026-12-11
 Nineteen more languages (27 in all): Ukrainian, Romani, Turkish, Crimean Tatar, Russian, Serbian, Slovak, Bulgarian, Croatian, Greek, Yiddish, Czech, Polish, Armenian, Rusyn, Albanian, Macedonian, Esperanto and Latin. They ship as separate packs in `lang/`, loaded on demand; the single file keeps the eight core languages. README, guide, presentation page and demo subtitles are in all 27. The new translations are AI-made and not reviewed by native speakers; Romani, Crimean Tatar, Rusyn and Yiddish are the least reliable.
 

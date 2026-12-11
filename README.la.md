@@ -4,7 +4,7 @@
 
 Ascensus Imperatoris — applicatio clean-room, in uno fasciculo, sine rete, pro eventu tabulari multimensali, cum certamine chartarum, miniaturis, labyrintho prima persona et pugnis tacticis. Omnes imagines in navigatro fractaliter generantur.
 
-Versio: 0.33 · Ultima renovatio: 2026-12-11
+Versio: 0.34 · Ultima renovatio: 2026-12-11
 
 [Pagina praesentationis](index.html) · [Manuale](docs/GUIDE.la.md) · [Historia mutationum](CHANGELOG.md)
 
