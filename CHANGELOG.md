@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+A `?` key opens a shortcut list; the section bar, sound, music and contrast buttons are announced properly to screen readers. A corrupt saved state (wrong types in the browser storage, a bad backup or sync code) no longer locks the app on every tab: types are repaired at start-up and on import, and the small logs (witness, field log, snapshots) ignore wrongly shaped data.
 Keyboard focus is always visible (a 3 px ring on every control), animations and transitions stop when the system asks for reduced motion, and high-contrast (forced colors) mode keeps borders and the health bars readable.
 
 ## 0.38 — 2026-12-11

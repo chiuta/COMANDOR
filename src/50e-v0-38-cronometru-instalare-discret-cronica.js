@@ -14,7 +14,7 @@ let instEv=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();in
 /* ecran discret */
 function discret(){let o=$("dc-o");if(o)return;o=document.createElement("div");o.id="dc-o";o.className="noprint";o.setAttribute("role","button");o.tabIndex=0;o.style.cssText="position:fixed;inset:0;z-index:99;background:#000;color:#777;display:flex;align-items:center;justify-content:center;font:16px system-ui;text-align:center;padding:1rem";o.textContent=L(["Ecran ascuns — atinge de două ori pentru a-l arăta","Screen hidden — double-tap to show it"]);o.ondblclick=()=>o.remove();o.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")o.remove();};document.body.appendChild(o);o.focus();}
 /* cronica serii, ca fișier text */
-function cronica(){const a=(()=>{try{return JSON.parse(localStorage.getItem("comandor-martor"))||[];}catch(e){return [];}})(),t=(()=>{try{return JSON.parse(localStorage.getItem("comandor-teren"))||[];}catch(e){return [];}})();
+function cronica(){const a=lsJ("comandor-martor",[]),t=lsJ("comandor-teren",[]);
   let s=sumTxt()+"\n\n"+L(["Cronica martorului","Witness chronicle"])+"\n"+(a.length?a.map(e=>"- "+e.t+" "+e.x).join("\n"):"-")+"\n\n"+L(["Jurnal de teren","Field log"])+"\n"+(t.length?t.map(e=>"- "+e.t.slice(11,16)+" "+L(["masa ","table "])+e.masa+" "+e.nota+"/5 "+e.text).join("\n"):"-")+"\n";
   const x=document.createElement("a");x.href=URL.createObjectURL(new Blob([s],{type:"text/plain;charset=utf-8"}));x.download="comandor-cronica-"+new Date().toISOString().slice(0,10)+".txt";document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(x.href),5000);}
 const rAb38=rAb;

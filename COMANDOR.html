@@ -148,6 +148,8 @@ const $=id=>document.getElementById(id);
 /* ---------- state ---------- */
 let S={lang:"ro",tier:1,players:[],dms:[],tables:[],alert:0,dmg:0,act:0,tour:{p:[],rounds:[]},tokens:[],mapSeed:7,tab:"ev",fs:16,hc:false};
 try{const s=localStorage.getItem("comandor");if(s)S=Object.assign(S,JSON.parse(s));}catch(e){}
+/* tipuri de bază ale stării: o stare coruptă (localStorage, copie, cod de sincronizare) nu trebuie să blocheze aplicația */
+function coerceS(){for(const k of ["players","dms","tables","tokens"])if(!Array.isArray(S[k]))S[k]=[];for(const k of ["tour","pr","cust","sp"])if(S[k]!=null&&(typeof S[k]!=="object"||Array.isArray(S[k])))delete S[k];if(!S.tour)S.tour={p:[],rounds:[]};}
 function save(){try{localStorage.setItem("comandor",JSON.stringify(S));}catch(e){}}
 
 /* ---------- fractals ---------- */
@@ -601,7 +603,7 @@ function syncOut(k){let o;
 function syncIn(){let o;try{o=dec($("sx").value);}catch(e){smsg=L(["Cod invalid.","Invalid code."]);return rMe();}
   const bad=()=>{smsg=L(["Codul nu se potrivește cu acest eveniment (alt număr de mese). Importă întâi evenimentul complet.","The code does not match this event (different table count). Import the full event first."]);rMe();};
   if(o.k==="full"&&o.S&&typeof o.S==="object"){if(!confirm(L(["Înlocuiești tot evenimentul de pe acest dispozitiv?","Replace the whole event on this device?"])))return;
-    const keep={lang:S.lang,fs:S.fs,hc:S.hc};S=Object.assign(S,o.S,keep,{my:0,tab:"me"});clean();custApply();smsg=L(["Eveniment importat. Alege acum masa acestui dispozitiv.","Event imported. Now choose this device's table."]);}
+    const keep={lang:S.lang,fs:S.fs,hc:S.hc};S=Object.assign(S,o.S,keep,{my:0,tab:"me"});coerceS();clean();custApply();smsg=L(["Eveniment importat. Alege acum masa acestui dispozitiv.","Event imported. Now choose this device's table."]);}
   else if(o.k==="tab"){const tb=S.tables[o.i];if(!tb)return bad();const al=Math.max(0,Math.min(10,+o.al||0)),dg=Math.max(0,+o.dg||0);
     S.alert=S.alert+al-(tb.al||0);S.dmg=S.dmg+dg-(tb.dg||0);Object.assign(tb,{obj:o.obj,epi:o.epi,al,dg,chf:o.chf,coh:o.coh});marksIn(o.i,o.mk);notesIn(o.i,o.nt);S.crystal=S.crystal||!!o.cr;clean();S.dmg=Math.min(hpMax(),S.dmg);
     smsg=L(["Raport primit de la masa","Report received from table"])+" "+(o.i+1)+".";}
@@ -2295,7 +2297,7 @@ rAb=function(){rAb35();const c=$("ui34")||$("s-ab");
 <p><button id="sum-b">${L(["Trimite sau copiază","Share or copy"])}</button> <span id="sum-m" class="mut" role="status"></span></p>`);
   $("sum-b").onclick=sumShare;};
 /* ---------- v0.36: jurnal de teren, verificare de seară, instantanee rotative, corecturi de limbă ---------- */
-function lsJ(k,d){try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}}
+function lsJ(k,d){try{const v=JSON.parse(localStorage.getItem(k));if(!v||typeof v!=="object"||Array.isArray(v)!==Array.isArray(d))return d;return Array.isArray(v)?v.filter(e=>e&&typeof e==="object"):v;}catch(e){return d;}}
 function lsW(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
 function dlJson(name,o){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:"application/json"}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);}
 const esc36=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
@@ -2402,7 +2404,7 @@ let instEv=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();in
 /* ecran discret */
 function discret(){let o=$("dc-o");if(o)return;o=document.createElement("div");o.id="dc-o";o.className="noprint";o.setAttribute("role","button");o.tabIndex=0;o.style.cssText="position:fixed;inset:0;z-index:99;background:#000;color:#777;display:flex;align-items:center;justify-content:center;font:16px system-ui;text-align:center;padding:1rem";o.textContent=L(["Ecran ascuns — atinge de două ori pentru a-l arăta","Screen hidden — double-tap to show it"]);o.ondblclick=()=>o.remove();o.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")o.remove();};document.body.appendChild(o);o.focus();}
 /* cronica serii, ca fișier text */
-function cronica(){const a=(()=>{try{return JSON.parse(localStorage.getItem("comandor-martor"))||[];}catch(e){return [];}})(),t=(()=>{try{return JSON.parse(localStorage.getItem("comandor-teren"))||[];}catch(e){return [];}})();
+function cronica(){const a=lsJ("comandor-martor",[]),t=lsJ("comandor-teren",[]);
   let s=sumTxt()+"\n\n"+L(["Cronica martorului","Witness chronicle"])+"\n"+(a.length?a.map(e=>"- "+e.t+" "+e.x).join("\n"):"-")+"\n\n"+L(["Jurnal de teren","Field log"])+"\n"+(t.length?t.map(e=>"- "+e.t.slice(11,16)+" "+L(["masa ","table "])+e.masa+" "+e.nota+"/5 "+e.text).join("\n"):"-")+"\n";
   const x=document.createElement("a");x.href=URL.createObjectURL(new Blob([s],{type:"text/plain;charset=utf-8"}));x.download="comandor-cronica-"+new Date().toISOString().slice(0,10)+".txt";document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(x.href),5000);}
 const rAb38=rAb;
@@ -2411,8 +2413,29 @@ rAb=function(){rAb38();const c=$("ui34")||$("s-ab");
 <h3>${L(["La masă","At the table"])}</h3><p><button id="dc-b">${L(["Ascunde ecranul","Hide the screen"])}</button> <button id="cr-b">${L(["Salvează cronica serii","Save the night chronicle"])}</button> <button id="in-b" style="${instEv?"":"display:none"}">${L(["Instalează aplicația","Install the app"])}</button></p>`);
   $("tm-s").onclick=tmStart;$("tm-x").onclick=tmStop;tmShow();$("dc-b").onclick=discret;$("cr-b").onclick=cronica;
   $("in-b").onclick=()=>{if(instEv){instEv.prompt();instEv=null;$("in-b").style.display="none";}};};
+/* ---------- v0.39: ajutor cu scurtături (?), semantică pentru cititoare de ecran ---------- */
+function helpOpen(){if($("hlp-o"))return;const prev=document.activeElement,o=document.createElement("div");o.id="hlp-o";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-labelledby","hlp-t");
+  o.style.cssText="position:fixed;inset:0;z-index:96;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:1rem";
+  const rows=[["?",L(["Această fereastră","This window"])],["Esc",L(["Închide","Close"])],["Tab / Shift+Tab",L(["Următorul / precedentul control","Next / previous control"])],["← ↑ → ↓",L(["Mișcare în labirint și în prolog","Move in the labyrinth and the prologue"])],["F / "+L(["Spațiu","Space"]),L(["Tragi în labirint","Fire in the labyrinth"])],["A+ / A−",L(["Mărime text","Text size"])],["◐",L(["Contrast ridicat","High contrast"])]];
+  o.innerHTML=`<div class="card" style="max-width:26rem;width:100%;max-height:90vh;overflow:auto"><h2 id="hlp-t" style="margin-top:0">${L(["Scurtături de tastatură","Keyboard shortcuts"])}</h2><dl>${rows.map(r=>`<dt><kbd>${r[0].replace(/&/g,"&amp;").replace(/</g,"&lt;")}</kbd></dt><dd style="margin:0 0 .5rem">${r[1]}</dd>`).join("")}</dl><button id="hlp-x">${L(["Închide","Close"])}</button></div>`;
+  document.body.appendChild(o);const x=$("hlp-x");x.focus();
+  const close=()=>{o.remove();removeEventListener("keydown",key,true);try{prev&&prev.focus&&prev.focus();}catch(e){}};
+  const key=e=>{if(e.key==="Escape"){e.preventDefault();e.stopPropagation();close();}else if(e.key==="Tab"){e.preventDefault();x.focus();}};
+  addEventListener("keydown",key,true);x.onclick=close;o.onclick=e=>{if(e.target===o)close();};}
+addEventListener("keydown",e=>{if(e.key==="?"&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();helpOpen();}});
+/* semantică: navigare numită, fila curentă, comutatoare cu stare, pânza decorativă ascunsă */
+function semantica(){try{const n=$("nav");if(n){n.setAttribute("aria-label",L(["Secțiuni","Sections"]));n.querySelectorAll("button").forEach(b=>{if(b.classList.contains("on"))b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});}
+  const h=$("hero");if(h){h.setAttribute("aria-hidden","true");}
+  [["sndb",S.snd],["musb",S.mus]].forEach(([id,v])=>{const b=$(id);if(b)b.setAttribute("aria-pressed",v?"true":"false");});
+  const a=document.querySelector("#aa button[onclick='hc()']");if(a)a.setAttribute("aria-pressed",S.hc?"true":"false");
+  [["sndb",["Sunet","Sound"]],["musb",["Muzică","Music"]]].forEach(([id,l])=>{const b=$(id);if(b&&!b.getAttribute("aria-label"))b.setAttribute("aria-label",L(l));});}catch(e){}}
+const nav5=nav;nav=function(){nav5();semantica();};
+const hc5=hc;hc=function(){hc5();semantica();};
+const sndT5=sndToggle;sndToggle=function(){sndT5();semantica();};
+const musT5=musToggle;musToggle=function(){musT5();semantica();};
+try{semantica();}catch(e){}
 /* ---------- boot ---------- */
-clean();custApply();acc();julia($("hero"),hash("Varkas"),20);render();
+coerceS();clean();custApply();acc();julia($("hero"),hash("Varkas"),20);render();
 addEventListener("scroll",()=>{$("up").style.display=scrollY>300?"block":"none";});
 (function(){let day="";try{day=localStorage.getItem("comandor-bmc")||"";}catch(e){}const today=new Date().toISOString().slice(0,10);if(day===today)return;
   setTimeout(()=>{$("bmc").style.display="block";},240000);

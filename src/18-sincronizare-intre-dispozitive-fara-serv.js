@@ -33,7 +33,7 @@ function syncOut(k){let o;
 function syncIn(){let o;try{o=dec($("sx").value);}catch(e){smsg=L(["Cod invalid.","Invalid code."]);return rMe();}
   const bad=()=>{smsg=L(["Codul nu se potrivește cu acest eveniment (alt număr de mese). Importă întâi evenimentul complet.","The code does not match this event (different table count). Import the full event first."]);rMe();};
   if(o.k==="full"&&o.S&&typeof o.S==="object"){if(!confirm(L(["Înlocuiești tot evenimentul de pe acest dispozitiv?","Replace the whole event on this device?"])))return;
-    const keep={lang:S.lang,fs:S.fs,hc:S.hc};S=Object.assign(S,o.S,keep,{my:0,tab:"me"});clean();custApply();smsg=L(["Eveniment importat. Alege acum masa acestui dispozitiv.","Event imported. Now choose this device's table."]);}
+    const keep={lang:S.lang,fs:S.fs,hc:S.hc};S=Object.assign(S,o.S,keep,{my:0,tab:"me"});coerceS();clean();custApply();smsg=L(["Eveniment importat. Alege acum masa acestui dispozitiv.","Event imported. Now choose this device's table."]);}
   else if(o.k==="tab"){const tb=S.tables[o.i];if(!tb)return bad();const al=Math.max(0,Math.min(10,+o.al||0)),dg=Math.max(0,+o.dg||0);
     S.alert=S.alert+al-(tb.al||0);S.dmg=S.dmg+dg-(tb.dg||0);Object.assign(tb,{obj:o.obj,epi:o.epi,al,dg,chf:o.chf,coh:o.coh});marksIn(o.i,o.mk);notesIn(o.i,o.nt);S.crystal=S.crystal||!!o.cr;clean();S.dmg=Math.min(hpMax(),S.dmg);
     smsg=L(["Raport primit de la masa","Report received from table"])+" "+(o.i+1)+".";}
