@@ -1,10 +1,10 @@
 # COMANDOR
 
-[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Русский](README.ru.md) · [Български](README.bg.md) · [Српски](README.sr.md) · [Македонски](README.mk.md) · [Hrvatski](README.hr.md) · [Slovenčina](README.sk.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Ελληνικά](README.el.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [ייִדיש](README.yi.md) · [Русиньскый](README.rue.md) · [Rromani ćhib](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
 A Parancsnok felemelkedése — clean-room, egyetlen fájlból álló, offline alkalmazás többasztalos asztali szerepjátékos eseményhez, kártyabajnoksággal, figurákkal, belső nézetű labirintussal és taktikai csatákkal. Minden kép fraktálokból készül a böngészőben.
 
-Verzió: 0.32 · Utolsó frissítés: 2026-12-11
+Verzió: 0.33 · Utolsó frissítés: 2026-12-11
 
 [Bemutatóoldal](index.html) · [Útmutató](docs/GUIDE.hu.md) · [Verziótörténet](CHANGELOG.md)
 
@@ -20,7 +20,7 @@ Közzétételhez: kapcsold be a GitHub Pagest a `main` ágra, a gyökérmappára
 - Kártyabajnokság: svájci rendszer és az MI ellen játszható Pecsétek párbaja
 - Figurák és térkép: fraktálterep, a háború köde, papírfigurák és 3D-nyomtatható medál (STL)
 - Egyjátékos mód: MI-játékosok, MI-asztalok és négy nehézségi szint
-- Nyolc felületnyelv; szerver nélküli szinkronizálás eszközök között, szöveges kódokkal
+- 27 felületnyelv: nyolc be van építve a fájlba, további tizenkilenc nyelvi csomag a `lang/` mappában (gépi fordítás, anyanyelvi ellenőrzés még nem volt); szerver nélküli szinkronizálás eszközök között, szöveges kódokkal
 
 ## Használat
 

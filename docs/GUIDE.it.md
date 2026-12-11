@@ -1,12 +1,14 @@
 # COMANDOR — guida
 
-[English](GUIDE.md) · [Română](GUIDE.ro.md) · [Français](GUIDE.fr.md) · [Italiano](GUIDE.it.md) · [Español](GUIDE.es.md) · [Português](GUIDE.pt.md) · [Deutsch](GUIDE.de.md) · [Magyar](GUIDE.hu.md)
+[English](GUIDE.md) · [Română](GUIDE.ro.md) · [Français](GUIDE.fr.md) · [Italiano](GUIDE.it.md) · [Español](GUIDE.es.md) · [Português](GUIDE.pt.md) · [Deutsch](GUIDE.de.md) · [Magyar](GUIDE.hu.md) · [Українська](GUIDE.uk.md) · [Русский](GUIDE.ru.md) · [Български](GUIDE.bg.md) · [Српски](GUIDE.sr.md) · [Македонски](GUIDE.mk.md) · [Hrvatski](GUIDE.hr.md) · [Slovenčina](GUIDE.sk.md) · [Čeština](GUIDE.cs.md) · [Polski](GUIDE.pl.md) · [Ελληνικά](GUIDE.el.md) · [Türkçe](GUIDE.tr.md) · [Qırımtatarca](GUIDE.crh.md) · [Shqip](GUIDE.sq.md) · [Հայերեն](GUIDE.hy.md) · [ייִדיש](GUIDE.yi.md) · [Русиньскый](GUIDE.rue.md) · [Rromani ćhib](GUIDE.rmy.md) · [Esperanto](GUIDE.eo.md) · [Latina](GUIDE.la.md)
 
-Versione: 0.32 · Ultimo aggiornamento: 11/12/2026
+Versione: 0.33 · Ultimo aggiornamento: 11/12/2026
 
 ## Avvio
 
 Apri `COMANDOR.html` in un browser recente, su telefono o computer. Non si installa nulla e non si invia nulla; tutto resta in quel browser. Dalla pagina ospitata puoi anche installarlo per usarlo senza rete.
+
+Lingue: il selettore nell'intestazione ne offre 27. Otto sono incluse nel file; le altre diciannove si caricano dalla cartella `lang/` accanto al file, quindi tieni la cartella insieme al file se sposti l'applicazione. Senza di essa, quelle diciannove restano in inglese.
 
 ## L'Inizio
 

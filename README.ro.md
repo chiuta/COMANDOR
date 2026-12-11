@@ -1,10 +1,10 @@
 # COMANDOR
 
-[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Русский](README.ru.md) · [Български](README.bg.md) · [Српски](README.sr.md) · [Македонски](README.mk.md) · [Hrvatski](README.hr.md) · [Slovenčina](README.sk.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Ελληνικά](README.el.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [ייִדיש](README.yi.md) · [Русиньскый](README.rue.md) · [Rromani ćhib](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
 Ascensiunea Comandantului — aplicație clean-room, într-un singur fișier, offline, pentru un eveniment de joc de masă cu mai multe mese, cu turneu de cărți, figurine, labirint la persoana întâi și bătălii tactice. Toate imaginile sunt generate fractal în browser.
 
-Versiune: 0.32 · Ultima actualizare: 2026-12-11
+Versiune: 0.33 · Ultima actualizare: 2026-12-11
 
 [Pagina de prezentare](index.html) · [Ghid](docs/GUIDE.ro.md) · [Istoricul versiunilor](CHANGELOG.md)
 
@@ -20,7 +20,7 @@ Pentru publicare: activezi GitHub Pages pentru ramura `main`, folderul rădăcin
 - Turneu de cărți: sistem elvețian și Duel de Sigilii jucabil contra AI
 - Figurine și hartă: teren fractal, ceață de război, figurine de hârtie și medalion de tipărit 3D (STL)
 - Joc de unul singur: jucători AI, mese AI și patru niveluri de dificultate
-- Opt limbi de interfață; sincronizare fără server între dispozitive, prin coduri text
+- 27 de limbi de interfață: opt sunt lipite în fișier, alte nouăsprezece sunt pachete de limbă în `lang/` (traduse automat, încă nerevizuite de vorbitori nativi); sincronizare fără server între dispozitive, prin coduri text
 
 ## Cum se folosește
 

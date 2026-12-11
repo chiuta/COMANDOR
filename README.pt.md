@@ -1,10 +1,10 @@
 # COMANDOR
 
-[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Русский](README.ru.md) · [Български](README.bg.md) · [Српски](README.sr.md) · [Македонски](README.mk.md) · [Hrvatski](README.hr.md) · [Slovenčina](README.sk.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Ελληνικά](README.el.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [ייִדיש](README.yi.md) · [Русиньскый](README.rue.md) · [Rromani ćhib](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
 A Ascensão do Comandante — aplicação clean-room, num único ficheiro, offline, para um evento de jogo de mesa com várias mesas, com torneio de cartas, miniaturas, labirinto na primeira pessoa e batalhas táticas. Todas as imagens são geradas por fractais no navegador.
 
-Versão: 0.32 · Última atualização: 2026-12-11
+Versão: 0.33 · Última atualização: 2026-12-11
 
 [Página de apresentação](index.html) · [Guia](docs/GUIDE.pt.md) · [Histórico](CHANGELOG.md)
 
@@ -20,7 +20,7 @@ Para publicar: ativa o GitHub Pages para o ramo `main`, pasta raiz. A página é
 - Torneio de cartas: sistema suíço e Duelo de Selos jogável contra a IA
 - Miniaturas e mapa: terreno fractal, nevoeiro de guerra, miniaturas de papel e medalhão imprimível em 3D (STL)
 - Um jogador: jogadores IA, mesas IA e quatro níveis de dificuldade
-- Oito línguas de interface; sincronização sem servidor entre dispositivos, por códigos de texto
+- 27 línguas de interface: oito estão dentro do ficheiro e outras dezanove são pacotes de língua em `lang/` (tradução automática, ainda não revista por falantes nativos); sincronização sem servidor entre dispositivos, por códigos de texto
 
 ## Utilização
 

@@ -1,10 +1,10 @@
 # COMANDOR
 
-[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Русский](README.ru.md) · [Български](README.bg.md) · [Српски](README.sr.md) · [Македонски](README.mk.md) · [Hrvatski](README.hr.md) · [Slovenčina](README.sk.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Ελληνικά](README.el.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [ייִדיש](README.yi.md) · [Русиньскый](README.rue.md) · [Rromani ćhib](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
 L'Ascension du Commandant — application clean-room, en un seul fichier, hors ligne, pour un événement de jeu sur table à plusieurs tables, avec tournoi de cartes, figurines, labyrinthe à la première personne et batailles tactiques. Toutes les images sont générées par fractales dans le navigateur.
 
-Version : 0.32 · Dernière mise à jour : 2026-12-11
+Version : 0.33 · Dernière mise à jour : 2026-12-11
 
 [Page de présentation](index.html) · [Guide](docs/GUIDE.fr.md) · [Historique](CHANGELOG.md)
 
@@ -20,7 +20,7 @@ Pour publier : activez GitHub Pages pour la branche `main`, dossier racine. La p
 - Tournoi de cartes : système suisse et Duel des Sceaux jouable contre l'IA
 - Figurines et carte : terrain fractal, brouillard de guerre, figurines en papier et médaillon imprimable en 3D (STL)
 - Solo : joueurs IA, tables IA et quatre niveaux de difficulté
-- Huit langues d'interface ; synchronisation sans serveur entre appareils, par codes texte
+- 27 langues d'interface : huit sont intégrées au fichier, dix-neuf autres sont des paquets de langue dans `lang/` (traduction automatique, pas encore relue par des locuteurs natifs) ; synchronisation sans serveur entre appareils, par codes texte
 
 ## Utilisation
 

@@ -1,12 +1,14 @@
 # COMANDOR — útmutató
 
-[English](GUIDE.md) · [Română](GUIDE.ro.md) · [Français](GUIDE.fr.md) · [Italiano](GUIDE.it.md) · [Español](GUIDE.es.md) · [Português](GUIDE.pt.md) · [Deutsch](GUIDE.de.md) · [Magyar](GUIDE.hu.md)
+[English](GUIDE.md) · [Română](GUIDE.ro.md) · [Français](GUIDE.fr.md) · [Italiano](GUIDE.it.md) · [Español](GUIDE.es.md) · [Português](GUIDE.pt.md) · [Deutsch](GUIDE.de.md) · [Magyar](GUIDE.hu.md) · [Українська](GUIDE.uk.md) · [Русский](GUIDE.ru.md) · [Български](GUIDE.bg.md) · [Српски](GUIDE.sr.md) · [Македонски](GUIDE.mk.md) · [Hrvatski](GUIDE.hr.md) · [Slovenčina](GUIDE.sk.md) · [Čeština](GUIDE.cs.md) · [Polski](GUIDE.pl.md) · [Ελληνικά](GUIDE.el.md) · [Türkçe](GUIDE.tr.md) · [Qırımtatarca](GUIDE.crh.md) · [Shqip](GUIDE.sq.md) · [Հայերեն](GUIDE.hy.md) · [ייִדיש](GUIDE.yi.md) · [Русиньскый](GUIDE.rue.md) · [Rromani ćhib](GUIDE.rmy.md) · [Esperanto](GUIDE.eo.md) · [Latina](GUIDE.la.md)
 
-Verzió: 0.32 · Utolsó frissítés: 2026.12.11.
+Verzió: 0.33 · Utolsó frissítés: 2026.12.11.
 
 ## Indítás
 
 Nyisd meg a `COMANDOR.html` fájlt egy friss böngészőben, telefonon vagy számítógépen. Semmit sem kell telepíteni, és semmi sem megy ki sehová; minden abban a böngészőben marad. A tárolt oldalról telepítheted is, hogy hálózat nélkül használd.
+
+Nyelvek: a fejléc választója 27-et kínál. Nyolc be van építve a fájlba; a többi tizenkilenc a fájl melletti `lang/` mappából töltődik be, ezért tartsd a mappát a fájl mellett, ha áthelyezed az alkalmazást. Nélküle ez a tizenkilenc angolul marad.
 
 ## A Kezdet
 

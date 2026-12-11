@@ -69,7 +69,7 @@ const hallRms=()=>{PMIC.an.getFloatTimeDomainData(PMIC.buf);let s=0;for(let k=0;
 function hallStep(v,ts){const A=PASC,M=PMIC;if(!A||!M)return;const dt=M.lt?Math.min(.1,ts-M.lt):0;M.lt=ts;if(v>=.02){M.q=0;return;}M.q+=dt;A.t=Math.max(0,A.t-dt);if(M.q>=3){M.q=0;A.hull--;A.hit=.3;}}
 const prAscEnd1=prAscEnd;prAscEnd=function(ok){micStop();PAM="solo";prAscEnd1(ok);};
 /* --- 11: cu ochii închiși --- */
-const PLANG={ro:"ro-RO",en:"en-GB",fr:"fr-FR",it:"it-IT",es:"es-ES",pt:"pt-PT",de:"de-DE",hu:"hu-HU"};
+const PLANG={ro:"ro-RO",en:"en-GB",fr:"fr-FR",it:"it-IT",es:"es-ES",pt:"pt-PT",de:"de-DE",hu:"hu-HU",uk:"uk-UA",ru:"ru-RU",bg:"bg-BG",sr:"sr-RS",mk:"mk-MK",hr:"hr-HR",sk:"sk-SK",cs:"cs-CZ",pl:"pl-PL",el:"el-GR",tr:"tr-TR",crh:"crh",sq:"sq-AL",hy:"hy-AM",yi:"yi",rue:"rue",rmy:"rmy",eo:"eo",la:"la"};
 function pSay(s){try{const u=new SpeechSynthesisUtterance(s);u.lang=PLANG[S.lang]||"en-GB";speechSynthesis.speak(u);}catch(e){}}
 function pTone(f,pan,d){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.0005,t+d);let n=g;if(AC.createStereoPanner){const sp=AC.createStereoPanner();sp.pan.value=Math.max(-1,Math.min(1,pan));g.connect(sp);n=sp;}o.connect(g);n.connect(AC.destination);o.start(t);o.stop(t+d+.02);}catch(e){}}
 function blindTog(){const p=S.pr;p.blind=!p.blind;if(p.blind)pSay(L(["Cu ochii închiși. Ascultă.","Eyes closed. Listen."])+" "+plTxt(p.log[0]));else try{speechSynthesis.cancel();}catch(e){}prDone();}

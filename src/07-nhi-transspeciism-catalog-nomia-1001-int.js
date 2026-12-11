@@ -56,7 +56,7 @@ function nPick(id){nsel=id;if(pick>=0&&S.players[pick]){S.players[pick].nh=id;de
   const e=$("nd");if(e&&e.scrollIntoView)e.scrollIntoView({block:"nearest"});}
 function nDet(){const x=nsel&&nhBy(nsel),e=$("nd");if(!e)return;if(!x){e.innerHTML="";return;}const c=CX[x[4]],n=esc(nm(x)),om=x[0]==="om";
   e.innerHTML=`<div class="card" style="background:var(--pan2)"><h3>${x[1]} ${n} <span class="mut">· ${x[4]}</span></h3>
-  <p><b>${n} → ${om?L(c.t):"trans-"+n+SUF[S.lang]} → ${om?L(["postom","posthuman"]):"post-"+n}</b> <span class="mut">(${L(["curent de grup","group current"])}: ${L(c.t)})</span></p>
+  <p><b>${n} → ${om?L(c.t):"trans-"+n+(SUF[S.lang]||"-ism")} → ${om?L(["postom","posthuman"]):"post-"+n}</b> <span class="mut">(${L(["curent de grup","group current"])}: ${L(c.t)})</span></p>
   <p>${L(["Limita","Limit"])}: ${L(c.l)}.<br>${L(["Vectorul","Vector"])}: ${L(c.v)}.<br>Post-X: ${L(c.p)}.</p>
   <p><b>${L(["Dar de etapă","Stage gift"])}:</b> ${L(c.g)}</p>${upHtml(x)}<h3>${L(["Profil de specie 4X (automat)","4X species profile (automatic)"])}</h3>${bFull(autoB(x,"t"))}
   <p class="mut">${L(["Ferocitate","Ferocity"])} ${pips(x[5])} · ${L(["Prezență","Presence"])} ${pips(x[6])} · ${L(["Claritate","Clarity"])} ${pips(x[7])} — ${L(["afinitatea cea mai mare dă +1 la testele înrudite (luptă / percepție / comunicare).","the highest affinity gives +1 on related checks (combat / perception / communication)."])}</p><div class="row" id="npt"></div><button class="sm" onclick="stlSave('${x[0]}')">🖨 ${L(["Medalion 3D de tipărit (STL, 40 mm)","3D-printable medallion (STL, 40 mm)"])}</button></div>`;nPts(x[0]);}

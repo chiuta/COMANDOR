@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.33 — 2026-12-11
+Nineteen more languages, 27 in all: Ukrainian, Russian, Bulgarian, Serbian, Macedonian, Croatian, Slovak, Czech, Polish, Greek, Turkish, Crimean Tatar, Albanian, Armenian, Yiddish (right to left), Rusyn, Romani, Esperanto and Latin. They are language packs in `lang/`, loaded only when chosen, so the single file stays the same size; without the folder those languages fall back to English. Interface, sentence templates, all 1001 species names, presentation page, README, guide and demo subtitles are translated. The nineteen are machine translations, not yet reviewed by native speakers. `scripts/lang.js` exports the English source, imports translations and checks the packs.
+
 ## 0.32 — 2026-12-11
 Prepared for publication: presentation page (8 languages, dark and light), guide in 8 languages, demo video with subtitles, installable web app (manifest, icon, offline worker), NOTICE, manual release workflow.
 

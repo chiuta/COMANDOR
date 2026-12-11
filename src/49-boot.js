@@ -1,5 +1,5 @@
 /* ---------- boot ---------- */
-clean();custApply();acc();julia($("hero"),hash("Varkas"),20);render();
+clean();custApply();acc();julia($("hero"),hash("Varkas"),20);render();if(XL.indexOf(S.lang)>=0)loadLang(S.lang,render,()=>{});
 addEventListener("scroll",()=>{$("up").style.display=scrollY>300?"block":"none";});
 (function(){let day="";try{day=localStorage.getItem("comandor-bmc")||"";}catch(e){}const today=new Date().toISOString().slice(0,10);if(day===today)return;
   setTimeout(()=>{$("bmc").style.display="block";},240000);

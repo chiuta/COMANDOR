@@ -1,10 +1,10 @@
 # COMANDOR
 
-[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Русский](README.ru.md) · [Български](README.bg.md) · [Српски](README.sr.md) · [Македонски](README.mk.md) · [Hrvatski](README.hr.md) · [Slovenčina](README.sk.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Ελληνικά](README.el.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [ייִדיש](README.yi.md) · [Русиньскый](README.rue.md) · [Rromani ćhib](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
 The Commander's Ascension — a clean-room, single-file, offline app for a multi-table tabletop event, with a card tournament, miniatures, a first-person labyrinth and tactical battles. All images are generated fractally in the browser.
 
-Version: 0.32 · Last updated: 2026-12-11
+Version: 0.33 · Last updated: 2026-12-11
 
 [Presentation page](index.html) · [Guide](docs/GUIDE.md) · [Changelog](CHANGELOG.md)
 
@@ -20,7 +20,7 @@ To publish: enable GitHub Pages for the `main` branch, root folder. The page is 
 - Card tournament: Swiss system and a playable Duel of Sigils against the AI
 - Minis & map: fractal terrain, fog of war, paper minis and a 3D-printable medallion (STL)
 - Single player: AI players, AI tables and four difficulty levels
-- Eight interface languages; serverless sync between devices by text codes
+- 27 interface languages: eight are built into the file, nineteen more are language packs in `lang/` (machine-translated, not yet reviewed by native speakers); serverless sync between devices by text codes
 
 ## How to use
 

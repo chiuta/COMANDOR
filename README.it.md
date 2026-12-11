@@ -1,10 +1,10 @@
 # COMANDOR
 
-[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Русский](README.ru.md) · [Български](README.bg.md) · [Српски](README.sr.md) · [Македонски](README.mk.md) · [Hrvatski](README.hr.md) · [Slovenčina](README.sk.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Ελληνικά](README.el.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [ייִדיש](README.yi.md) · [Русиньскый](README.rue.md) · [Rromani ćhib](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
 L'Ascesa del Comandante — applicazione clean-room, in un solo file, offline, per un evento di gioco da tavolo a più tavoli, con torneo di carte, miniature, labirinto in prima persona e battaglie tattiche. Tutte le immagini sono generate con frattali nel browser.
 
-Versione: 0.32 · Ultimo aggiornamento: 2026-12-11
+Versione: 0.33 · Ultimo aggiornamento: 2026-12-11
 
 [Pagina di presentazione](index.html) · [Guida](docs/GUIDE.it.md) · [Cronologia](CHANGELOG.md)
 
@@ -20,7 +20,7 @@ Per pubblicare: attiva GitHub Pages per il ramo `main`, cartella radice. La pagi
 - Torneo di carte: sistema svizzero e Duello dei Sigilli giocabile contro l'IA
 - Miniature e mappa: terreno frattale, nebbia di guerra, miniature di carta e medaglione stampabile in 3D (STL)
 - Giocatore singolo: giocatori IA, tavoli IA e quattro livelli di difficoltà
-- Otto lingue d'interfaccia; sincronizzazione senza server tra dispositivi, con codici di testo
+- 27 lingue d'interfaccia: otto sono incluse nel file, altre diciannove sono pacchetti lingua in `lang/` (traduzione automatica, non ancora rivista da madrelingua); sincronizzazione senza server tra dispositivi, con codici di testo
 
 ## Uso
 

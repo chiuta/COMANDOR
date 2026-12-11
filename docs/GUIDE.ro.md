@@ -1,12 +1,14 @@
 # COMANDOR — ghid
 
-[English](GUIDE.md) · [Română](GUIDE.ro.md) · [Français](GUIDE.fr.md) · [Italiano](GUIDE.it.md) · [Español](GUIDE.es.md) · [Português](GUIDE.pt.md) · [Deutsch](GUIDE.de.md) · [Magyar](GUIDE.hu.md)
+[English](GUIDE.md) · [Română](GUIDE.ro.md) · [Français](GUIDE.fr.md) · [Italiano](GUIDE.it.md) · [Español](GUIDE.es.md) · [Português](GUIDE.pt.md) · [Deutsch](GUIDE.de.md) · [Magyar](GUIDE.hu.md) · [Українська](GUIDE.uk.md) · [Русский](GUIDE.ru.md) · [Български](GUIDE.bg.md) · [Српски](GUIDE.sr.md) · [Македонски](GUIDE.mk.md) · [Hrvatski](GUIDE.hr.md) · [Slovenčina](GUIDE.sk.md) · [Čeština](GUIDE.cs.md) · [Polski](GUIDE.pl.md) · [Ελληνικά](GUIDE.el.md) · [Türkçe](GUIDE.tr.md) · [Qırımtatarca](GUIDE.crh.md) · [Shqip](GUIDE.sq.md) · [Հայերեն](GUIDE.hy.md) · [ייִדיש](GUIDE.yi.md) · [Русиньскый](GUIDE.rue.md) · [Rromani ćhib](GUIDE.rmy.md) · [Esperanto](GUIDE.eo.md) · [Latina](GUIDE.la.md)
 
-Versiune: 0.32 · Ultima actualizare: 11.12.2026
+Versiune: 0.33 · Ultima actualizare: 11.12.2026
 
 ## Pornire
 
 Deschide `COMANDOR.html` într-un browser actual, pe telefon sau pe calculator. Nu se instalează nimic și nu se trimite nimic nicăieri; totul rămâne în acel browser. De pe pagina găzduită îl poți și instala, ca să meargă fără rețea.
+
+Limbi: selectorul din antet oferă 27. Opt sunt lipite în fișier; celelalte nouăsprezece se încarcă din dosarul `lang/` de lângă el, așa că păstrează dosarul lângă fișier dacă muți aplicația. Fără el, cele nouăsprezece rămân în engleză.
 
 ## Începutul
 

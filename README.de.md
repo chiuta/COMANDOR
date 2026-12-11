@@ -1,10 +1,10 @@
 # COMANDOR
 
-[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Русский](README.ru.md) · [Български](README.bg.md) · [Српски](README.sr.md) · [Македонски](README.mk.md) · [Hrvatski](README.hr.md) · [Slovenčina](README.sk.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Ελληνικά](README.el.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [ייִדיש](README.yi.md) · [Русиньскый](README.rue.md) · [Rromani ćhib](README.rmy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
 Der Aufstieg des Kommandanten — eine Clean-Room-Anwendung in einer einzigen Datei, offline, für ein Pen-&-Paper-Ereignis mit mehreren Tischen, mit Kartenturnier, Miniaturen, Labyrinth in der Ich-Perspektive und taktischen Schlachten. Alle Bilder werden im Browser fraktal erzeugt.
 
-Version: 0.32 · Zuletzt aktualisiert: 2026-12-11
+Version: 0.33 · Zuletzt aktualisiert: 2026-12-11
 
 [Präsentationsseite](index.html) · [Anleitung](docs/GUIDE.de.md) · [Versionsgeschichte](CHANGELOG.md)
 
@@ -20,7 +20,7 @@ Zum Veröffentlichen: GitHub Pages für den Zweig `main`, Stammordner, aktiviere
 - Kartenturnier: Schweizer System und ein spielbares Duell der Siegel gegen die KI
 - Miniaturen und Karte: fraktales Gelände, Nebel des Krieges, Papierminiaturen und ein 3D-druckbares Medaillon (STL)
 - Einzelspieler: KI-Spieler, KI-Tische und vier Schwierigkeitsgrade
-- Acht Oberflächensprachen; serverlose Synchronisierung zwischen Geräten per Textcode
+- 27 Oberflächensprachen: acht sind in die Datei eingebaut, neunzehn weitere sind Sprachpakete in `lang/` (maschinell übersetzt, noch nicht von Muttersprachlern geprüft); serverlose Synchronisierung zwischen Geräten per Textcode
 
 ## Verwendung
 
