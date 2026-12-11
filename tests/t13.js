@@ -1,5 +1,5 @@
 const {chromium}=require("playwright");
-(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1100,height:950}});const errs=[];p.on("pageerror",e=>errs.push(e.message));p.on("dialog",d=>d.accept());
+(async()=>{const b=await chromium.launch();const p=await b.newPage({locale:"ro-RO",viewport:{width:1100,height:950}});const errs=[];p.on("pageerror",e=>errs.push(e.message));p.on("dialog",d=>d.accept());
 await p.goto("file://"+require("path").resolve(__dirname,"../COMANDOR.html"));await p.evaluate(()=>{if(typeof prSkip==="function")prSkip();});
 await p.evaluate(()=>{for(let i=1;i<=9;i++)S.players.push({n:"J"+i,c:"",nh:"",path:"t"});S.dms=[{n:"A",y:5},{n:"B",y:1}];rEv();assign();rndAll();go("lb")});
 await p.selectOption("#xc","vraci");await p.click("text=Pornește >> nth=-1");

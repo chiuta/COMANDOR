@@ -1,5 +1,5 @@
 const {chromium}=require("playwright");
-(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:800}});const errs=[];p.on("pageerror",e=>errs.push(e.message));p.on("dialog",d=>d.accept());
+(async()=>{const b=await chromium.launch();const p=await b.newPage({locale:"ro-RO",viewport:{width:390,height:800}});const errs=[];p.on("pageerror",e=>errs.push(e.message));p.on("dialog",d=>d.accept());
 await p.goto("file://"+require("path").resolve(__dirname,"../COMANDOR.html"));await p.waitForTimeout(300);
 console.log(await p.evaluate(async()=>{const R={},P=()=>S.pr,W=ms=>new Promise(r=>setTimeout(r,ms));
  R.skipHint=/masă de joc/.test(document.getElementById("prb").innerText);

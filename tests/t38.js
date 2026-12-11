@@ -1,5 +1,5 @@
 const {chromium}=require("playwright");
-(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:800}});const errs=[];p.on("pageerror",e=>errs.push(e.message));p.on("dialog",d=>d.accept());
+(async()=>{const b=await chromium.launch();const p=await b.newPage({locale:"ro-RO",viewport:{width:390,height:800}});const errs=[];p.on("pageerror",e=>errs.push(e.message));p.on("dialog",d=>d.accept());
 await p.goto("file://"+require("path").resolve(__dirname,"../COMANDOR.html"));await p.waitForTimeout(300);
 // un jucător „omenesc”: timp virtual, o apăsare pe secundă, respectă timpii de așteptare
 console.log(await p.evaluate(()=>{const R={},P=()=>S.pr;let vt=Date.now();Date.now=()=>vt;let sec=0,falls=0,trips=0,evs=0,left=0;const mark={};

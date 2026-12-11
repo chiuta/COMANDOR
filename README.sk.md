@@ -4,7 +4,7 @@
 
 Veliteľov vzostup — clean-room aplikácia v jedinom súbore, offline, pre viacstolovú stolovú udalosť s kartovým turnajom, miniatúrami, labyrintom z pohľadu prvej osoby a taktickými bitkami. Všetky obrázky sa fraktálne generujú v prehliadači.
 
-Verzia: 0.37 · Posledná aktualizácia: 2026-12-11
+Verzia: 0.38 · Posledná aktualizácia: 2026-12-11
 
 [Prezentačná stránka](index.html) · [Sprievodca](docs/GUIDE.sk.md) · [Zoznam zmien](CHANGELOG.md)
 

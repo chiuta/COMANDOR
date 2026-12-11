@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.38 — 2026-12-11
+The game opens in the phone's language on first launch (any of the 27), a round timer with sound and vibration, a screen-hiding button (double-tap to show), the night chronicle saved as a text file, and an install button where the browser offers it.
+
 ## 0.37 — 2026-12-11
 On the About tab: a printable night sheet, an evening plan (acts, breaks, end time), a pace hint for tables that fall behind, a witness log that joins the night summary, and continuous sync (a refreshing QR code to broadcast, a scanning loop to receive; receiving needs a browser with QR detection and was not tested with two real phones).
 

@@ -1,5 +1,5 @@
 const {chromium}=require("playwright");
-(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:800}});const errs=[];p.on("pageerror",e=>errs.push(e.message));p.on("dialog",d=>d.accept());
+(async()=>{const b=await chromium.launch();const p=await b.newPage({locale:"ro-RO",viewport:{width:390,height:800}});const errs=[];p.on("pageerror",e=>errs.push(e.message));p.on("dialog",d=>d.accept());
 await p.goto("file://"+require("path").resolve(__dirname,"../COMANDOR.html"));await p.evaluate(()=>{if(typeof prSkip==="function")prSkip();});
 console.log(await p.evaluate(()=>{const miss=new Set();
  for(let i=1;i<=13;i++)S.players.push({n:"J"+i,c:"",nh:"",path:"t"});S.dms=[{n:"Ana",y:9},{n:"Ion",y:2},{n:"Dan",y:1}];rEv();assign();rndAll();S.players[0].path="u";S.players[0].nh="om";heroes();

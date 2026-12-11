@@ -1,5 +1,5 @@
 const {chromium}=require("playwright");const fs=require("fs");
-(async()=>{const b=await chromium.launch({args:["--use-fake-ui-for-media-stream","--use-fake-device-for-media-stream"]});const c=await b.newContext({acceptDownloads:true,permissions:["microphone","camera"]});const p=await c.newPage();const errs=[];p.on("pageerror",e=>errs.push(String(e).slice(0,200)));
+(async()=>{const b=await chromium.launch({args:["--use-fake-ui-for-media-stream","--use-fake-device-for-media-stream"]});const c=await b.newContext({locale:"ro-RO",acceptDownloads:true,permissions:["microphone","camera"]});const p=await c.newPage({locale:"ro-RO"});const errs=[];p.on("pageerror",e=>errs.push(String(e).slice(0,200)));
 await p.goto("file://"+process.cwd().replace(/\/tests$/,"")+"/COMANDOR.html");await p.evaluate(()=>{try{prSkip();}catch(e){}S.alert=2;save();go("ab");});
 await p.waitForSelector("#vf-b");await p.click("#vf-b");await p.waitForTimeout(1200);
 console.log("verif",await p.evaluate(()=>["mic","cam","vib","voc","snd","wl","ls"].map(k=>k+document.getElementById("vf-"+k).textContent).join(" ")));

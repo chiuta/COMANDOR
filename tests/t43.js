@@ -1,5 +1,5 @@
 const {chromium}=require("playwright");const fs=require("fs");
-(async()=>{const b=await chromium.launch();const c=await b.newContext({acceptDownloads:true});const p=await c.newPage();const errs=[];p.on("pageerror",e=>errs.push(String(e).slice(0,200)));
+(async()=>{const b=await chromium.launch();const c=await b.newContext({locale:"ro-RO",acceptDownloads:true});const p=await c.newPage({locale:"ro-RO"});const errs=[];p.on("pageerror",e=>errs.push(String(e).slice(0,200)));
 await p.goto("file://"+process.cwd().replace(/\/tests$/,"")+"/COMANDOR.html");await p.evaluate(()=>{try{prSkip();}catch(e){}});
 await p.evaluate(()=>go("ab"));await p.waitForSelector("#ui34");
 const [d]=await Promise.all([p.waitForEvent("download"),p.click("#bak-s")]);const f="/tmp/bak.json";await d.saveAs(f);

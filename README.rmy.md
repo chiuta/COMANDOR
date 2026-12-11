@@ -4,7 +4,7 @@
 
 O Ušťaripen le Komandantoski — jekh aplikacija clean-room, ando jekh fajlo, offline, vaš jekh evento tabletop ando buteder astalura, e turniroha karťengo, miniaturi, jekh labirinto ando jekhto dikhipen thaj marimata taktikane. Sa e fotografiji si kerde fraktali ando browser.
 
-Versija: 0.37 · Palutni aktualizacija: 2026-12-11
+Versija: 0.38 · Palutni aktualizacija: 2026-12-11
 
 [Pagina e prezentaciji](index.html) · [Ghid](docs/GUIDE.rmy.md) · [Changelog](CHANGELOG.md)
 

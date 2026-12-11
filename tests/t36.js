@@ -1,5 +1,5 @@
 const {chromium}=require("playwright");
-(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:800}});const errs=[];p.on("pageerror",e=>errs.push(e.message));p.on("dialog",d=>d.accept("O ființă care ascultă cu pielea."));
+(async()=>{const b=await chromium.launch();const p=await b.newPage({locale:"ro-RO",viewport:{width:390,height:800}});const errs=[];p.on("pageerror",e=>errs.push(e.message));p.on("dialog",d=>d.accept("O ființă care ascultă cu pielea."));
 await p.goto("file://"+require("path").resolve(__dirname,"../COMANDOR.html"));await p.evaluate(()=>{if(typeof prSkip==="function")prSkip();});await p.fill("#spn","Alexio");await p.click("#s-ev >> text=Pornește >> nth=0");await p.waitForTimeout(200);
 console.log(await p.evaluate(async()=>{const R={};const vis=()=>[...document.getElementById("nav").children].filter(x=>x.style.display!=="none").length;
  R.btn=!!document.getElementById("leanb");R.tabs=[0,1,2,3].map(()=>{const v=vis()+":"+S.tab;leanNext();return v;}).join(" ");R.back=S.lean===0&&vis()===TABS.length;

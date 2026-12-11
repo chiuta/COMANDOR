@@ -1,5 +1,5 @@
 const {chromium}=require("playwright");
-(async()=>{const b=await chromium.launch({args:["--use-fake-ui-for-media-stream","--use-fake-device-for-media-stream"]});const c=await b.newContext({permissions:["camera"]});const p=await c.newPage();const errs=[];p.on("pageerror",e=>errs.push(String(e).slice(0,200)));
+(async()=>{const b=await chromium.launch({args:["--use-fake-ui-for-media-stream","--use-fake-device-for-media-stream"]});const c=await b.newContext({locale:"ro-RO",permissions:["camera"]});const p=await c.newPage({locale:"ro-RO"});const errs=[];p.on("pageerror",e=>errs.push(String(e).slice(0,200)));
 await p.goto("file://"+process.cwd().replace(/\/tests$/,"")+"/COMANDOR.html");
 await p.evaluate(()=>{try{prSkip();}catch(e){}S.tables=[{dm:null,pl:[{n:"Ana"}],obj:[true,true,false],ini:[],al:1,dg:0},{dm:null,pl:[{n:"Bo"}],obj:[false,false,false],ini:[],al:0,dg:0}];S.players=[{n:"Ana"},{n:"Bo"}];save();go("ab");});
 await p.waitForSelector("#pl-o");console.log("plan:",(await p.textContent("#pl-o")).replace(/\s+/g," "));

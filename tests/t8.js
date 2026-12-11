@@ -1,5 +1,5 @@
 const {chromium}=require("playwright");
-(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1100,height:900}});const errs=[];p.on("pageerror",e=>errs.push(e.message));
+(async()=>{const b=await chromium.launch();const p=await b.newPage({locale:"ro-RO",viewport:{width:1100,height:900}});const errs=[];p.on("pageerror",e=>errs.push(e.message));
 await p.goto("file://"+require("path").resolve(__dirname,"../COMANDOR.html"));await p.evaluate(()=>{if(typeof prSkip==="function")prSkip();});
 console.log(await p.evaluate(()=>{const o={};let bad=0;const tr={};
  for(const P of [10,20]){S.pts=P;for(const x of [OM].concat(NH))for(const path of ["t","u"]){const q=autoB(x,path);if(usedPts(q)>P||refund(q)>6||ethPts(q)!==3||q.tr.some(k=>q.tr.includes(OPP[k]))||!bFull(q))bad++;if(P===10&&path==="t")q.tr.forEach(k=>tr[k]=(tr[k]||0)+1);}}

@@ -1,5 +1,5 @@
 const {chromium}=require("playwright");
-(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:800}});const errs=[];p.on("pageerror",e=>errs.push(e.message));p.on("dialog",d=>d.accept());
+(async()=>{const b=await chromium.launch();const p=await b.newPage({locale:"ro-RO",viewport:{width:390,height:800}});const errs=[];p.on("pageerror",e=>errs.push(e.message));p.on("dialog",d=>d.accept());
 await p.goto("file://"+require("path").resolve(__dirname,"../COMANDOR.html"));await p.evaluate(()=>{if(typeof prSkip==="function")prSkip();});console.log(await p.title());await p.fill("#spn","Alexio");await p.click("#s-ev >> text=Pornește >> nth=0");
 console.log(await p.evaluate(()=>{const R={};go("ca");R.start=endKey()+"|"+goals().map(q=>q[1]?1:0).join("");
  const set=(epi,fr,kl)=>{S.tables.forEach((tb,i)=>{tb.epi=epi;tb.coh=tb.coh||{};});let f=fr,k=kl;S.tables.forEach((tb,i)=>{[0,1,2].forEach(a=>coh(i));(tb.coh[S.act]||coh(i)).forEach(c=>{c.st=f>0?(f--,"f"):k>0?(k--,"k"):"";});});};

@@ -1,6 +1,6 @@
 const {chromium}=require("playwright");
 (async()=>{const b=await chromium.launch();const errs=[];
-const mk=async()=>{const c=await b.newContext();const p=await c.newPage();p.on("pageerror",e=>errs.push(e.message));p.on("dialog",d=>d.accept());await p.goto("file://"+require("path").resolve(__dirname,"../COMANDOR.html"));await p.evaluate(()=>{if(typeof prSkip==="function")prSkip();});return p;};
+const mk=async()=>{const c=await b.newContext({locale:"ro-RO"});const p=await c.newPage({locale:"ro-RO"});p.on("pageerror",e=>errs.push(e.message));p.on("dialog",d=>d.accept());await p.goto("file://"+require("path").resolve(__dirname,"../COMANDOR.html"));await p.evaluate(()=>{if(typeof prSkip==="function")prSkip();});return p;};
 const A=await mk(),B=await mk(),C=await mk();
 await A.evaluate(()=>{for(let i=1;i<=13;i++)S.players.push({n:"J"+i,c:"",nh:"",path:"t"});S.dms=[{n:"Ana",y:9},{n:"Ion",y:2},{n:"Dan",y:4}];rEv();assign();rndAll();go("me")});
 const code=async(p,k)=>{await p.evaluate(k=>syncOut(k),k);return p.evaluate(()=>document.getElementById("sx").value)};

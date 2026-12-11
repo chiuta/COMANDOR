@@ -4,7 +4,7 @@
 
 Velitelův vzestup — clean-room aplikace v jediném souboru, offline, pro vícestolovou stolní událost, s karetním turnajem, miniaturami, labyrintem z první osoby a taktickými bitvami. Všechny obrázky se v prohlížeči generují fraktálně.
 
-Verze: 0.37 · Naposledy aktualizováno: 2026-12-11
+Verze: 0.38 · Naposledy aktualizováno: 2026-12-11
 
 [Prezentační stránka](index.html) · [Průvodce](docs/GUIDE.cs.md) · [Seznam změn](CHANGELOG.md)
 

@@ -4,7 +4,7 @@
 
 Komutan'ın Yükselişi — çok masalı bir masaüstü etkinliği için clean-room, tek dosyalı, çevrimdışı bir uygulama; kart turnuvası, minyatürler, birinci şahıs labirent ve taktik savaşlar içerir. Tüm görseller tarayıcıda fraktal olarak üretilir.
 
-Sürüm: 0.37 · Son güncelleme: 2026-12-11
+Sürüm: 0.38 · Son güncelleme: 2026-12-11
 
 [Tanıtım sayfası](index.html) · [Kılavuz](docs/GUIDE.tr.md) · [Değişiklik günlüğü](CHANGELOG.md)
 

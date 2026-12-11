@@ -1,5 +1,5 @@
 const {chromium}=require("playwright");
-(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:900,height:1000}});const errs=[];p.on("pageerror",e=>errs.push(e.message));p.on("dialog",d=>d.accept());
+(async()=>{const b=await chromium.launch();const p=await b.newPage({locale:"ro-RO",viewport:{width:900,height:1000}});const errs=[];p.on("pageerror",e=>errs.push(e.message));p.on("dialog",d=>d.accept());
 await p.goto("file://"+require("path").resolve(__dirname,"../COMANDOR.html"));await p.evaluate(()=>{if(typeof prSkip==="function")prSkip();});
 await p.fill("#spn","Alexio");await p.fill("#spc","14");await p.selectOption("#spd","2");await p.click("#s-ev >> text=Pornește >> nth=0");
 console.log(await p.evaluate(()=>JSON.stringify({tab:S.tab,players:S.players.length,ai:S.players.filter(q=>isAI(q.n)).length,tables:S.tables.map(t=>t.pl.length),my:S.my,species:S.players.every(q=>q.nh),sp:S.sp.diff})));
