@@ -4,7 +4,7 @@
 
 The Commander's Ascension — a clean-room, single-file, offline app for a multi-table tabletop event, with a card tournament, miniatures, a first-person labyrinth and tactical battles. All images are generated fractally in the browser.
 
-Version: 0.34 · Last updated: 2026-12-11
+Version: 0.35 · Last updated: 2026-12-11
 
 [Presentation page](index.html) · [Guide](docs/GUIDE.md) · [Changelog](CHANGELOG.md)
 

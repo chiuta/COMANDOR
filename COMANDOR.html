@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>COMANDOR — Ascensiunea Comandantului</title>
 <meta name="description" content="Joc de rol cu mai multe mese, într-un singur fișier HTML, offline: prolog 3D, labirint, bătălii, turneu de cărți, 1001 specii, opt limbi.">
-<meta name="application-version" content="0.34.0">
+<meta name="application-version" content="0.35.0">
 <meta name="last-updated" content="2026-12-11">
 <meta name="theme-color" content="#14110f">
 <link rel="manifest" href="manifest.webmanifest">
@@ -97,7 +97,7 @@ footer{text-align:center;padding:1.2rem 1rem 3.5rem;color:var(--mut);font-size:.
 </div>
 <button id="up" class="sm" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="sus">▲</button>
 <a id="bmc" href="https://buymeacoffee.com/echo.of.the.strings" target="_blank" rel="noopener">☕ Buy Me a Coffee</a>
-<footer>COMANDOR v0.34 · © 2026 Alexandru-Ionuț Chiuță (Alexio) · Apache-2.0 · <span data-t="disc"></span></footer>
+<footer>COMANDOR v0.35 · © 2026 Alexandru-Ionuț Chiuță (Alexio) · Apache-2.0 · <span data-t="disc"></span></footer>
 <script>
 "use strict";
 /* ---------- i18n ---------- */
@@ -2270,6 +2270,27 @@ rAb=function(){rAb34();const u=uiGet();
   $("ui-z0").onclick=()=>{const o=uiGet();o.z=Math.max(0,(o.z|0)-1);uiSet(o);uiApply();rAb();};
   $("ui-z1").onclick=()=>{const o=uiGet();o.z=Math.min(3,(o.z|0)+1);uiSet(o);uiApply();rAb();};};
 uiApply();
+/* ---------- v0.35: rezumatul serii (text de copiat sau trimis) ---------- */
+function sumTxt(){const g=(f,d)=>{try{return f();}catch(e){return d;}};
+  const pl=(S.players||[]).filter(p=>p&&p.n).map(p=>String(p.n).replace(/^🤖 /,"")),tb=S.tables||[];
+  const L1=[L(["COMANDOR — rezumatul serii","COMANDOR — night summary"]),new Date().toISOString().slice(0,10)];
+  const out=[L1.join(" · ")];
+  out.push(L(["Jucători: ","Players: "])+(pl.length?pl.join(", "):"—"));
+  out.push(L(["Mese: ","Tables: "])+tb.length);
+  out.push(L(["Alerta taberei: ","Camp alert: "])+(S.alert|0));
+  out.push(L(["Garda Comandantului: ","Commander's guard: "])+g(()=>guard(),"—"));
+  out.push(L(["Lovituri date Comandantului: ","Hits on the Commander: "])+(S.dmg|0));
+  if(S.pr&&S.pr.st!=null)out.push(L(["Începutul — etapa: ","The Beginning — stage: "])+S.pr.st);
+  out.push("COMANDOR v"+g(()=>document.querySelector('meta[name="application-version"]').content,""));
+  return out.join("\n");}
+function sumShare(){const x=sumTxt();if(navigator.share){navigator.share({text:x}).catch(()=>{});return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(x).then(()=>{$("sum-m").textContent=L(["Copiat.","Copied."]);}).catch(()=>{$("sum-t").select();});return;}
+  $("sum-t").select();}
+const rAb35=rAb;
+rAb=function(){rAb35();const c=$("ui34")||$("s-ab");
+  c.insertAdjacentHTML("beforeend",`<h3>${L(["Rezumatul serii","Night summary"])}</h3><textarea id="sum-t" rows="7" readonly style="width:100%">${sumTxt().replace(/&/g,"&amp;").replace(/</g,"&lt;")}</textarea>
+<p><button id="sum-b">${L(["Trimite sau copiază","Share or copy"])}</button> <span id="sum-m" class="mut" role="status"></span></p>`);
+  $("sum-b").onclick=sumShare;};
 /* ---------- boot ---------- */
 clean();custApply();acc();julia($("hero"),hash("Varkas"),20);render();
 addEventListener("scroll",()=>{$("up").style.display=scrollY>300?"block":"none";});

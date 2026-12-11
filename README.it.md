@@ -4,7 +4,7 @@
 
 L'Ascesa del Comandante — applicazione clean-room, in un solo file, offline, per un evento di gioco da tavolo a più tavoli, con torneo di carte, miniature, labirinto in prima persona e battaglie tattiche. Tutte le immagini sono generate con frattali nel browser.
 
-Versione: 0.34 · Ultimo aggiornamento: 2026-12-11
+Versione: 0.35 · Ultimo aggiornamento: 2026-12-11
 
 [Pagina di presentazione](index.html) · [Guida](docs/GUIDE.it.md) · [Cronologia](CHANGELOG.md)
 

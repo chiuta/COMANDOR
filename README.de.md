@@ -4,7 +4,7 @@
 
 Der Aufstieg des Kommandanten — eine Clean-Room-Anwendung in einer einzigen Datei, offline, für ein Pen-&-Paper-Ereignis mit mehreren Tischen, mit Kartenturnier, Miniaturen, Labyrinth in der Ich-Perspektive und taktischen Schlachten. Alle Bilder werden im Browser fraktal erzeugt.
 
-Version: 0.34 · Zuletzt aktualisiert: 2026-12-11
+Version: 0.35 · Zuletzt aktualisiert: 2026-12-11
 
 [Präsentationsseite](index.html) · [Anleitung](docs/GUIDE.de.md) · [Versionsgeschichte](CHANGELOG.md)
 

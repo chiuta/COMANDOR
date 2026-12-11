@@ -4,7 +4,7 @@
 
 Zapovjednikov Uspon — aplikacija u jednoj datoteci, izvan mreže, izrađena bez uvida u tuđi izvor, za događaj društvenih igara na više stolova, s kartaškim turnirom, minijaturama, labirintom iz prvog lica i taktičkim bitkama. Sve slike generiraju se fraktalno u pregledniku.
 
-Verzija: 0.34 · Zadnje ažuriranje: 2026-12-11
+Verzija: 0.35 · Zadnje ažuriranje: 2026-12-11
 
 [Stranica predstavljanja](index.html) · [Vodič](docs/GUIDE.hr.md) · [Popis promjena](CHANGELOG.md)
 

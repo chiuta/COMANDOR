@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.35 — 2026-12-11
+Night summary on the About tab: players, tables, camp alert, the Commander's guard and hits, as a short text to share from the phone or copy.
+
 ## 0.34 — 2026-12-11
 On the About tab: save the progress to a file and load it back (a backup that survives a cleared browser), keep the screen on during play (where the browser allows it), and a text size setting (100–150%).
 
