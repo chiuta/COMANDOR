@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.33 — 2026-12-11
+Nineteen more languages (27 in all): Ukrainian, Romani, Turkish, Crimean Tatar, Russian, Serbian, Slovak, Bulgarian, Croatian, Greek, Yiddish, Czech, Polish, Armenian, Rusyn, Albanian, Macedonian, Esperanto and Latin. They ship as separate packs in `lang/`, loaded on demand; the single file keeps the eight core languages. README, guide, presentation page and demo subtitles are in all 27. The new translations are AI-made and not reviewed by native speakers; Romani, Crimean Tatar, Rusyn and Yiddish are the least reliable.
+
 ## 0.32 — 2026-12-11
 Prepared for publication: presentation page (8 languages, dark and light), guide in 8 languages, demo video with subtitles, installable web app (manifest, icon, offline worker), NOTICE, manual release workflow.
 

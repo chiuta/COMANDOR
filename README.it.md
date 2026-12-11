@@ -1,10 +1,10 @@
 # COMANDOR
 
-[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Romani čhib](README.rmy.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый язык](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
 L'Ascesa del Comandante — applicazione clean-room, in un solo file, offline, per un evento di gioco da tavolo a più tavoli, con torneo di carte, miniature, labirinto in prima persona e battaglie tattiche. Tutte le immagini sono generate con frattali nel browser.
 
-Versione: 0.32 · Ultimo aggiornamento: 2026-12-11
+Versione: 0.33 · Ultimo aggiornamento: 2026-12-11
 
 [Pagina di presentazione](index.html) · [Guida](docs/GUIDE.it.md) · [Cronologia](CHANGELOG.md)
 

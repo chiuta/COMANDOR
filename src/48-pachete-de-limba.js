@@ -1,0 +1,11 @@
+/* ---------- v0.33: nouăsprezece limbi în plus, ca pachete separate (lang/<cod>.js) încărcate la cerere; fișierul unic rămâne cu cele opt limbi de bază ---------- */
+const LANGX={uk:"Українська",rmy:"Romani čhib",tr:"Türkçe",crh:"Qırımtatarca",ru:"Русский",sr:"Српски",sk:"Slovenčina",bg:"Български",hr:"Hrvatski",el:"Ελληνικά",yi:"ייִדיש",cs:"Čeština",pl:"Polski",hy:"Հայերեն",rue:"Русиньскый язык",sq:"Shqip",mk:"Македонски",eo:"Esperanto",la:"Latina"};
+Object.assign(LANGS,LANGX);
+Object.assign(SUF,{uk:"-ізм",rmy:"-izmo",tr:"-izm",crh:"-izm",ru:"-изм",sr:"-изам",sk:"-izmus",bg:"-изъм",hr:"-izam",el:"-ισμός",yi:"־יזם",cs:"-ismus",pl:"-izm",hy:"-իզմ",rue:"-ізм",sq:"-izëm",mk:"-изам",eo:"-ismo",la:"-ismus"});
+Object.assign(PLANG,{uk:"uk-UA",tr:"tr-TR",ru:"ru-RU",sr:"sr-RS",sk:"sk-SK",bg:"bg-BG",hr:"hr-HR",el:"el-GR",yi:"yi",cs:"cs-CZ",pl:"pl-PL",hy:"hy-AM",sq:"sq-AL",mk:"mk-MK",eo:"eo",la:"la"});
+const TPX={},LPEND={};
+window.COMANDOR_LANG=function(code,p){if(!LANGX[code]||!p||!Array.isArray(p.ui))return;TRL[code]=p.ui;if(Array.isArray(p.tpl))TPX[code]=p.tpl;if(Array.isArray(p.names)&&p.names.length===NH.length){NHT[code]={};NH.forEach((x,i)=>{if(p.names[i])NHT[code][x[0]]=p.names[i];});}LPEND[code]=2;if(S.lang===code)render();};
+function langLoad(code){if(!LANGX[code]||TRL[code]||LPEND[code])return;LPEND[code]=1;const s=document.createElement("script");s.src="lang/"+code+".js";s.onerror=()=>{LPEND[code]=0;const d=document.createElement("div");d.setAttribute("role","status");d.textContent=L(["Pachetul acestei limbi nu a fost găsit. Pune folderul „lang” lângă fișierul jocului.","This language's pack was not found. Put the “lang” folder next to the game file."]);d.style.cssText="position:fixed;left:50%;top:30%;transform:translateX(-50%);max-width:22rem;background:var(--pan2);color:var(--ink);border:2px solid var(--acc);border-radius:10px;padding:.7rem 1rem;z-index:95";document.body.appendChild(d);setTimeout(()=>d.remove(),5000);};document.head.appendChild(s);}
+const setLang0=setLang;setLang=function(v){setLang0(v);langLoad(S.lang);};
+const nav4=nav;nav=function(){nav4();document.documentElement.dir=S.lang==="yi"?"rtl":"ltr";};
+setTimeout(()=>{try{langLoad(S.lang);}catch(e){}},0);

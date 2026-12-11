@@ -1,7 +1,7 @@
 /* ---------- v0.24: jurnalul compus din mers se traduce prin șabloane; zbor liber prin puț la fiecare cădere ---------- */
 let TPC=null;
-function tplTr(s){const li=["fr","it","es","pt","de","hu"].indexOf(S.lang);if(li<0||typeof s!=="string"||s.length>420)return s;if(!TPC)TPC=TPL.map(r=>[new RegExp("^"+r[0].split(/\{\d\}/).map(p=>p.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("(.+?)")+"$"),r]);
-  for(const q of TPC){const m=q[0].exec(s);if(m)return q[1][1+li].replace(/\{(\d)\}/g,(a,n)=>{const v=m[+n],k=ENI.get(v);return k!=null?TRL[S.lang][k]:v;});}return s;}
+function tplTr(s){const li=["fr","it","es","pt","de","hu"].indexOf(S.lang),tx=typeof TPX!=="undefined"&&TPX[S.lang];if((li<0&&!tx)||typeof s!=="string"||s.length>420)return s;if(!TPC)TPC=TPL.map(r=>[new RegExp("^"+r[0].split(/\{\d\}/).map(p=>p.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("(.+?)")+"$"),r]);
+  for(const q of TPC){const m=q[0].exec(s);if(m)return(tx?tx[TPL.indexOf(q[1])]||q[1][0]:q[1][1+li]).replace(/\{(\d)\}/g,(a,n)=>{const v=m[+n],k=ENI.get(v);return k!=null?(TRL[S.lang][k]||v):v;});}return s;}
 let FLY=null;
 function flyStart(i,n,dep){if(FLY||S.fly===false||!document.body)return;const d=document.createElement("div");d.id="flybox";d.style.cssText="position:fixed;inset:0;background:#05040a;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;padding:.5rem";
   d.innerHTML=`<b style="color:var(--acc)">${L(["Zbor prin puț","Flight down the shaft"])}</b><canvas id="flyc" width="360" height="360" style="width:min(92vw,62vh);border-radius:50%;touch-action:none;cursor:crosshair"></canvas><span class="mut" style="text-align:center">${L(["Trage cu degetul sau folosește săgețile ca să ocolești grinzile. Q și E te rotesc.","Drag or use the arrow keys to dodge the beams. Q and E roll you."])}</span><button class="sm" onclick="flyEnd(true)">${L(["Sari peste","Skip"])}</button>`;document.body.appendChild(d);

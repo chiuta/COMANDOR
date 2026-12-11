@@ -1,10 +1,10 @@
 # COMANDOR
 
-[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Romani čhib](README.rmy.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый язык](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
 Der Aufstieg des Kommandanten — eine Clean-Room-Anwendung in einer einzigen Datei, offline, für ein Pen-&-Paper-Ereignis mit mehreren Tischen, mit Kartenturnier, Miniaturen, Labyrinth in der Ich-Perspektive und taktischen Schlachten. Alle Bilder werden im Browser fraktal erzeugt.
 
-Version: 0.32 · Zuletzt aktualisiert: 2026-12-11
+Version: 0.33 · Zuletzt aktualisiert: 2026-12-11
 
 [Präsentationsseite](index.html) · [Anleitung](docs/GUIDE.de.md) · [Versionsgeschichte](CHANGELOG.md)
 

@@ -1,10 +1,10 @@
 # COMANDOR
 
-[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Romani čhib](README.rmy.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый язык](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
 The Commander's Ascension — a clean-room, single-file, offline app for a multi-table tabletop event, with a card tournament, miniatures, a first-person labyrinth and tactical battles. All images are generated fractally in the browser.
 
-Version: 0.32 · Last updated: 2026-12-11
+Version: 0.33 · Last updated: 2026-12-11
 
 [Presentation page](index.html) · [Guide](docs/GUIDE.md) · [Changelog](CHANGELOG.md)
 
@@ -35,6 +35,10 @@ Story, rules, names, numbers and art are original. Not affiliated with or endors
 Apache-2.0 · © 2026 Alexandru-Ionuț Chiuță (Alexio)
 
 COMANDOR is a working name.
+
+## New in 0.33
+
+Nineteen more languages, 27 in all. The eight core languages stay inside the single file; the others are packs in `lang/`, loaded on demand, so keep that folder next to `COMANDOR.html` if you want them offline. README, guide, presentation page and demo subtitles exist in all 27. The new translations are AI-made and have not been reviewed by native speakers.
 
 ## New in 0.31
 
