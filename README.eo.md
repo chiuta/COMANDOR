@@ -4,7 +4,7 @@
 
 La Ascendo de la Komandanto — clean-room, unudosiera, senreta apliko por plurtabla tabulludo-evento, kun kartturniro, miniaturoj, labirinto el unua persono kaj taktikaj bataloj. Ĉiuj bildoj estas fraktale generitaj en la retumilo.
 
-Versio: 0.36 · Laste ĝisdatigita: 2026-12-11
+Versio: 0.37 · Laste ĝisdatigita: 2026-12-11
 
 [Prezenta paĝo](index.html) · [Gvidilo](docs/GUIDE.eo.md) · [Ŝanĝolisto](CHANGELOG.md)
 

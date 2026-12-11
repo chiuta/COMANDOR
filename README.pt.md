@@ -4,7 +4,7 @@
 
 A Ascensão do Comandante — aplicação clean-room, num único ficheiro, offline, para um evento de jogo de mesa com várias mesas, com torneio de cartas, miniaturas, labirinto na primeira pessoa e batalhas táticas. Todas as imagens são geradas por fractais no navegador.
 
-Versão: 0.36 · Última atualização: 2026-12-11
+Versão: 0.37 · Última atualização: 2026-12-11
 
 [Página de apresentação](index.html) · [Guia](docs/GUIDE.pt.md) · [Histórico](CHANGELOG.md)
 

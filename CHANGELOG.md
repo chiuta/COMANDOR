@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.37 — 2026-12-11
+On the About tab: a printable night sheet, an evening plan (acts, breaks, end time), a pace hint for tables that fall behind, a witness log that joins the night summary, and continuous sync (a refreshing QR code to broadcast, a scanning loop to receive; receiving needs a browser with QR detection and was not tested with two real phones).
+
 ## 0.36 — 2026-12-11
 On the About tab: an evening check of the phone (microphone, camera, vibration, voice, sound, screen, saving), a field log (table, rating, note, saved as a file), the last five saved states with a way back, and, for machine-translated languages, a place to note corrections and save them as a file.
 

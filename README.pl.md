@@ -4,7 +4,7 @@
 
 Wzniesienie dowódcy — aplikacja clean-room w jednym pliku, offline, do wielostołowego wydarzenia RPG, z turniejem kart, miniaturami, labiryntem z perspektywy pierwszej osoby i bitwami taktycznymi. Wszystkie obrazy są generowane fraktalnie w przeglądarce.
 
-Wersja: 0.36 · Ostatnia aktualizacja: 2026-12-11
+Wersja: 0.37 · Ostatnia aktualizacja: 2026-12-11
 
 [Strona prezentacji](index.html) · [Przewodnik](docs/GUIDE.pl.md) · [Historia zmian](CHANGELOG.md)
 
