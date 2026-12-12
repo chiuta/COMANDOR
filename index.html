@@ -3,6 +3,7 @@
 <html lang="ro">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CcPhZfLLe5/Je7+0tmb0FaIbWnE3Q1ALeqH9DHilkRc='; style-src 'sha256-XpOSCkdECpYTEs7HXnbpkMGGYgcZbB/bSvHHSPEH95g=' 'sha256-+MBKLKvCAGd2r+rWAAjZgR6yiU2Fbia+p9UrOzNxzWs='; img-src 'self' data:; media-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>COMANDOR — Ascensiunea Comandantului</title>
 <meta name="description" content="Un joc de rol pentru o sală întreagă, într-un singur fișier HTML care merge fără rețea. Începe într-o celulă întunecată și se deschide pas cu pas.">
@@ -51,6 +52,7 @@ ol.etape li:nth-child(even) figure{order:-1}
 ol.etape h3{margin:0 0 .4rem;font-weight:400;font-size:1.55rem}
 ol.etape h3::before{content:counter(e,upper-roman) ". ";color:var(--gold)}
 figure{margin:0}
+figure.demo{max-width:44rem;margin-top:1.6rem}
 figure img,video{display:block;width:100%;height:auto;border-radius:4px;background:#060504}
 figcaption{color:var(--mut);font-size:.92rem;margin-top:.45rem}
 .seara{display:grid;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));gap:2rem 2.4rem;margin-top:2rem}
@@ -124,7 +126,7 @@ footer p{max-width:44rem}
  <h2 data-t="h_sa">Sala întreagă joacă, nu doar mesele.</h2>
  <p data-t="p_sa1">Spectatorii primesc o specie și un vot pe care îl cântă spre telefonul mesei de comandă. Telefoanele ridicate luminează celula de pe proiector. Mesele își trimit rapoartele prin coduri, coduri QR sau sunet.</p>
  <p data-t="p_sa2">Nimic din toate acestea nu are nevoie de internet, de cont sau de un server.</p>
- <figure style="max-width:44rem;margin-top:1.6rem"><video id="demo" controls preload="none" poster="docs/img/2-galeria.jpg" width="800" height="560"><source src="docs/demo.webm" type="video/webm"><track id="sub" kind="subtitles" srclang="ro" src="docs/demo.ro.vtt" default></video><figcaption data-t="vid">Treizeci de secunde, fără sunet, cu subtitrare în limba aleasă.</figcaption></figure>
+ <figure class="demo"><video id="demo" controls preload="none" poster="docs/img/2-galeria.jpg" width="800" height="560"><source src="docs/demo.webm" type="video/webm"><track id="sub" kind="subtitles" srclang="ro" src="docs/demo.ro.vtt" default></video><figcaption data-t="vid">Treizeci de secunde, fără sunet, cu subtitrare în limba aleasă.</figcaption></figure>
 </section>
 <section id="cum">
  <h2 data-t="h_cu">Cum pornești</h2>
