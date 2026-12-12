@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.39.1 — 2026-12-13
+Presentation page only (the game file is unchanged): a strict content security policy bound to the hashes of the page's own style and script, canonical address, sharing tags with absolute addresses and structured data, and the "night of the game" grid no longer overflows a 320 px screen. Workflows pinned to commit hashes, with read-only permissions for the tests.
+
 ## 0.39 — 2026-12-11
 Second campaign "The Stolen Hours" (another Commander, same rules) as a preset in the campaign editor, with a way back to the first. Adversarial audit and repairs: a saved state or backup with wrong field types no longer stops the game from starting (the damaged copy is kept under `comandor-stricat`), damaged side records (witness, field log, states, UI) are ignored, a sync code with no valid shape is refused with a message, and a state carrying a `__proto__` key can no longer swap the state object's prototype. Names containing markup, a full or corrupt local storage and hostile sync codes were tried without script execution.
 
