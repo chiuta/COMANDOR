@@ -30,6 +30,8 @@ Open `COMANDOR.html` in any modern browser. No installation, no network, no acco
 
 Story, rules, names, numbers and art are original. Not affiliated with or endorsed by the makers of any game that inspired a mechanic. Compatible with 5th-edition-style rules.
 
+This work includes generic terms and mechanics from the System Reference Document 5.1 ("SRD 5.1") by Wizards of the Coast LLC, available at <https://dnd.wizards.com/resources/systems-reference-document>, licensed under the Creative Commons Attribution 4.0 International License (<https://creativecommons.org/licenses/by/4.0/legalcode>). "Dungeons & Dragons" and "D&D" are trademarks of Wizards of the Coast LLC; this project is not affiliated with or endorsed by them. See `NOTICE`.
+
 ## Licence
 
 Apache-2.0 · © 2026 Alexandru-Ionuț Chiuță (Alexio)
