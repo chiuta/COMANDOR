@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.40.0 — 2026-12-13
+Accessibility and robustness (the game file only; new text is in Romanian and English, other languages fall back to English): a "Skip to content" link and a labelled main region, the tab bar marks the current section (`aria-current`), arrow keys, Home and End move between tabs and Alt+Shift+1…8 jumps to a tab, a visible 3 px focus outline, 44 px touch targets on touch screens, no animation or smooth scrolling when the system asks for reduced motion, the page title follows the tab, and a backup file over 5 MB is refused with a message. New test `tests/t49.js`. The service-worker cache is renamed so installed copies refresh.
+
 ## 0.39.1 — 2026-12-13
 Presentation page only (the game file is unchanged): a strict content security policy bound to the hashes of the page's own style and script, canonical address, sharing tags with absolute addresses and structured data, and the "night of the game" grid no longer overflows a 320 px screen. Workflows pinned to commit hashes, with read-only permissions for the tests.
 

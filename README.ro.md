@@ -36,6 +36,10 @@ Apache-2.0 · © 2026 Alexandru-Ionuț Chiuță (Alexio)
 
 COMANDOR este un nume de lucru.
 
+## Nou în 0.40
+
+Accesibilitate la tastatură și cititoare de ecran: legătură „Sari la conținut”, săgeți / Home / End în bara de file, Alt+Shift+1…8 pentru a sări la o filă, contur de focus clar, ținte tactile mai mari, mișcare redusă și o limită de mărime pentru fișierele de copie. Vezi jurnalul de modificări.
+
 ## Nou în 0.33
 
 Nouăsprezece limbi în plus, 27 în total. Cele opt limbi de bază rămân în fișierul unic; celelalte sunt pachete în `lang/`, încărcate la cerere, deci păstrează folderul lângă `COMANDOR.html` dacă le vrei offline. README-ul, ghidul, pagina de prezentare și subtitrările există în toate cele 27. Traducerile noi sunt făcute cu IA și nu au fost revizuite de vorbitori nativi.

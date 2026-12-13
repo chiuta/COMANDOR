@@ -36,6 +36,10 @@ Apache-2.0 · © 2026 Alexandru-Ionuț Chiuță (Alexio)
 
 COMANDOR is a working name.
 
+## New in 0.40
+
+Keyboard and screen-reader work: a skip link, arrow keys / Home / End in the tab bar, Alt+Shift+1…8 to jump to a tab, a clear focus ring, larger touch targets, reduced-motion support and a size limit for backup files. See the changelog.
+
 ## New in 0.33
 
 Nineteen more languages, 27 in all. The eight core languages stay inside the single file; the others are packs in `lang/`, loaded on demand, so keep that folder next to `COMANDOR.html` if you want them offline. README, guide, presentation page and demo subtitles exist in all 27. The new translations are AI-made and have not been reviewed by native speakers.
