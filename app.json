@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "slug": "comandor",
+  "name": "COMANDOR — Ascensiunea Comandantului",
+  "version": "0.39.0",
+  "updated": "2026-12-11",
+  "description": "Joc de rol cu mai multe mese, într-un singur fișier HTML, offline: prolog 3D, labirint, bătălii, turneu de cărți, 1001 specii, opt limbi.",
+  "egress": [],
+  "permissions": [
+    "getUserMedia",
+    "navigator.share",
+    "speechSynthesis",
+    "clipboard",
+    "serviceWorker",
+    "localStorage",
+    "WebGL"
+  ],
+  "storageKeys": [
+    "comandor",
+    "comandor-bat",
+    "comandor-bmc",
+    "comandor-martor",
+    "comandor-stricat",
+    "comandor-t",
+    "comandor-teren"
+  ],
+  "sizeBytes": 1396512,
+  "sha256": "10506071805238205dfe3252526348cec7db4e5d8823eb469ad1e9d008ee80d8",
+  "csp": {
+    "present": false
+  },
+  "features": {
+    "export": true,
+    "import": true,
+    "i18n": [
+      "ro",
+      "en",
+      "fr",
+      "it",
+      "es",
+      "pt",
+      "hu",
+      "de"
+    ],
+    "pwa": {
+      "manifest": true,
+      "serviceWorker": true
+    },
+    "modules": [
+      "core",
+      "label",
+      "quality",
+      "bundle"
+    ]
+  },
+  "kit": {
+    "version": "1.8.3",
+    "modules": [
+      "core",
+      "label",
+      "quality",
+      "bundle"
+    ]
+  },
+  "selfSerializing": false,
+  "quality": {
+    "scores": {
+      "perf": 50,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100
+    },
+    "date": "2026-12-18",
+    "tool": "Lighthouse 12.8.2",
+    "note": "emulare mobil, rețea 4G încetinită, server local fără compresie"
+  }
+}
