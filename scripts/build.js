@@ -41,7 +41,7 @@ if (args.includes("--adopt-kit")) {
   else {
     const kit = shell.extractKit(disk);
     if (!kit) console.log("  - blocul fff-kit lipsește din COMANDOR.html (pagina nu are kitul)");
-    else if (kit !== loadKit()) console.log("  - blocul fff-kit din COMANDOR.html diferă de vendor/fff-kit.html (după `fff-kit apply`: node scripts/build.js --adopt-kit)");
+    else if (kit !== loadKit()) console.log("  - blocul fff-kit din COMANDOR.html diferă de vendor/fff-kit.html: rulează build-ul (fișierul din vendor/ câștigă); dacă pagina are kitul mai nou (după `fff-kit apply`), rulează întâi npm run adopt-kit");
     for (const m of shell.cspProblems(disk)) console.log("  - CSP: " + m);
     for (const m of shell.stampProblems(disk)) console.log("  - fff-info: " + m);
     if (disk !== want.html && !shell.cspProblems(disk).length && !shell.stampProblems(disk).length && kit === loadKit()) console.log("  - conținutul diferă de modulele din src/ (modul editat fără build)");
