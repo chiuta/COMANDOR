@@ -2,10 +2,10 @@
 let tmr=null,left=0;
 function rCa(){const T2=TIER[S.tier],hm=hpMax(),hp=Math.max(0,hm-S.dmg),g=guard(),a=ACTS[S.act];
   $("s-ca").innerHTML=`<div class="card"><h2>${t("act")} ${S.act+1}: ${L(a.n)}</h2><p>${L(a.d)}</p>
-  <div class="row">${ACTS.map((x,i)=>`<button class="${i===S.act?"pri":""}" onclick="setAct(${i})">${t("act")} ${i+1}</button>`).join("")}
-  <span class="big" id="clk">--:--</span><button onclick="tgl()">${t("start")} / ${t("pause")}</button><button onclick="setAct(S.act)">${t("reset")}</button></div></div>
+  <div class="row">${ACTS.map((x,i)=>`<button class="${i===S.act?"pri":""}" ${HND.c("setAct(@0)",i)}>${t("act")} ${i+1}</button>`).join("")}
+  <span class="big" id="clk">--:--</span><button ${HND.c("tgl()")}>${t("start")} / ${t("pause")}</button><button ${HND.c("setAct(S.act)")}>${t("reset")}</button></div></div>
   <div class="card"><h3>${t("alert")}: ${S.alert}/10</h3><div class="bar"><i style="width:${S.alert*10}%"></i></div>
-  <div class="row"><button onclick="al(1)">+1</button><button onclick="al(-1)">−1</button>
+  <div class="row"><button ${HND.c("al(1)")}>+1</button><button ${HND.c("al(-1)")}>−1</button>
   <span class="warn">${S.alert>=8?t("lock"):S.alert>=4?t("rein"):""}</span></div>
   <h3>${t("guard")}: ${g}%</h3><div class="bar"><i style="width:${Math.min(100,g)}%"></i></div>
   <p class="mut">${objDone()}/${objAll()} ${t("obj").toLowerCase()} · ${L(["Gărzi per masă în Actul III","Guards per table in Act III"])}: ${L(T2.g)}${g<=34?L([" — garda e risipită: scoateți una"," — the guard is scattered: remove one"]):g>=90?L([" — garda e întreagă: adăugați una"," — the guard is intact: add one"]):""}</p>

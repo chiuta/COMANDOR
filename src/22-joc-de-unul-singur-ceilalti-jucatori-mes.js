@@ -10,7 +10,7 @@ function spStart(){const me=$("spn").value.trim().slice(0,30)||L(["Eu","Me"]),n=
 function spHtml(){return`<div class="card"><h2>🤖 ${L(["Joc de unul singur","Single player"])}</h2>
   <p class="mut">${L(["Tu joci un erou la o masă; ceilalți jucători, celelalte mese și adversarii din turneul de cărți sunt conduși de AI. Dificultatea hotărăște cât de bine se descurcă aliații AI, cât de puternice sunt ființele din adâncuri și armatele căpeteniilor și cât de bine joacă adversarii la cărți.","You play one hero at one table; the other players, the other tables and your card-tournament opponents are run by AI. Difficulty decides how well your AI allies do, how strong the beings of the depths and the chiefs' armies are, and how well opponents play cards."])}</p>
   <div class="row"><input id="spn" placeholder="${L(["Numele tău","Your name"])}" maxlength="30" value="${spOn()?esc(S.sp.me):""}"><label>${t("players")} <input id="spc" type="number" min="4" max="25" value="13" style="width:5rem"></label><label>${L(["Dificultate","Difficulty"])} ${diffSel("spd")}</label>
-  <button class="pri" onclick="spStart()">${L(["Pornește","Set out"])}</button>${spOn()?`<button onclick="S.sp.on=false;save();render()">${L(["Oprește modul AI","Turn AI mode off"])}</button>`:""}</div></div>`;}
+  <button class="pri" ${HND.c("spStart()")}>${L(["Pornește","Set out"])}</button>${spOn()?`<button ${HND.c("S.sp.on=false;save();render()")}>${L(["Oprește modul AI","Turn AI mode off"])}</button>`:""}</div></div>`;}
 function aiAct(){if(!spOn())return;const d=S.sp.diff,pO=[.85,.68,.5,.33][d],pA=[.1,.25,.4,.6][d],kD=[1.1,.85,.6,.4][d];let did=0;
   S.tables.forEach((tb,i)=>{if(i===S.my-1||(tb.ai&&tb.ai[S.act]))return;tb.ai=tb.ai||[false,false,false];tb.ai[S.act]=true;did++;const out=[];
     if(!(S.ex&&S.ex[i]))exMake(i,(tb.pl[0]||{n:"AI"}).n,Object.keys(ROLES)[Math.floor(Math.random()*7)]);const w=aiWalk(i,[150,105,75,52][d]),f=w.freed,k=w.beat;
@@ -23,14 +23,14 @@ function aiAct(){if(!spOn())return;const d=S.sp.diff,pO=[.85,.68,.5,.33][d],pA=[
   if(!did)spLog(["Mesele AI au jucat deja acest act.","The AI tables have already played this act."]);save();render();}
 function spMese(){if(!spOn())return"";const left=S.tables.filter((tb,i)=>i!==S.my-1&&!(tb.ai&&tb.ai[S.act])).length;
   return`<div class="card"><div class="row"><b>🤖 ${L(["Joc de unul singur","Single player"])}</b><span class="tag">${L(["Dificultate","Difficulty"])}: ${L(DIFF[S.sp.diff])}</span><span class="tag">${L(["masa ta","your table"])}: ${S.my||"—"}</span>
-  <button class="pri" onclick="aiAct()">${L(["Mesele AI joacă actul","AI tables play act"])} ${S.act+1} (${left})</button>
-  <label>${L(["Dificultate","Difficulty"])} <select onchange="S.sp.diff=+this.value;save();rMe()">${DIFF.map((q,k)=>`<option value="${k}" ${S.sp.diff===k?"selected":""}>${L(q)}</option>`).join("")}</select></label></div>
+  <button class="pri" ${HND.c("aiAct()")}>${L(["Mesele AI joacă actul","AI tables play act"])} ${S.act+1} (${left})</button>
+  <label>${L(["Dificultate","Difficulty"])} <select ${HND.ch("S.sp.diff=+this.value;save();rMe()")}>${DIFF.map((q,k)=>`<option value="${k}" ${S.sp.diff===k?"selected":""}>${L(q)}</option>`).join("")}</select></label></div>
   ${(S.sp.log||[]).slice(0,6).map((q,k)=>`<div class="${k?"mut":""}">${esc(q)}</div>`).join("")}</div>`;}
 /* --- Duel de Sigilii jucabil contra AI --- */
 let DU=null,cardImgs={};
 const cWin=(a,b)=>a[0]===b[0]||(a[0]+2)%4===b[0]?Math.sign(a[1]-b[1]):(b[0]-a[0]+4)%4===1?1:-1; // 1: a câștigă
 function cardImg(c){const k=c[0]+"-"+c[1];if(!cardImgs[k]){const cv=document.createElement("canvas");cv.width=60;cv.height=76;julia(cv,hash("card"+k),SUITS[c[0]].h+c[1]*6);cardImgs[k]=cv.toDataURL();}return cardImgs[k];}
-const cardHtml=(c,on)=>`<button class="dcard" ${on?`onclick="${on}"`:"disabled"} style="background-image:url(${cardImg(c)})" aria-label="${L(SUITS[c[0]].n)} ${c[1]}"><b>${c[1]}${SUITS[c[0]].s}</b><span>${L(SUITS[c[0]].n)}</span></button>`;
+const cardHtml=(c,on)=>`<button class="dcard" ${on||"disabled"} style="background-image:url(${cardImg(c)})" aria-label="${L(SUITS[c[0]].n)} ${c[1]}"><b>${c[1]}${SUITS[c[0]].s}</b><span>${L(SUITS[c[0]].n)}</span></button>`;
 function duDeal(){const all=[];for(let s=0;s<4;s++)for(let v=1;v<=6;v++)all.push([s,v]);all.sort(()=>Math.random()-.5);Object.assign(DU,{dp:all.slice(0,12),da:all.slice(12),hp:[],ha:[],pot:[],cp:0,ca:0,seen:[],last:null});duDraw();}
 function duDraw(){while(DU.hp.length<4&&DU.dp.length)DU.hp.push(DU.dp.pop());while(DU.ha.length<4&&DU.da.length)DU.ha.push(DU.da.pop());}
 function duNew(opp,match){if(match){const m=(S.tour.rounds[match[0]]||[])[match[1]];if(!m||m.b==null)return;opp=m.a===S.sp.me?m.b:m.a;}DU={opp:opp||"🤖 "+AIN[Math.floor(Math.random()*AIN.length)],d:$("dud")?+$("dud").value:spD(),wp:0,wa:0,n:1,match:match||null,over:false,msg:""};duDeal();rTu();const e=$("duel");if(e&&e.scrollIntoView)e.scrollIntoView({block:"nearest"});}
@@ -46,12 +46,12 @@ function duPlay(k){if(!DU||DU.over||!DU.hp[k])return;sfx("card");const a=duAI(),
     else{DU.n++;duDeal();}}
   rTu();}
 function duelHtml(){const me=spOn()?S.sp.me:"";let h=`<div class="card noprint" id="duel"><h2>🤖 ${L(["Duel de Sigilii contra AI","Duel of Sigils against the AI"])}</h2>`;
-  if(!DU)return h+`<div class="row"><label>${L(["Dificultate","Difficulty"])} ${diffSel("dud")}</label><button class="pri" onclick="duNew()">${L(["Joacă un meci","Play a match"])}</button></div>
+  if(!DU)return h+`<div class="row"><label>${L(["Dificultate","Difficulty"])} ${diffSel("dud")}</label><button class="pri" ${HND.c("duNew()")}>${L(["Joacă un meci","Play a match"])}</button></div>
     <p class="mut">${L(["Ușor: joacă la întâmplare. Normal: în fiecare rundă vede o carte din mâna ta. Greu: vede două. Coșmar: îți vede toată mâna.","Easy: plays at random. Normal: each round it sees one card in your hand. Hard: it sees two. Nightmare: sees your whole hand."])}</p></div>`;
   h+=`<p><b>${esc(me||L(["Tu","You"]))}</b> ${DU.wp} – ${DU.wa} <b>${esc(DU.opp)}</b> <span class="tag">${L(DIFF[DU.d])}</span> <span class="tag">${L(["duelul","duel"])} ${DU.n}/3</span> <span class="tag">${L(["luate","taken"])}: ${DU.cp} – ${DU.ca}</span> <span class="tag">${L(["pe masă","in the pot"])}: ${DU.pot.length}</span> <span class="tag">${L(["pachete","decks"])}: ${DU.dp.length} / ${DU.da.length}</span></p>`;
   if(DU.last)h+=`<div class="row">${cardHtml(DU.last.cp)}<b>${DU.last.r>0?"▶":DU.last.r<0?"◀":"="}</b>${cardHtml(DU.last.ca)}<span>${DU.last.r>0?L(["Runda e a ta.","The round is yours."]):DU.last.r<0?L(["Runda e a adversarului.","The round goes to your opponent."]):L(["Egalitate: cărțile rămân pe masă.","Tie: the cards stay in the pot."])}</span></div>`;
   if(DU.msg)h+=`<p class="warn">${esc(DU.msg)}</p>`;
-  h+=DU.over?`<div class="row"><button class="pri" onclick="DU=null;rTu()">${L(["Închide","Close"])}</button></div>`:`<p class="mut">${L(["Mâna ta — atinge o carte ca s-o joci:","Your hand — tap a card to play it:"])}</p><div class="row">${DU.hp.map((c,k)=>cardHtml(c,"duPlay("+k+")")).join("")}</div>`;
+  h+=DU.over?`<div class="row"><button class="pri" ${HND.c("DU=null;rTu()")}>${L(["Închide","Close"])}</button></div>`:`<p class="mut">${L(["Mâna ta — atinge o carte ca s-o joci:","Your hand — tap a card to play it:"])}</p><div class="row">${DU.hp.map((c,k)=>cardHtml(c,HND.c("duPlay(@0)",k))).join("")}</div>`;
   return h+"</div>";}
 function tourAI(){const need=Math.max(0,8-S.tour.p.length),names=AIN.filter(n=>!S.tour.p.includes("🤖 "+n)).sort(()=>Math.random()-.5);if(spOn()&&!S.tour.p.includes(S.sp.me))S.tour.p.unshift(S.sp.me);
   for(let k=0;k<need&&k<names.length&&S.tour.p.length<8;k++)S.tour.p.push("🤖 "+names[k]);save();rTu();}

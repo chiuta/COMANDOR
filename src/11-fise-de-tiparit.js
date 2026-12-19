@@ -1,6 +1,6 @@
 /* ---------- fișe de tipărit ---------- */
 function sheetsHtml(){const hs=S.players.filter(p=>nhBy(p.nh));
-  return`<div class="card"><h2>${L(["Fișe de tipărit","Printable sheets"])}</h2><div class="row noprint"><button onclick="pr('nh')">${t("print")}</button><span class="mut">${L(["Fișele eroilor și cohortele actului curent, pentru DM.","Hero sheets and the current act's cohorts, for the DM."])}</span></div>
+  return`<div class="card"><h2>${L(["Fișe de tipărit","Printable sheets"])}</h2><div class="row noprint"><button ${HND.c("pr('nh')")}>${t("print")}</button><span class="mut">${L(["Fișele eroilor și cohortele actului curent, pentru DM.","Hero sheets and the current act's cohorts, for the DM."])}</span></div>
   ${hs.map(p=>{const x=nhBy(p.nh),c=CX[x[4]],u=up(x);return`<div class="sheet"><h3>${x[1]} ${esc(p.n)} · ${esc(nm(x))} · ${p.path==="u"?"uplift":"trans-X"}</h3>
    <p>${t("act")} I: <b>${esc(stName(p,Math.min(2,p.path==="u"?1:0)))}</b> · ${t("act")} II: <b>${esc(stName(p,Math.min(2,p.path==="u"?2:1)))}</b> · ${t("act")} III: <b>${esc(stName(p,2))}</b> (${L(c.t)})</p>
    <p>${L(["Limita","Limit"])}: ${L(c.l)}. ${L(["Vectorul","Vector"])}: ${L(c.v)}. Post-X: ${L(c.p)}.<br><b>${L(["Dar de etapă","Stage gift"])}:</b> ${L(c.g)}</p>

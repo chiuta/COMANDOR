@@ -35,18 +35,18 @@ const out2=await p.evaluate(async()=>{const R={};const i=labT();S.act=0;exMake(i
  // stand next to gate a and step in
  const a=tw.a,nb=[0,1,2,3].find(d=>!st.L.g[(a[1]+DY[d])*LW+a[0]+DX[d]]);st.s.x=a[0]+DX[nb];st.s.y=a[1]+DY[nb];st.s.d=(nb+2)%4;st.s.dr="1".repeat(st.s.dr.length);rLb();labMove("f");st=labSt(i);R.twMoved=(st.s.x===tw.b[0]&&st.s.y===tw.b[1])+" mir"+MIR.on+" flip:"+document.getElementById("lv0").style.transform;
  // umwelt sonar (hero is bat)
- R.umw=umw(E);R.dark=document.getElementById("lv0").style.filter;labPing();R.lit=document.getElementById("lv0").style.filter===""; R.pingBtn=!!document.querySelector('#s-lb button[onclick="labPing()"]');
+ R.umw=umw(E);R.dark=document.getElementById("lv0").style.filter;labPing();R.lit=document.getElementById("lv0").style.filter===""; R.pingBtn=!!document.querySelector('#s-lb button[data-hc="labPing()"]');
  // scent & uv draw without errors
  const pme=pOf(E.h);pme.nh="caini";rLb();R.umw2=umw(E);pme.nh="albine";rLb();R.umw3=umw(E);pme.nh="lilieci";
  // echo boss named after another table's hero
  exMake((i+1)%S.tables.length,"Zamfira","vraci");let ed=5;const Me=labGen(i,S.act,top.v,ed),boss=Me.all[Me.all.length-1];R.echo=boss.echo+" | "+mStat(boss,ed).name;
  // parley mini-games on each channel: put a living foe in front
  top.dep=dep;st=labSt(i);st.s.m.forEach((m,k)=>{m[2]=k===0?50:0;});const f=st.L.all[0];st.s.x=f.x;st.s.y=f.y;const d2=[0,1,2,3].find(d=>!st.L.g[(f.y+DY[d])*LW+f.x+DX[d]]);st.s.x=f.x+DX[d2];st.s.y=f.y+DY[d2];st.s.d=(d2+2)%4;st.s.m[0][0]=f.x;st.s.m[0][1]=f.y;rLb();
- R.talkBtn=!!document.querySelector('#s-lb button[onclick="labTalk()"]');R.mg=[];
+ R.talkBtn=!!document.querySelector('#s-lb button[data-hc="labTalk()"]');R.mg=[];
  for(let n=0;n<14;n++){E.hp=500;st.s.m[0][2]=50;st.L.all[0].id=NH[n*37%NH.length][0];labFoe(i);labTalk();if(!MG){R.mg.push("noMG");break;}const ch=MG.ch;const M0=E.M;if(ch===3){MG.t0=performance.now();MG.taps=[];mgTap();mgTap();mgTap();mgTap();}else mgEnd(n%3!==2);R.mg.push(ch+(E.M===M0?"":"M"+(E.M-M0)));}st.s.m[0][2]=0;labFoe(i);
  R.da=E.da;R.foeGone=labFoe(i)<0;R.box=!!document.getElementById("mgbox");
  // folding in an army battle
- E.army=[[recList(i,E)[0],20,0]];st=labSt(i);const bi=st.L.all.length-1;st.s.m[bi][2]=40;const f2=st.L.all[bi];const d3=[0,1,2,3].find(d=>!st.L.g[(f2.y+DY[d])*LW+f2.x+DX[d]]);st.s.x=f2.x+DX[d3];st.s.y=f2.y+DY[d3];st.s.d=(d3+2)%4;st.s.m[bi][0]=f2.x;st.s.m[bi][1]=f2.y;labFoe(i);S.board="sq";batStart();R.bat=!!labB+" "+(labB&&labB.bt);R.foldBtn=!!document.querySelector(`#s-lb button[onclick="batBtn('f')"]`);if(!labB){R.fold="nobattle foe"+labFoe(i)+" army"+JSON.stringify(E.army);return R;}const pos0=labB.u.map(u=>u.x).join(",");batBtn("f");R.fold=labB?labB.bt+" cells"+labB.bd.cells.length+" moved"+(pos0!==labB.u.map(u=>u.x).join(",")):"ended";if(labB){batBtn("f");batBtn("a");}R.batEnd=!labB;
+ E.army=[[recList(i,E)[0],20,0]];st=labSt(i);const bi=st.L.all.length-1;st.s.m[bi][2]=40;const f2=st.L.all[bi];const d3=[0,1,2,3].find(d=>!st.L.g[(f2.y+DY[d])*LW+f2.x+DX[d]]);st.s.x=f2.x+DX[d3];st.s.y=f2.y+DY[d3];st.s.d=(d3+2)%4;st.s.m[bi][0]=f2.x;st.s.m[bi][1]=f2.y;labFoe(i);S.board="sq";batStart();R.bat=!!labB+" "+(labB&&labB.bt);R.foldBtn=!!document.querySelector(`#s-lb button[data-hc="batBtn('f')"]`);if(!labB){R.fold="nobattle foe"+labFoe(i)+" army"+JSON.stringify(E.army);return R;}const pos0=labB.u.map(u=>u.x).join(",");batBtn("f");R.fold=labB?labB.bt+" cells"+labB.bd.cells.length+" moved"+(pos0!==labB.u.map(u=>u.x).join(",")):"ended";if(labB){batBtn("f");batBtn("a");}R.batEnd=!labB;
  for(let k=0;k<400&&labB;k++)await new Promise(r=>setTimeout(r,20));R.batEnd2=!labB;
  // sanitiser round trip keeps new fields
  E.da=3;E.snap={h:"x",lvl:3,mhp:20,w:1,ar:1};S.players[0].gc=[.1,-.2];S.tables[0].ll=true;clean();R.keep=[S.ex[i].da,S.ex[i].snap.lvl,S.players[0].gc.join(","),S.tables[0].ll].join("|");

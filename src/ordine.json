@@ -1,6 +1,7 @@
 [
  "00-cap.html",
  "01-inceput.js",
+ "01b-handlere-csp.js",
  "02-i18n.js",
  "03-traduceri-fr-it-es-pt-de-hu-cheia-este-t.js",
  "04-state.js",

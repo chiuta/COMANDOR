@@ -75,11 +75,11 @@ function edEth(i,v){edB(b=>{const o=b.eth[i];b.eth[i]=v;if(ethPts(b)>3)b.eth[i]=
 function edHtml(){const p=S.players[edit],x=p&&nhBy(p.nh);if(!x)return"";const b=getB(p),P=S.pts||10;
   return`<div class="card" style="background:var(--pan2)"><h3>${L(["Atelier de specie","Species workshop"])} · ${esc(p.n)} · ${x[1]} ${esc(nm(x))}</h3>
   <div class="row"><b>${L(["Puncte","Points"])}: ${usedPts(b)} / ${P}</b> <span class="mut">(${L(["slăbiciuni","weaknesses"])}: ${refund(b)} / 6)</span>
-  <label>${L(["Buget","Budget"])} <select onchange="S.pts=+this.value;save();rNh()"><option value="10" ${P===10?"selected":""}>10 (${L(["standard","standard"])})</option><option value="20" ${P===20?"selected":""}>20 (${L(["mod extins","extended mod"])})</option></select></label>
-  <button class="sm" onclick="delete S.players[edit].b;save();rNh()">${L(["Auto din datele NOMIA","Auto from NOMIA data"])}</button><button class="sm" onclick="edit=-1;rNh()">✓</button></div>
-  <div>${Object.keys(TR).map(k=>`<button class="sm ${b.tr.includes(k)?"pri":""}" style="margin:.15rem" title="${esc(L(TR[k][2]))}" onclick="edTr('${k}')">${L(TR[k][1])} ${cost(k)>0?"+":""}${cost(k)}</button>`).join("")}</div>
-  <div class="row"><b>Ethos (${ethPts(b)}/3):</b>${AX.map((a,i)=>`<select onchange="edEth(${i},+this.value)">${[-2,-1,0,1,2].map(v=>`<option value="${v}" ${b.eth[i]===v?"selected":""}>${v?ethName(i,v):"—"}</option>`).join("")}</select>`).join("")}</div>
-  <div class="row"><label>${L(["Origine","Origin"])} <select ${p.path==="u"?"disabled":""} onchange="edB(b=>b.or=this.value)">${Object.keys(ORI).filter(k=>p.path==="u"||k!=="atelier").map(k=>`<option value="${k}" ${b.or===k?"selected":""}>${L(ORI[k][0])}</option>`).join("")}</select></label>
-  <label>${L(["Ascensiune","Ascension"])} <select onchange="edB(b=>b.asc=this.value)">${Object.keys(ASC).map(k=>`<option value="${k}" ${b.asc===k?"selected":""}>${L(ASC[k][0])}</option>`).join("")}</select></label></div>
+  <label>${L(["Buget","Budget"])} <select ${HND.ch("S.pts=+this.value;save();rNh()")}><option value="10" ${P===10?"selected":""}>10 (${L(["standard","standard"])})</option><option value="20" ${P===20?"selected":""}>20 (${L(["mod extins","extended mod"])})</option></select></label>
+  <button class="sm" ${HND.c("delete S.players[edit].b;save();rNh()")}>${L(["Auto din datele NOMIA","Auto from NOMIA data"])}</button><button class="sm" ${HND.c("edit=-1;rNh()")}>✓</button></div>
+  <div>${Object.keys(TR).map(k=>`<button class="sm ${b.tr.includes(k)?"pri":""}" style="margin:.15rem" title="${esc(L(TR[k][2]))}" ${HND.c("edTr('@0')",String(k))}>${L(TR[k][1])} ${cost(k)>0?"+":""}${cost(k)}</button>`).join("")}</div>
+  <div class="row"><b>Ethos (${ethPts(b)}/3):</b>${AX.map((a,i)=>`<select ${HND.ch("edEth(@0,+this.value)",i)}>${[-2,-1,0,1,2].map(v=>`<option value="${v}" ${b.eth[i]===v?"selected":""}>${v?ethName(i,v):"—"}</option>`).join("")}</select>`).join("")}</div>
+  <div class="row"><label>${L(["Origine","Origin"])} <select ${p.path==="u"?"disabled":""} ${HND.ch("edB(b=>b.or=this.value)")}>${Object.keys(ORI).filter(k=>p.path==="u"||k!=="atelier").map(k=>`<option value="${k}" ${b.or===k?"selected":""}>${L(ORI[k][0])}</option>`).join("")}</select></label>
+  <label>${L(["Ascensiune","Ascension"])} <select ${HND.ch("edB(b=>b.asc=this.value)")}>${Object.keys(ASC).map(k=>`<option value="${k}" ${b.asc===k?"selected":""}>${L(ASC[k][0])}</option>`).join("")}</select></label></div>
   ${bFull(b)}</div>`;}
 

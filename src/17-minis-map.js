@@ -2,10 +2,10 @@
 const GW=24,GH=16,CS=40;let sel=-1,ter=null;
 function rFi(){$("s-fi").innerHTML=`<div class="card noprint"><h2>${t("map")}</h2>
   <div class="row"><input id="kn" placeholder="${t("name")}" maxlength="20"><select id="kk"><option value="hero">${t("hero")}</option><option value="foe">${t("foe")}</option><option value="boss">${t("boss")}</option></select>
-  <button class="pri" onclick="addK()">${t("add")}</button><button onclick="heroes()">${t("fromEv")}</button>
-  <button onclick="S.mapSeed=Math.floor(Math.random()*1e9);ter=null;save();draw()">${t("newmap")}</button><button onclick="S.fog=!S.fog;save();draw()">🌫 ${L(["Ceață de război","Fog of war"])}</button><button onclick="S.hexmap=!S.hexmap;save();draw()">⬡ ${L(["Pătrate / hexagoane","Squares / hexagons"])}</button><button onclick="S.tokens=[];sel=-1;save();rFi()">${t("clear")}</button></div>
+  <button class="pri" ${HND.c("addK()")}>${t("add")}</button><button ${HND.c("heroes()")}>${t("fromEv")}</button>
+  <button ${HND.c("S.mapSeed=Math.floor(Math.random()*1e9);ter=null;save();draw()")}>${t("newmap")}</button><button ${HND.c("S.fog=!S.fog;save();draw()")}>🌫 ${L(["Ceață de război","Fog of war"])}</button><button ${HND.c("S.hexmap=!S.hexmap;save();draw()")}>⬡ ${L(["Pătrate / hexagoane","Squares / hexagons"])}</button><button ${HND.c("S.tokens=[];sel=-1;save();rFi()")}>${t("clear")}</button></div>
   <canvas id="map" width="${GW*CS}" height="${GH*CS}"></canvas><p class="mut">${t("mapHelp")}</p></div>
-  <div class="card"><h2>${t("minis")}</h2><div class="row noprint"><button onclick="pr('fi')">${t("print")}</button></div><div class="deck" id="pm"></div></div>`;
+  <div class="card"><h2>${t("minis")}</h2><div class="row noprint"><button ${HND.c("pr('fi')")}>${t("print")}</button></div><div class="deck" id="pm"></div></div>`;
   const cv=$("map");if(!mapT)mapLoop();cv.onclick=clickMap;cv.ondblclick=e=>{const i=at(e);if(i>=0){S.tokens.splice(i,1);sel=-1;save();rFi();}};draw();
   const pm=$("pm");S.tokens.forEach(k=>{const d=document.createElement("div");d.className="pc";const c=document.createElement("canvas");c.width=130;c.height=260;
     const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,130,260);

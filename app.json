@@ -24,10 +24,25 @@
     "comandor-t",
     "comandor-teren"
   ],
-  "sizeBytes": 1396512,
-  "sha256": "10506071805238205dfe3252526348cec7db4e5d8823eb469ad1e9d008ee80d8",
+  "sizeBytes": 1415518,
+  "sha256": "6895f48873bfeac49cee12001f16636d411bab70b967bd6879e0ba29fa1db844",
   "csp": {
-    "present": false
+    "present": true,
+    "directives": {
+      "default-src": "'none'",
+      "script-src": "'self' sha256×4",
+      "style-src": "'unsafe-inline'",
+      "img-src": "'self' data:",
+      "connect-src": "'none'",
+      "manifest-src": "'self'",
+      "worker-src": "'self'",
+      "object-src": "'none'",
+      "base-uri": "'none'",
+      "form-action": "'none'",
+      "upgrade-insecure-requests": "''"
+    },
+    "scriptInline": "hash",
+    "connect": "'none'"
   },
   "features": {
     "export": true,

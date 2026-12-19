@@ -9,7 +9,7 @@ const out=await p.evaluate(async()=>{const R={};const i=(go("lb"),labT());const 
  // all tabs, all languages
  for(const l of Object.keys(LANGS)){S.lang=l;for(const k of TABS)go(k);}S.lang="ro";
  // council + endKey
- S.tables.forEach((tb,k)=>{coh(k).forEach(c=>{c.st="f";});tb.epi="";});const v=council();R.council=JSON.stringify(v);S.dmg=hpMax();R.endNoVote=endKey();S.tables[0].epi="d";R.end1=endKey();go("me");R.voteBtns=document.querySelectorAll('#s-me button[onclick^="cohVote"]').length;const c0=coh(0)[0],v0=cohV(c0);cohVote(0,0);R.voteCycle=v0+"→"+cohV(coh(0)[0]);S.dmg=0;
+ S.tables.forEach((tb,k)=>{coh(k).forEach(c=>{c.st="f";});tb.epi="";});const v=council();R.council=JSON.stringify(v);S.dmg=hpMax();R.endNoVote=endKey();S.tables[0].epi="d";R.end1=endKey();go("me");R.voteBtns=document.querySelectorAll('#s-me button[data-hc^="cohVote"]').length;const c0=coh(0)[0],v0=cohV(c0);cohVote(0,0);R.voteCycle=v0+"→"+cohV(coh(0)[0]);S.dmg=0;
  // veil
  S.veil=true;S.my=2;go("ca");R.veil=[...document.querySelectorAll("#s-ca h3")].filter(h=>h.textContent.endsWith(": ?")).length+" hidden; goals hidden:"+/singură cifră/.test(document.getElementById("s-ca").innerText);S.veil=false;S.my=1;
  // score wav + nets
@@ -17,7 +17,7 @@ const out=await p.evaluate(async()=>{const R={};const i=(go("lb"),labT());const 
  // pitch
  const rate=48000,bf=new Float32Array(2048);for(let k=0;k<2048;k++)bf[k]=.3*Math.sin(2*Math.PI*220*k/rate);R.pitch=Math.round(pitchOf(bf,rate));R.pitch0=pitchOf(new Float32Array(2048),rate);
  // serve
- go("lb");E=S.ex[i];E.au=5000;labSt(i).top.dep=0;rLb();R.serveBtn=!!document.querySelector(`#s-lb button[onclick="townX(${i},'serve')"]`);const d0=E.da;townX(i,"serve");R.serve=E.da-d0;
+ go("lb");E=S.ex[i];E.au=5000;labSt(i).top.dep=0;rLb();R.serveBtn=!!document.querySelector(`#s-lb button[data-hc="townX(@0,'serve')"][data-hc-a="[${i}]"]`);const d0=E.da;townX(i,"serve");R.serve=E.da-d0;
  // generation stats: level-beings
  let org=0;for(let d=2;d<=120;d++){const M=labGen(i,S.act,3,d);if(M.org){org++;if(!M.all[M.all.length-1].org)org=-999;}}R.org=org;
  return R;});
@@ -37,7 +37,7 @@ const out2=await p.evaluate(async()=>{const R={};const i=labT();exMake(i,S.sp.me
  E.gl=[8,9,10,11];front(st,0);let tq=0;do{st.L.all[0].id=NH[(tq++*29)%NH.length][0];const d=document.getElementById("mgbox");if(d)mgEnd(null);front(st,0);E.hp=500;labTalk();}while(MG&&!MG.want&&tq<80);if(MG&&MG.want){MG.want.slice().forEach(q=>mgGl(q));R.lang="ok da"+E.da;}else R.lang="notfound";R.gl=R.gl.join("");R.glCount=E.gl.length;const cd="GLF1-"+E.gl.map(n=>String.fromCharCode(48+n)).join("");E.gl=[];glTake(cd);R.glTake=E.gl.length;R.da=E.da;
  // body: tilt via synthetic events
  st=labSt(i);front(st,0);let tries=0;do{st.L.all[0].id=NH[(tries++*17)%NH.length][0];E.gl=[];labFoe(i);const d=document.getElementById("mgbox");if(d)mgEnd(null);front(st,0);labTalk();}while(MG&&MG.ch!==2&&tries<60);
- R.bodyCh=MG?MG.ch:"none";R.bodyBtn=!!document.querySelector('#mgbox button[onclick="mgBody()"]');
+ R.bodyCh=MG?MG.ch:"none";R.bodyBtn=!!document.querySelector('#mgbox button[data-hc="mgBody()"]');
  if(MG&&MG.ch===2){await mgBody();for(let k=0;k<6;k++){const ev=new Event("devicemotion");ev.accelerationIncludingGravity={x:0.01,y:9.8,z:0.02};window.dispatchEvent(ev);}await new Promise(r=>setTimeout(r,3200));R.still=!MG&&!BODY;}
  // marks
  top.dep=4;st=labSt(i);st.s.m.forEach(m=>{m[2]=0;});labFoe(i);rLb();labMark(0);labMark(2);R.marks=S.marks.length+" ents:"+labEnts(i,st.L,st.s,4).filter(e=>e.icon==="👣").length;marksIn(3,[{t:9,d:4,x:1,y:1,k:1,n:50}]);R.marksIn=S.marks.length;clean();R.marksClean=S.marks.length;top=labSt(i).top;E=S.ex[i];me=pOf(E.h);

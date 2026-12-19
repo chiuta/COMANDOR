@@ -52,7 +52,7 @@ const labLadder0=labLadder;labLadder=function(dir){const i=labT(),st=labSt(i);if
     if(s.cd>0){s.cd=0;const xp=40*dep;E.xp+=xp;S.tables[i].chf=Math.min(9,(S.tables[i].chf||0)+1);lg(["Ai scăpat la timp: atelier distrus, +"+xp+" XP, garda Comandantului −2%.","You got out in time: workshop destroyed, +"+xp+" XP, the Commander's guard −2%."]);}}
   return labLadder0(dir);};
 const labPanel0=labPanel;labPanel=function(i){const st=labSt(i),E=S.ex[i];let h="";if(st.dep>=2){const{s,L:M}=st,foe=labFoe(i)>=0;E.art=E.art||[0,0,0];
-    h=`<div class="row">${foe?"":`<button class="pri sm" onclick="labShoot()">🏹 ${L(["Trage","Shoot"])} (${E.am||0})</button>`}${ARTS.map((a,k)=>E.art[k]>0?`<button class="sm" title="${esc(L(a[2]))}" onclick="labArt(${k})">${a[0]} ${L(a[1])} ×${E.art[k]}</button>`:"").join("")}
+    h=`<div class="row">${foe?"":`<button class="pri sm" ${HND.c("labShoot()")}>🏹 ${L(["Trage","Shoot"])} (${E.am||0})</button>`}${ARTS.map((a,k)=>E.art[k]>0?`<button class="sm" title="${esc(L(a[2]))}" ${HND.c("labArt(@0)",k)}>${a[0]} ${L(a[1])} ×${E.art[k]}</button>`:"").join("")}
     ${M.keys.map((k,n)=>s.ky[n]==="1"?`<span class="tag" style="border-color:${KEYC[k.c][2]};color:${KEYC[k.c][2]}">🗝️ ${L([KEYC[k.c][0],KEYC[k.c][1]])}</span>`:"").join("")}${E.wg>0?`<span class="tag">🪽 ${E.wg}</span>`:""}${s.fz>0?`<span class="tag">⏳ ${s.fz}</span>`:""}${M.dark&&!s.lit?`<span class="tag">🌑 ${L(["nivel întunecat","dark level"])}</span>`:""}
     ${s.cd>0?`<span class="tag" style="background:var(--red);color:#fff;font-weight:bold">⚛️ ${s.cd} ${L(["pași","steps"])}</span>`:""}</div>`;}
   return h+labPanel0(i);};

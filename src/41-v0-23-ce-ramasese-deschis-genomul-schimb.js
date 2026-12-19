@@ -26,7 +26,7 @@ const labDraw5=labDraw;labDraw=function(){labDraw5();const i=labT(),E=i>=0&&S.ex
 const rLb5=rLb;rLb=function(){rLb5();const i=labT(),E=i>=0&&S.ex&&S.ex[i];if(!E||labB)return;const lab=document.querySelector("#s-lb .lab");if(!lab||labSt(i).dep<1)return;
   const rows=[];for(let e=lab.nextElementSibling;e&&e.classList.contains("row")&&!e.classList.contains("lctl");e=e.nextElementSibling)rows.push(e);if(!rows.length)return;
   const d=document.createElement("details");d.className="noprint";d.open=!!S.opt;d.ontoggle=()=>{S.opt=d.open;save();};d.innerHTML=`<summary><b>⚙ ${L(["Opțiuni de labirint","Labyrinth options"])}</b></summary>`;lab.insertAdjacentElement("afterend",d);rows.forEach(r=>d.appendChild(r));
-  d.insertAdjacentHTML("beforeend",`<div class="row"><label class="row"><input type="checkbox" ${S.say?"checked":""} onchange="S.say=this.checked;save();rLb()"> ${L(["Descriere în cuvinte","Description in words"])}</label></div>`);
+  d.insertAdjacentHTML("beforeend",`<div class="row"><label class="row"><input type="checkbox" ${S.say?"checked":""} ${HND.ch("S.say=this.checked;save();rLb()")}> ${L(["Descriere în cuvinte","Description in words"])}</label></div>`);
   d.insertAdjacentHTML("afterend",`<p id="lsay" aria-live="polite" class="${S.say?"mut":""}" style="${S.say?"":"position:absolute;left:-9999px"}"></p>`);labDraw();};
 const genDraw1=genDraw;genDraw=function(){genDraw1();const e=$("gst");if(e&&e.innerHTML)e.insertAdjacentHTML("beforeend",` <span class="mut">· ${L(["Stadiul din genom se aplică eroului; post-X prin genom cere trei „da”.","The genome's stage applies to the hero; post-X through the genome needs three “yes”."])}</span>`);};
 

@@ -2,15 +2,15 @@
 function rEv(){const tb=S.tables;
   $("s-ev").innerHTML=`${spHtml()}<div class="card"><h2>${t("players")} (${S.players.length})</h2>
   <div class="row"><input id="pn" placeholder="${t("name")}" maxlength="30"><input id="pc" placeholder="${t("cls")}" maxlength="20" size="10">
-  <button class="pri" onclick="addP()">${t("add")}</button></div>
-  <div>${S.players.map((p,i)=>`<span class="tag">${esc(p.n)}${p.c?" · "+esc(p.c):""} <button class="sm" onclick="S.players.splice(${i},1);save();rEv()" aria-label="x">×</button></span>`).join("")}</div></div>
+  <button class="pri" ${HND.c("addP()")}>${t("add")}</button></div>
+  <div>${S.players.map((p,i)=>`<span class="tag">${esc(p.n)}${p.c?" · "+esc(p.c):""} <button class="sm" ${HND.c("S.players.splice(@0,1);save();rEv()",i)} aria-label="x">×</button></span>`).join("")}</div></div>
   <div class="card"><h2>${t("dms")} (${S.dms.length})</h2>
   <div class="row"><input id="dn" placeholder="${t("name")}" maxlength="30"><input id="dy" type="number" min="0" max="60" placeholder="${t("years")}" style="width:9rem">
-  <button class="pri" onclick="addD()">${t("add")}</button></div>
-  <div>${S.dms.map((p,i)=>`<span class="tag">${esc(p.n)} · ${p.y} <button class="sm" onclick="S.dms.splice(${i},1);save();rEv()" aria-label="x">×</button></span>`).join("")}</div></div>
-  <div class="card"><div class="row"><label>${t("tier")} <select onchange="S.tier=+this.value;save()">${TIER.map((x,i)=>`<option value="${i}" ${S.tier===i?"selected":""}>${x.n}</option>`).join("")}</select></label>
+  <button class="pri" ${HND.c("addD()")}>${t("add")}</button></div>
+  <div>${S.dms.map((p,i)=>`<span class="tag">${esc(p.n)} · ${p.y} <button class="sm" ${HND.c("S.dms.splice(@0,1);save();rEv()",i)} aria-label="x">×</button></span>`).join("")}</div></div>
+  <div class="card"><div class="row"><label>${t("tier")} <select ${HND.ch("S.tier=+this.value;save()")}>${TIER.map((x,i)=>`<option value="${i}" ${S.tier===i?"selected":""}>${x.n}</option>`).join("")}</select></label>
   <label class="ck" style="display:inline"><input type="checkbox" id="shf" checked>${t("shuffle")}</label>
-  <button class="pri" onclick="assign()">${t("assign")}</button></div><div id="aw" class="warn"></div>
+  <button class="pri" ${HND.c("assign()")}>${t("assign")}</button></div><div id="aw" class="warn"></div>
   <div class="grid">${tb.map((x,i)=>`<div class="card"><h3>${t("table")} ${i+1}${i===0?" — "+t("lead"):""}</h3>
    <div>${t("dm")}: <b>${x.dm?esc(x.dm.n)+" ("+x.dm.y+")":`<span class="warn">${t("nodm")}</span>`}</b></div>
    <div class="mut">${t("mission")}: ${L(MIS[i%MIS.length].n)}</div>${x.pl.map(p=>`<span class="tag">${esc(p.n)}</span>`).join("")}</div>`).join("")}</div></div>`;}

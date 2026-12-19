@@ -14,18 +14,18 @@ function pair(){const st=stand().map(x=>x.n);if(st.length<2)return;
   if(spOn())r.forEach(m=>{if(m.b!=null&&isAI(m.a)&&isAI(m.b)){const q=Math.random();m.r=q<.45?"a":q<.9?"b":"d";}});S.tour.rounds.push(r);save();rTu();}
 function rTu(){const tu=S.tour;
   $("s-tu").innerHTML=`<div class="card noprint"><h2>${t("tplayers")} (${tu.p.length})</h2>
-  <div class="row"><input id="tn" placeholder="${t("name")}" maxlength="30"><button class="pri" onclick="addT()">${t("add")}</button>
-  <button onclick="S.tour.p=[...new Set(S.tour.p.concat(S.players.map(p=>p.n)))];save();rTu()">${t("fromEv")}</button><button onclick="tourAI()">🤖 ${L(["Completează cu AI până la 8","Fill with AI up to 8"])}</button>
-  <button onclick="if(confirm(t('sure'))){S.tour={p:[],rounds:[]};save();rTu()}">${t("reset")}</button></div>
+  <div class="row"><input id="tn" placeholder="${t("name")}" maxlength="30"><button class="pri" ${HND.c("addT()")}>${t("add")}</button>
+  <button ${HND.c("S.tour.p=[...new Set(S.tour.p.concat(S.players.map(p=>p.n)))];save();rTu()")}>${t("fromEv")}</button><button ${HND.c("tourAI()")}>🤖 ${L(["Completează cu AI până la 8","Fill with AI up to 8"])}</button>
+  <button ${HND.c("if(confirm(t('sure'))){S.tour={p:[],rounds:[]};save();rTu()}")}>${t("reset")}</button></div>
   <div>${tu.p.map(n=>`<span class="tag">${esc(n)}</span>`).join("")}</div>
-  <div class="row"><button class="pri" onclick="pair()">${t("pair")} ${tu.rounds.length+1}</button>
+  <div class="row"><button class="pri" ${HND.c("pair()")}>${t("pair")} ${tu.rounds.length+1}</button>
   <span class="mut">${L(["Sistem elvețian: 3 p. victorie, 1 p. egal. Recomandat","Swiss system: 3 pts win, 1 pt draw. Recommended"])}: ${Math.max(1,Math.ceil(Math.log2(Math.max(2,tu.p.length))))} ${L(["runde","rounds"])}.</span></div></div>
   ${tu.rounds.map((r,i)=>`<div class="card noprint"><h3>${t("round")} ${i+1}</h3><table>${r.map((m,j)=>m.b==null?`<tr><td>${esc(m.a)}</td><td colspan="2" class="mut">${t("bye")}</td></tr>`:
-   `<tr><td>${esc(m.a)}</td><td>${esc(m.b)}</td><td><select onchange="S.tour.rounds[${i}][${j}].r=this.value;save();rTu()">
-   <option value="">—</option><option value="a" ${m.r==="a"?"selected":""}>${esc(m.a)}</option><option value="b" ${m.r==="b"?"selected":""}>${esc(m.b)}</option><option value="d" ${m.r==="d"?"selected":""}>${t("draw")}</option></select>${spOn()&&!m.r&&(m.a===S.sp.me&&isAI(m.b)||m.b===S.sp.me&&isAI(m.a))?` <button class="sm pri" onclick="duNew(null,[${i},${j}])">${L(["Joacă","Play"])}</button>`:""}</td></tr>`).join("")}</table></div>`).join("")}
+   `<tr><td>${esc(m.a)}</td><td>${esc(m.b)}</td><td><select ${HND.ch("S.tour.rounds[@0][@1].r=this.value;save();rTu()",i,j)}>
+   <option value="">—</option><option value="a" ${m.r==="a"?"selected":""}>${esc(m.a)}</option><option value="b" ${m.r==="b"?"selected":""}>${esc(m.b)}</option><option value="d" ${m.r==="d"?"selected":""}>${t("draw")}</option></select>${spOn()&&!m.r&&(m.a===S.sp.me&&isAI(m.b)||m.b===S.sp.me&&isAI(m.a))?` <button class="sm pri" ${HND.c("duNew(null,[@0,@1])",i,j)}>${L(["Joacă","Play"])}</button>`:""}</td></tr>`).join("")}</table></div>`).join("")}
   <div class="card noprint"><h2>${t("stand")}</h2><table><tr><th>#</th><th>${t("name")}</th><th>${t("pts")}</th><th>V–E–Î</th></tr>
   ${stand().map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.n)}</td><td><b>${x.pts}</b></td><td>${x.w}–${x.d}–${x.l}</td></tr>`).join("")}</table></div>
-  ${duelHtml()}<div class="card"><h2>${t("deck")}</h2><div class="row noprint"><button onclick="pr('tu')">${t("print")}</button></div>
+  ${duelHtml()}<div class="card"><h2>${t("deck")}</h2><div class="row noprint"><button ${HND.c("pr('tu')")}>${t("print")}</button></div>
   <h3>${t("rules")}</h3><p>${L(["Doi jucători, câte 12 cărți amestecate, mână de 4. În fiecare rundă ambii pun simultan o carte cu fața în jos, apoi o întorc. Câștigă simbolul dominant: Lamă > Umbră > Scut > Flacără > Lamă. Simboluri opuse (Lamă–Scut, Umbră–Flacără) sau identice: câștigă valoarea mai mare; la egalitate, cărțile rămân în joc pentru runda următoare. Învingătorul ia cărțile; fiecare trage înapoi la 4. Când pachetele se termină, cine a strâns mai multe cărți câștigă duelul. Meci = cel mai bun din 3 dueluri.",
   "Two players, 12 shuffled cards each, hand of 4. Each round both play a card face down at once, then reveal. The dominant suit wins: Blade > Shadow > Shield > Flame > Blade. Opposite suits (Blade–Shield, Shadow–Flame) or identical suits: higher value wins; on a tie the cards stay in play for the next round. The winner takes the cards; both draw back to 4. When the decks run out, whoever holds more cards wins the duel. Match = best of 3 duels."])}</p>
   <div class="deck" id="deck"></div></div>`;

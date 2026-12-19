@@ -1,6 +1,6 @@
 /* ---------- tabs ---------- */
 const TABS=["ev","ca","nh","me","lb","tu","fi","ab"];
-function nav(){$("nav").innerHTML=TABS.map(k=>`<button class="${S.tab===k?"on":""}" onclick="go('${k}')">${t(k)}</button>`).join("");
+function nav(){$("nav").innerHTML=TABS.map(k=>`<button class="${S.tab===k?"on":""}" ${HND.c("go('@0')",String(k))}>${t(k)}</button>`).join("");
   TABS.forEach(k=>$("s-"+k).className=S.tab===k?"on":"");document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
   $("lg").innerHTML=Object.keys(LANGS).map(k=>`<option value="${k}" ${S.lang===k?"selected":""} title="${LANGS[k]}">${k.toUpperCase()}</option>`).join("");document.documentElement.lang=S.lang;}
 function go(k){S.tab=k;save();render();}

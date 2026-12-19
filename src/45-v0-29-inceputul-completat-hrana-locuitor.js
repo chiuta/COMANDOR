@@ -19,8 +19,8 @@ function prEv(yes){const p=S.pr,k=p.ev;if(k==null)return;const c=PEV[k][0];if(ye
   else{if(yes||r<.5)plog("eh");else pLeave();}prDone();}
 function prTrade(i){const p=S.pr,d=PTR[i];if(!d||!p.b.sc||!pPay(d[0]))return;Object.keys(d[1]).forEach(k=>{p.r[k]+=d[1][k];});prDone();}
 const prBody0=prBody;prBody=function(){prBody0();const p=S.pr;if(p.st>=5||p.st<1||PASC||p.x)return;let h="";
-  if(p.ev!=null){const d=PEV[p.ev],c=d[0],cs=Object.keys(c).length?" · "+pCost(c):"";h+=`<div class="card" style="border-color:var(--acc)"><p><b>${esc(L(PT["e"+p.ev]))}</b></p><div class="row"><button class="pri sm" ${pCan(c)?"":"disabled"} onclick="prEv(true)">${L(d[1])}${cs}</button><button class="sm" onclick="prEv(false)">${L(d[2])}</button></div></div>`;}
-  if(p.b.sc)h+=`<h3>${L(["Schimbul","The exchange stall"])}</h3><div class="row">${PTR.map((d,i)=>`<button class="sm" ${pCan(d[0])?"":"disabled"} onclick="prTrade(${i})">${pCost(d[0])} → ${pCost(d[1])}</button>`).join("")}</div>`;
+  if(p.ev!=null){const d=PEV[p.ev],c=d[0],cs=Object.keys(c).length?" · "+pCost(c):"";h+=`<div class="card" style="border-color:var(--acc)"><p><b>${esc(L(PT["e"+p.ev]))}</b></p><div class="row"><button class="pri sm" ${pCan(c)?"":"disabled"} ${HND.c("prEv(true)")}>${L(d[1])}${cs}</button><button class="sm" ${HND.c("prEv(false)")}>${L(d[2])}</button></div></div>`;}
+  if(p.b.sc)h+=`<h3>${L(["Schimbul","The exchange stall"])}</h3><div class="row">${PTR.map((d,i)=>`<button class="sm" ${pCan(d[0])?"":"disabled"} ${HND.c("prTrade(@0)",i)}>${pCost(d[0])} → ${pCost(d[1])}</button>`).join("")}</div>`;
   if(p.pop>1)h+=`<p class="mut">${L(["La fiecare tură, doi locuitori mănâncă o hrană. Fără hrană, pleacă.","Every turn, two dwellers eat one food. Without food, they leave."])}</p>`;
   if(h)$("prb").insertAdjacentHTML("afterbegin",h);};
 function pSky(g,cv,t){const p=S.pr,W=cv.width,H=cv.height,gr=g.createLinearGradient(0,0,0,H);if(p.x){gr.addColorStop(0,"#1a1430");gr.addColorStop(.45,"#5a2f3c");gr.addColorStop(.62,"#c0763a");gr.addColorStop(.63,"#0a0806");gr.addColorStop(1,"#060504");}
