@@ -9,5 +9,11 @@
   "date": "2026-12-18",
   "tool": "Lighthouse 12.8.2",
   "note": "emulare mobil, rețea 4G încetinită, server local fără compresie"
- }
+ },
+ "exceptions": [
+  {
+   "rule": "native-dialog",
+   "reason": "confirm/prompt/alert nativi pentru confirmări de acțiuni distructive (resetare turneu, ștergere erou, ștergerea datelor, import, înlocuire campanie) și pentru lipirea codurilor; aceleași apeluri ca înainte de mutarea handlerelor inline în delegare de evenimente (trei confirm(t('sure')) au apărut doar ca apeluri în cod, fără schimbare de comportament). Trecerea la FFF.dialog cere modulul „dialog” în kit: schimbare separată."
+  }
+ ]
 }
