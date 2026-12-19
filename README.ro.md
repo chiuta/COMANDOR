@@ -48,6 +48,13 @@ Privire de aproape în galerie (atinge imaginea), fișe de erou și reguli pe o 
 
 Fișierul unic se asamblează acum din `src/` (câte un modul pe secțiune, ordinea în `src/ordine.json`). Editezi modulele, apoi rulezi `npm run build`; `npm run check` verifică dacă `COMANDOR.html` corespunde lor, iar `npm test` face întâi această verificare. După o editare directă în `COMANDOR.html`, rulezi `npm run split`.
 
+Build-ul este autonom (Node simplu, nimic din hub la rulare) și pune la loc tot ce mai are nevoie pagina în afară de module, așa că o pagină reconstruită pornește mereu:
+
+- blocul fff-kit comun, ținut în `vendor/fff-kit.html` (ce scrie `fff-kit/build.mjs apply` în pagină). După ce aplici un kit mai nou pe `COMANDOR.html`, rulezi `node scripts/build.js --adopt-kit` ca să iei blocul în `vendor/`, apoi `npm run build`;
+- hash-urile SHA-256 ale fiecărui script inline în Content-Security-Policy-ul paginii. `script-src` nu are `'unsafe-inline'`, deci un hash învechit oprește jocul din pornire. `src/00-cap.html` spune doar `script-src 'self'`; hash-urile le adaugă build-ul;
+- ștampila de integritate din blocul `fff-info` și din `app.json` (SHA-256, dimensiune, rezumatul CSP, versiune, dată, plus scorurile și excepțiile din `fff.config.json`). Câmpurile de analiză statică din `app.json` (gazde de rețea, permisiuni, chei de stocare) vin de la ultima rulare `fff-kit info` și nu se recalculează;
+- `npm run check` pică și spune ce s-a învechit: modulele, blocul kit, hash-urile CSP sau ștampila. Metele cu versiunea și data stau în `src/00-cap.html`.
+
 ## Nou în 0.30
 
 Începutul lasă acum urme în seară: firea lui Varkas și datoriile lui, cealaltă parte a firului, cronica celor treizeci de ani, amintirile din celulă, limpezimea sălii (camera), urcarea în doi sau cu suflul sălii (microfon), locuitori cu trup strunjit din genom, ruinele prologului în ținutul de afară, firul ca unealtă, modul cu ochii închiși, cu voce și sunet stereo, și galeriile moștenite.

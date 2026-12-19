@@ -1,6 +1,10 @@
 // Împarte COMANDOR.html în module (src/) după marcajele de secțiune. Se rulează o singură dată sau după o editare directă a fișierului.
-const fs=require("fs"),path=require("path"),root=path.resolve(__dirname,"..");
-const h=fs.readFileSync(path.join(root,"COMANDOR.html"),"utf8"),a=h.indexOf("<script>")+8,b=h.lastIndexOf("</script>"),js=h.slice(a,b);
+// Blocul fff-kit, blocul fff-info și atributul data-fff-hash nu intră în surse: kitul rămâne în vendor/fff-kit.html (aici se actualizează din pagină),
+// iar build-ul le pune la loc și recalculează hash-urile CSP (scripts/shell.js).
+const fs=require("fs"),path=require("path"),shell=require("./shell.js"),root=path.resolve(__dirname,"..");
+const full=fs.readFileSync(path.join(root,"COMANDOR.html"),"utf8"),kit=shell.extractKit(full);
+if(kit){const v=path.join(root,"vendor","fff-kit.html"),t=kit.slice(1)+"\n";fs.mkdirSync(path.dirname(v),{recursive:true});if(!fs.existsSync(v)||fs.readFileSync(v,"utf8")!==t){fs.writeFileSync(v,t);console.log("vendor/fff-kit.html actualizat din COMANDOR.html");}}
+const h=shell.stripShell(full),a=h.indexOf("<script>")+8,b=h.lastIndexOf("</script>"),js=h.slice(a,b);
 const re=/\/\* -{5,} ?(.*?) ?-{5,} \*\//g,cuts=[];let m;while((m=re.exec(js)))cuts.push([m.index,m[1]]);
 const slug=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"sectiune";
 const src=path.join(root,"src");fs.rmSync(src,{recursive:true,force:true});fs.mkdirSync(src);

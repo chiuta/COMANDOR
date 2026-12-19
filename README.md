@@ -50,6 +50,13 @@ A close-up view of the gallery (tap the picture), hero sheets and one-page rules
 
 The single file is now assembled from `src/` (one module per section, order in `src/ordine.json`). Edit the modules, then run `npm run build`; `npm run check` verifies that `COMANDOR.html` matches them, and `npm test` runs that check first. After editing `COMANDOR.html` directly, run `npm run split`.
 
+The build is self-contained (plain Node, nothing from the hub at run time) and puts back everything the page needs besides the modules, so a rebuilt page always starts:
+
+- the shared fff-kit block, kept in `vendor/fff-kit.html` (what `fff-kit/build.mjs apply` writes into the page). After applying a newer kit to `COMANDOR.html`, run `node scripts/build.js --adopt-kit` to take the block into `vendor/`, then `npm run build`;
+- the SHA-256 hashes of every inline script in the page's Content-Security-Policy. `script-src` has no `'unsafe-inline'`, so a stale hash stops the game from starting. `src/00-cap.html` only says `script-src 'self'`; the build adds the hashes;
+- the integrity stamp of the `fff-info` block and of `app.json` (SHA-256, size, CSP summary, version, date, and the scores and exceptions from `fff.config.json`). The static-analysis fields of `app.json` (network hosts, permissions, storage keys) come from the last `fff-kit info` run and are not recomputed;
+- `npm run check` fails and names what is stale: the modules, the kit block, the CSP hashes or the stamp. The version and date metas live in `src/00-cap.html`.
+
 ## New in 0.30
 
 The Beginning now leaves traces in the night: the temper of Varkas and his debts, the other side of the thread, the chronicle of the thirty years, memories from the cell, the hall’s clarity (camera), rising as two or on the hall’s breath (microphone), dwellers with bodies shaped from their genome, prologue ruins in the land outside, the thread as a tool, an eyes-closed mode with speech and stereo sound, and inherited galleries.
