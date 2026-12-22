@@ -2,7 +2,7 @@
   "schema": 1,
   "slug": "comandor",
   "name": "COMANDOR — Ascensiunea Comandantului",
-  "version": "0.39.0",
+  "version": "0.39.1",
   "updated": "2026-12-11",
   "description": "Joc de rol cu mai multe mese, într-un singur fișier HTML, offline: prolog 3D, labirint, bătălii, turneu de cărți, 1001 specii, opt limbi.",
   "egress": [],
