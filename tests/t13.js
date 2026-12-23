@@ -24,7 +24,7 @@ console.log(await p.evaluate(()=>{const E=S.ex[0],o={};E.au=100000;E.cls="vraci"
 await p.evaluate(()=>{const E=S.ex[0];E.army=recList(0,E).slice(0,4).map(id=>[id,30]);labSt(0).top.dep=3;delete S.lab["0-"+S.act+"-3"];labSt(0).top.v=77;rLb();const st=labSt(0),jb=st.s.m.length-1;st.s.m[jb][0]=st.s.x+DX[st.s.d];st.s.m[jb][1]=st.s.y+DY[st.s.d];labDraw()});
 await p.screenshot({path:"/tmp/b0.png",fullPage:true});
 await p.click("text=Bătălie de armate >> nth=-1");
-for(let n=0;n<6;n++){const t=await p.evaluate(()=>{if(!labB)return null;const u=labB.u[labB.cur],e=bAlive(1)[0];return[e.x,e.y]});if(!t)break;const bb=await p.locator("#bcv").boundingBox();await p.mouse.click(bb.x+(t[0]+.5)*bb.width/9,bb.y+(t[1]+.5)*bb.height/7);}
+for(let n=0;n<6;n++){const t=await p.evaluate(()=>{if(!labB)return null;const u=labB.u[labB.cur],e=bAlive(1)[0];return e?[e.x,e.y]:null});if(!t)break;const bb=await p.locator("#bcv").boundingBox();await p.mouse.click(bb.x+(t[0]+.5)*bb.width/9,bb.y+(t[1]+.5)*bb.height/7);}
 console.log(await p.evaluate(()=>labB?"manual: round "+labB.round+", alive "+bAlive(0).length+" vs "+bAlive(1).length+", log: "+labB.log[0]:"manual: battle over"));
 await p.screenshot({path:"/tmp/b1.png",fullPage:true});
 await p.evaluate(()=>{if(labB)batBtn("r");labSt(0).top.dep=0;rLb()});await p.screenshot({path:"/tmp/b2.png",fullPage:true});
