@@ -24,8 +24,8 @@
     "comandor-t",
     "comandor-teren"
   ],
-  "sizeBytes": 1421389,
-  "sha256": "5220dfec3e9c451dab2756ccf74c1d055dea1188e8687f02481fa23202b1837c",
+  "sizeBytes": 1421382,
+  "sha256": "ac8d2b24eeac4e7865da361de94e0a9db50ae73249f2c85b320ff51ad51eb3b2",
   "csp": {
     "present": true,
     "directives": {
