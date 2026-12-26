@@ -4,7 +4,7 @@
 
 Ascensiunea Comandantului — aplicație clean-room, într-un singur fișier, offline, pentru un eveniment de joc de masă cu mai multe mese, cu turneu de cărți, figurine, labirint la persoana întâi și bătălii tactice. Toate imaginile sunt generate fractal în browser.
 
-Versiune: 0.39 · Ultima actualizare: 2026-12-11
+Versiune: 0.40 · Ultima actualizare: 2026-12-26
 
 [Pagina de prezentare](index.html) · [Ghid](docs/GUIDE.ro.md) · [Istoricul versiunilor](CHANGELOG.md)
 
@@ -52,6 +52,7 @@ Build-ul este autonom (Node simplu, nimic din hub la rulare) și pune la loc tot
 
 - blocul fff-kit comun, ținut în `vendor/fff-kit.html` (ce scrie `fff-kit/build.mjs apply` în pagină). După ce aplici un kit mai nou pe `COMANDOR.html`, rulezi `node scripts/build.js --adopt-kit` ca să iei blocul în `vendor/`, apoi `npm run build`;
 - hash-urile SHA-256 ale fiecărui script inline în Content-Security-Policy-ul paginii. `script-src` nu are `'unsafe-inline'`, deci un hash învechit oprește jocul din pornire. `src/00-cap.html` spune doar `script-src 'self'`; hash-urile le adaugă build-ul;
+- cheia de cache din `sw.js` (versiunea și SHA-256 al `COMANDOR.html`), ca orice republicare a jocului să fie observată și să apară bara „versiune nouă”;
 - ștampila de integritate din blocul `fff-info` și din `app.json` (SHA-256, dimensiune, rezumatul CSP, versiune, dată, plus scorurile și excepțiile din `fff.config.json`). Câmpurile de analiză statică din `app.json` (gazde de rețea, permisiuni, chei de stocare) vin de la ultima rulare `fff-kit info` și nu se recalculează;
 - `npm run check` pică și spune ce s-a învechit: modulele, blocul kit, hash-urile CSP sau ștampila. Metele cu versiunea și data stau în `src/00-cap.html`.
 

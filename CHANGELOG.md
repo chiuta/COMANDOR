@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.40 — 2026-12-26
+Actualizare automată v2: bara „versiune nouă” apare în limba jocului (română, engleză, franceză, italiană, spaniolă, portugheză, germană sau maghiară; pentru celelalte limbi, în engleză), jocul caută o versiune nouă și când revii în filă, iar pagina se reîncarcă doar după „Actualizează”. Cheia de cache din `sw.js` se calculează acum din conținutul `COMANDOR.html` (`npm run build` o scrie, `npm run check` o verifică), deci orice republicare a jocului este observată, nu doar o versiune nouă.
+
 ## 0.39.1 — 2026-12-13
 Presentation page only (the game file is unchanged): a strict content security policy bound to the hashes of the page's own style and script, canonical address, sharing tags with absolute addresses and structured data, and the "night of the game" grid no longer overflows a 320 px screen. Workflows pinned to commit hashes, with read-only permissions for the tests.
 

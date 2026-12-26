@@ -1,5 +1,5 @@
 /* COMANDOR — păstrează fișierele pentru folosire fără rețea. Nu trimite nimic nicăieri. */
-const C="comandor-v0.39.u1",F=["./","index.html","COMANDOR.html","manifest.webmanifest","icon.svg"];
+const C="comandor-v0.40.u0cf3b2c8",F=["./","index.html","COMANDOR.html","manifest.webmanifest","icon.svg"];
 /*fff-upd*/self.addEventListener('message',function(e){if(e.data&&(e.data==='SKIP_WAITING'||e.data.type==='SKIP_WAITING'))self.skipWaiting();});
 self.addEventListener('fetch',function(e){var u=new URL(e.request.url);if(e.request.method==='GET'&&u.origin===self.location.origin&&u.pathname.endsWith('/version.json')){e.stopImmediatePropagation();e.respondWith(fetch(e.request,{cache:'no-store'}));}});
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(function(u){return new Request(u,{cache:'reload'})}))));});

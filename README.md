@@ -4,7 +4,7 @@
 
 The Commander's Ascension — a clean-room, single-file, offline app for a multi-table tabletop event, with a card tournament, miniatures, a first-person labyrinth and tactical battles. All images are generated fractally in the browser.
 
-Version: 0.39 · Last updated: 2026-12-11
+Version: 0.40 · Last updated: 2026-12-26
 
 [Presentation page](index.html) · [Guide](docs/GUIDE.md) · [Changelog](CHANGELOG.md)
 
@@ -54,6 +54,7 @@ The build is self-contained (plain Node, nothing from the hub at run time) and p
 
 - the shared fff-kit block, kept in `vendor/fff-kit.html` (what `fff-kit/build.mjs apply` writes into the page). After applying a newer kit to `COMANDOR.html`, run `node scripts/build.js --adopt-kit` to take the block into `vendor/`, then `npm run build`;
 - the SHA-256 hashes of every inline script in the page's Content-Security-Policy. `script-src` has no `'unsafe-inline'`, so a stale hash stops the game from starting. `src/00-cap.html` only says `script-src 'self'`; the build adds the hashes;
+- the cache key in `sw.js` (version and SHA-256 of `COMANDOR.html`), so that every republished game is noticed and the “new version” bar appears;
 - the integrity stamp of the `fff-info` block and of `app.json` (SHA-256, size, CSP summary, version, date, and the scores and exceptions from `fff.config.json`). The static-analysis fields of `app.json` (network hosts, permissions, storage keys) come from the last `fff-kit info` run and are not recomputed;
 - `npm run check` fails and names what is stale: the modules, the kit block, the CSP hashes or the stamp. The version and date metas live in `src/00-cap.html`.
 

@@ -2,8 +2,8 @@
   "schema": 1,
   "slug": "comandor",
   "name": "COMANDOR — Ascensiunea Comandantului",
-  "version": "0.39.1",
-  "updated": "2026-12-11",
+  "version": "0.40.0",
+  "updated": "2026-12-26",
   "description": "Joc de rol cu mai multe mese, într-un singur fișier HTML, offline: prolog 3D, labirint, bătălii, turneu de cărți, 1001 specii, opt limbi.",
   "egress": [],
   "permissions": [
@@ -24,8 +24,8 @@
     "comandor-t",
     "comandor-teren"
   ],
-  "sizeBytes": 1421382,
-  "sha256": "ac8d2b24eeac4e7865da361de94e0a9db50ae73249f2c85b320ff51ad51eb3b2",
+  "sizeBytes": 1422061,
+  "sha256": "fcee0ea7f944b6ac1fb3514891c00edd481e0e63ef8520171bea8b0a2dfc69d7",
   "csp": {
     "present": true,
     "directives": {
